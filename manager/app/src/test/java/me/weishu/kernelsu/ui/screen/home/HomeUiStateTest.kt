@@ -84,7 +84,10 @@ class HomeUiStateTest {
 
     @Test
     fun `bundled LKM version mismatch offers a kernel update`() {
-        val update = state(RootShellStatus.Ready).copy(currentManagerVersionCode = 32751)
+        val update = state(RootShellStatus.Ready).copy(
+            currentManagerVersionCode = 32751,
+            checkPatchUpdate = true,
+        )
         assertTrue(update.showLkmUpdate)
         assertTrue(update.showKernelUpdateAction)
     }
@@ -134,7 +137,7 @@ class HomeUiStateTest {
     }
 
     @Test
-    fun `manager update opens YOJSU releases without installing a kernel`() {
+    fun `manager update opens the author Kuaishou page without installing a kernel`() {
         var openedUrl = ""
         var installClicked = false
         val actions = HomeActions(
@@ -142,7 +145,10 @@ class HomeUiStateTest {
             onOpenUrl = { openedUrl = it },
         )
         actions.openManagerReleases()
-        assertEquals("https://github.com/yjnb-66/YOJSU/releases", openedUrl)
+        assertEquals(
+            "https://estplcb.m.chenzhongtech.com/fw/user/dneg-_-666?cc=share_wxms&kpf=ANDROID_PHONE&fid=4758521766&shareMode=app&shareMethod=picture&appType=21&kpn=KUAISHOU&subBiz=QR_CODE_PROFILE&shareId=19186707264213&shareToken=YgClGwus1&shareObjectId=4758521766",
+            openedUrl,
+        )
         assertFalse(installClicked)
     }
 

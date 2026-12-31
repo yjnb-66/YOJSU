@@ -50,6 +50,11 @@ fun AntiCheckHookScreen() {
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
 
+    val switchDone = stringResource(R.string.anticheck_switch_done)
+    val switchFailed = stringResource(R.string.anticheck_switch_failed)
+    val deployDone = stringResource(R.string.anticheck_deploy_done)
+    val deployFailed = stringResource(R.string.anticheck_deploy_failed)
+
     fun reload() {
         scope.launch {
             status = runCatching { HookEnvManager.readStatus() }
@@ -100,10 +105,7 @@ fun AntiCheckHookScreen() {
                                             }
                                             HookEnvManager.setEnabled(checked)
                                         }.getOrDefault(false)
-                                        message = context.getString(
-                                            if (ok) R.string.anticheck_switch_done
-                                            else R.string.anticheck_switch_failed
-                                        )
+                                        message = if (ok) switchDone else switchFailed
                                         status = runCatching { HookEnvManager.readStatus() }
                                             .getOrDefault(HookEnvManager.HookEnvStatus.EMPTY)
                                         busy = false
@@ -120,12 +122,8 @@ fun AntiCheckHookScreen() {
                                     scope.launch {
                                         val result = HookEnvManager.deploy(context)
                                         message = result.fold(
-                                            onSuccess = {
-                                                context.getString(R.string.anticheck_deploy_done)
-                                            },
-                                            onFailure = {
-                                                it.message ?: context.getString(R.string.anticheck_deploy_failed)
-                                            },
+                                            onSuccess = { deployDone },
+                                            onFailure = { it.message ?: deployFailed },
                                         )
                                         status = runCatching { HookEnvManager.readStatus() }
                                             .getOrDefault(HookEnvManager.HookEnvStatus.EMPTY)

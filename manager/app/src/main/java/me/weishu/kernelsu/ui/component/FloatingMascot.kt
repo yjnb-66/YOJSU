@@ -7,9 +7,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,6 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import me.weishu.kernelsu.R
+import me.weishu.kernelsu.ui.component.material.FolkAlertDialog
 import kotlin.math.roundToInt
 
 /**
@@ -81,14 +79,11 @@ fun FloatingMascot(modifier: Modifier = Modifier) {
     }
 
     if (showDialog) {
-        AlertDialog(
+        FolkAlertDialog(
             onDismissRequest = { showDialog = false },
-            confirmButton = {
-                TextButton(onClick = { showDialog = false }) {
-                    Text(stringResource(android.R.string.ok))
-                }
-            },
-            text = { Text(stringResource(R.string.floating_mascot_message)) },
+            confirmText = stringResource(android.R.string.ok),
+            onConfirm = { showDialog = false },
+            message = stringResource(R.string.floating_mascot_message),
         )
     }
 }

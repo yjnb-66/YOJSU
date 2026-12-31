@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="Manager identity" type="warning" /> <Badge text="High privilege" type="danger" />
 
-By default the kernel trusts only the FinaSU manager signature specified at build time. Dynamic Manager lets another manager APK on the device register its own signature and, once its UID is authorized, manage the same Root driver.
+By default the kernel trusts only the YOJSU manager signature specified at build time. Dynamic Manager lets another manager APK on the device register its own signature and, once its UID is authorized, manage the same Root driver.
 
 ::: tip Where the entry point is
 
@@ -28,7 +28,7 @@ Open **Superuser → app → App Profile** first. Only apps that meet the condit
 
 | State | Meaning | Can manage the driver |
 | --- | --- | --- |
-| Default FinaSU signature | The manager identity trusted at build time. | Yes |
+| Default YOJSU signature | The manager identity trusted at build time. | Yes |
 | Preset manager candidate | The kernel recognizes the signature but does not authorize it automatically. The Superuser list shows `KSU`. | Not until it is switched |
 | Dynamic Manager granted | The signature is registered and the current UID is in the authorization table. The list shows `DYNAMIC KSU`. | Yes |
 
@@ -161,5 +161,5 @@ If the target APK cannot prove its identity, the right move is to fix its source
 
 - [App Profile](/en/manager/app-profile/): Root, non-Root, and the Dynamic Manager switch.
 - [Settings → Features](/en/setting/function/): the experimental Dynamic Manager option.
-- [Switching to FinaSU](/en/guide/switch/kernelsu/): migrating between manager setups.
+- [Switching to YOJSU](/en/guide/switch/kernelsu/): migrating between manager setups.
 - [`/data/adb` Storage Layout](/en/manager/storage/): where the Dynamic Manager files live.

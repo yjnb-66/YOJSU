@@ -193,7 +193,7 @@ private fun GuideContentCoui(currentPage: Int, picker: @Composable () -> Unit) {
                 icon = { GuideIconCoui(Icons.AutoMirrored.Outlined.MenuBook) },
             ) {
                 LinkBlockCoui(
-                    url = stringResource(R.string.home_learn_finasu_url),
+                    url = stringResource(R.string.home_learn_yojsu_url),
                     action = stringResource(R.string.guide_docs_action),
                 )
             }

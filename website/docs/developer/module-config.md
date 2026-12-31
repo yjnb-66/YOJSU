@@ -94,7 +94,7 @@ ksud module config list
 
 ## 文件格式
 
-配置文件是 FinaSU 自己维护的二进制格式：
+配置文件是 YOJSU 自己维护的二进制格式：
 
 - Magic 为 `KSUM`，小端值 `0x4b53554d`。
 - 当前格式版本为 `1`。
@@ -160,7 +160,7 @@ flowchart TD
 
 ## 声明托管 Feature
 
-模块可以通过持久配置声明自己管理某个 FinaSU feature：
+模块可以通过持久配置声明自己管理某个 YOJSU feature：
 
 ```sh
 ksud module config set manage.su_compat true

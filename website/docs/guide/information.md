@@ -1,6 +1,6 @@
 ---
 title: 基础概念
-description: 理解 FinaSU 的启动链、驱动、Root 授权、模块与内置引擎
+description: 理解 YOJSU 的启动链、驱动、Root 授权、模块与内置引擎
 createTime: 2026/10/24 00:00:00
 permalink: /guide/information/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="新手先读" type="warning" /> <Badge text="概念不等于操作" type="tip" />
 
-FinaSU 涉及内核、启动镜像、Root 授权和模块注入。很多故障来自把不同层的东西混在一起：APK 不是驱动，LKM 不是普通模块，Built-In 也不是另一种“模式开关”。本页先把这些概念分开，再给出操作文章的入口。
+YOJSU 涉及内核、启动镜像、Root 授权和模块注入。很多故障来自把不同层的东西混在一起：APK 不是驱动，LKM 不是普通模块，Built-In 也不是另一种“模式开关”。本页先把这些概念分开，再给出操作文章的入口。
 
 ::: tip 已经有 Root？
 
@@ -26,7 +26,7 @@ FinaSU 涉及内核、启动镜像、Root 授权和模块注入。很多故障�
 
 :::
 
-## 一张图看懂 FinaSU
+## 一张图看懂 YOJSU
 
 ```mermaid
 flowchart LR
@@ -41,15 +41,15 @@ flowchart LR
     G --> H["管理器 / Root 授权 / 模块 / 内置引擎"]
 ```
 
-无论哪种方式，最终都是让内核里的 FinaSU 驱动开始工作，再由 `ksud` 和管理器提供授权、模块与引擎管理。区别在于驱动从哪里来、什么时候加载、重启后是否还在。
+无论哪种方式，最终都是让内核里的 YOJSU 驱动开始工作，再由 `ksud` 和管理器提供授权、模块与引擎管理。区别在于驱动从哪里来、什么时候加载、重启后是否还在。
 
 ## 启动链
 
-Android 开机时，Bootloader 先验证并加载启动镜像，然后启动 Linux 内核和第一个用户态程序 `init`。FinaSU 的持久安装必须在这个早期阶段介入，所以会修改启动链中的某个镜像。
+Android 开机时，Bootloader 先验证并加载启动镜像，然后启动 Linux 内核和第一个用户态程序 `init`。YOJSU 的持久安装必须在这个早期阶段介入，所以会修改启动链中的某个镜像。
 
 ::: table 启动分区
 
-| 分区 | 主要内容 | 与 FinaSU 的关系 |
+| 分区 | 主要内容 | 与 YOJSU 的关系 |
 | --- | --- | --- |
 | `boot` | Linux 内核；部分设备也包含通用 ramdisk | Built-In 替换内核；没有 `init_boot` 时 LKM 修改 ramdisk |
 | `init_boot` | 部分新设备的独立通用 ramdisk | 有它且 KMI 不是 `android12-*` 时，LKM 通常修改这里 |
@@ -80,7 +80,7 @@ A/B 设备有两套系统槽位，常见后缀是 `_a` 和 `_b`。OTA 通常写�
 ::: field `kernelsu.ko`
 @type `LKM / 越狱`
 @default `内核驱动`
-FinaSU 的 Root 驱动。LKM 把它放进 ramdisk，越狱模式在启动后加载它；Built-In 则把它编进内核，不再单独存在。
+YOJSU 的 Root 驱动。LKM 把它放进 ramdisk，越狱模式在启动后加载它；Built-In 则把它编进内核，不再单独存在。
 :::
 
 ::: field `ksuinit`
@@ -111,7 +111,7 @@ FinaSU 的 Root 驱动。LKM 把它放进 ramdisk，越狱模式在启动后加�
 
 ::: important LKM 不是“内核模块页面”里的普通模块
 
-文档里的 LKM 专指 FinaSU 的 Root 驱动 `kernelsu.ko`。管理器“模块”页面里的条目是普通模块或内核模块管理项，与“用什么方式获得 Root”不是同一件事。
+文档里的 LKM 专指 YOJSU 的 Root 驱动 `kernelsu.ko`。管理器“模块”页面里的条目是普通模块或内核模块管理项，与“用什么方式获得 Root”不是同一件事。
 
 :::
 
@@ -160,7 +160,7 @@ Built-In 描述的是“驱动已经编入内核”，GKI 描述的是“通用�
 
 ## Root 授权模型
 
-FinaSU 的 Root 决定发生在内核侧，管理器只是发起请求和展示结果。
+YOJSU 的 Root 决定发生在内核侧，管理器只是发起请求和展示结果。
 
 ### 白名单
 
@@ -187,13 +187,13 @@ App Profile 可以使用默认策略或模板，也可以按应用单独配置�
 
 ### su 兼容
 
-FinaSU 保留 `su` 兼容层：符合条件的应用执行 `/system/bin/su` 时，会被导向 `ksud` 的授权流程。它方便旧应用继续工作，但不会绕过白名单和 App Profile。
+YOJSU 保留 `su` 兼容层：符合条件的应用执行 `/system/bin/su` 时，会被导向 `ksud` 的授权流程。它方便旧应用继续工作，但不会绕过白名单和 App Profile。
 
 ## 模块系统
 
 普通模块通常是带 `module.prop` 的 ZIP。`ksud` 解包到 `/data/adb/modules/<id>/`，并在启动阶段执行模块脚本。
 
-```file-tree title="模块与 FinaSU 数据目录"
+```file-tree title="模块与 YOJSU 数据目录"
 /data/adb
 ├── ksud                      # 用户态命令行工具（文件）
 ├── ksu/
@@ -227,28 +227,28 @@ FinaSU 保留 `su` 兼容层：符合条件的应用执行 `/system/bin/su` 时�
 
 ### 元模块
 
-元模块是在 `module.prop` 中声明 `metamodule=1` 的特殊模块。它接管普通模块的挂载或安装钩子，同时只能有一个活动元模块。FinaSU 默认不要求安装元模块。
+元模块是在 `module.prop` 中声明 `metamodule=1` 的特殊模块。它接管普通模块的挂载或安装钩子，同时只能有一个活动元模块。YOJSU 默认不要求安装元模块。
 
 ## 挂载、注入与内核能力
 
-::: table FinaSU 的模块与注入组件
+::: table YOJSU 的模块与注入组件
 
 | 组件 | 作用 | 依赖 |
 | --- | --- | --- |
-| [Folk Mount](/builtin/folk-mount/) | 选择挂载提供者并注入模块，可委托元模块 | FinaSU 驱动 |
+| [Folk Mount](/builtin/folk-mount/) | 选择挂载提供者并注入模块，可委托元模块 | YOJSU 驱动 |
 | [NoMount](/builtin/nomount/) | 通过内核 VFS 路径重定向注入文件，不建立传统挂载 | 匹配 KMI 的 NoMount 模块 |
 | [FolkZygisk](/builtin/folkzygisk/) | 内置 Zygisk 引擎，在 Zygote 启动阶段注入 | 启用并重启 |
-| [Sui](/builtin/sui/) | Shizuku API 后端 | FinaSU 驱动与 Zygisk |
+| [Sui](/builtin/sui/) | Shizuku API 后端 | YOJSU 驱动与 Zygisk |
 | [SUSFS](/builtin/susfs/) | 隐藏与路径伪装能力接口 | 内核源码集成或已加载 SUSFS-LKM |
 | [指定路径隐藏](/builtin/path-hide/) | 让指定路径在目标应用中不可见的内核后端 | 内核支持路径隐藏 |
 
 :::
 
-FolkZygisk 在检测到外部 Zygisk 提供者时会让位；Sui、LSPosed 等依赖 Zygisk 的功能需要至少一个可用提供者。SUSFS 不是 FinaSU 内置的内核实现；它需要内核源码集成版或已加载的 SUSFS-LKM。源码集成版可在编译期使用默认 Tracepoint 或 ARM64 Built-In 专用的 SUSFS Inline。
+FolkZygisk 在检测到外部 Zygisk 提供者时会让位；Sui、LSPosed 等依赖 Zygisk 的功能需要至少一个可用提供者。SUSFS 不是 YOJSU 内置的内核实现；它需要内核源码集成版或已加载的 SUSFS-LKM。源码集成版可在编译期使用默认 Tracepoint 或 ARM64 Built-In 专用的 SUSFS Inline。
 
 ## SELinux 与隐藏
 
-SELinux 是 Android 的强制访问控制机制。Root 不代表关闭 SELinux；FinaSU 会为授权进程建立相应的域和权限。
+SELinux 是 Android 的强制访问控制机制。Root 不代表关闭 SELinux；YOJSU 会为授权进程建立相应的域和权限。
 
 ::: warning 不要长期关闭 SELinux
 
@@ -286,11 +286,11 @@ SELinux 是 Android 的强制访问控制机制。Root 不代表关闭 SELinux�
 
   不是。Zygisk 是注入机制，需要可用的 Root 或内核能力配合；它本身不提供 Root。
 
-- **FinaSU 自带 SUSFS**
+- **YOJSU 自带 SUSFS**
 
-  不是。SUSFS 需要内核源码集成版或单独加载 SUSFS-LKM；FinaSU 只提供配置界面。
+  不是。SUSFS 需要内核源码集成版或单独加载 SUSFS-LKM；YOJSU 只提供配置界面。
 
-- **Magisk 模块在 FinaSU 下一定可用**
+- **Magisk 模块在 YOJSU 下一定可用**
 
   不一定。模块结构可能兼容，但依赖 Magisk 专有接口或挂载方式的脚本可能失败。
 
@@ -302,9 +302,9 @@ SELinux 是 Android 的强制访问控制机制。Root 不代表关闭 SELinux�
 
 | 术语 | 一句话解释 |
 | --- | --- |
-| Root | 以最高权限执行系统操作；FinaSU 由内核裁决 |
+| Root | 以最高权限执行系统操作；YOJSU 由内核裁决 |
 | KernelSU 系 | 由内核驱动提供 Root、管理器负责授权的一类方案 |
-| LKM | 可加载内核模块；本文特指 FinaSU 的 Root 驱动 |
+| LKM | 可加载内核模块；本文特指 YOJSU 的 Root 驱动 |
 | Built-In | 驱动直接编入 Linux 内核 |
 | 越狱 / late load | 系统启动后临时加载驱动，重启失效 |
 | ramdisk | 启动镜像中的早期用户态文件系统 |
@@ -361,7 +361,7 @@ Root 按 UID 和 App Profile 管理。检查白名单、默认策略、Root Prof
 - [LKM 安装](/guide/install/lkm/)
 - [Built-In 安装](/guide/install/built-in/)
 - [越狱模式安装](/guide/install/jailbreak/)
-- [更新 FinaSU](/guide/update/)
+- [更新 YOJSU](/guide/update/)
 - [常见问题](/guide/faq/)
 - [动态管理器](/manager/dynamic-manager/)
 - [救砖](/guide/rescue-bootloop/)

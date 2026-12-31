@@ -30,7 +30,7 @@ copyright:
 
 ```file-tree title="本地备份位置"
 Download/
-└── FinaSU/
+└── YOJSU/
     ├── modules/
     ├── allowlist/
     └── boot/
@@ -205,7 +205,7 @@ flowchart TD
 
 :::: collapse accordion
 
-- **为什么默认备份到 Download/FinaSU？**
+- **为什么默认备份到 Download/YOJSU？**
 
   该目录用户可见、便于拷出，并且不会随管理器卸载自动消失。分区镜像较大，记得定期清理。
 
@@ -229,7 +229,7 @@ flowchart TD
 
 ## 相关页面
 
-- [更新 FinaSU](/guide/update/)
+- [更新 YOJSU](/guide/update/)
 - [安装与刷写](/guide/install/)
 - [救砖](/guide/rescue-bootloop/)
 - [App Profile](/manager/app-profile/)

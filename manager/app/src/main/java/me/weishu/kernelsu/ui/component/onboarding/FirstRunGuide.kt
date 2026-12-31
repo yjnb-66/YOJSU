@@ -197,7 +197,7 @@ private fun FirstRunGuideMaterial(
                                         icon = { GuideIcon(Icons.AutoMirrored.Outlined.MenuBook) },
                                     ) {
                                         LinkBlock(
-                                            url = stringResource(R.string.home_learn_finasu_url),
+                                            url = stringResource(R.string.home_learn_yojsu_url),
                                             action = stringResource(R.string.guide_docs_action),
                                         )
                                     }

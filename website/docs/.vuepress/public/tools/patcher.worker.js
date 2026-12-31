@@ -3,7 +3,7 @@
 // starts, so the site itself carries no modules.
 
 const wasmUrl = new URL("./patcher.wasm", self.location.href).href;
-const PROJECT = "LyraVoid/FinaSU";
+const PROJECT = "yjnb-66/YOJSU";
 const RELEASE_API = `https://api.github.com/repos/${PROJECT}/releases/latest`;
 // Release downloads carry no CORS header, so they only load through a mirror.
 // Same order the Manager uses (see data/network/GithubMirror.kt); re-measure

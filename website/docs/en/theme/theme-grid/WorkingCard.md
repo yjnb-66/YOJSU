@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="Independent surface" type="tip" /> <Badge text="Long-press editing supported" type="info" /> <Badge text="Image present is not the same as enabled" type="warning" />
 
-The Grid working card is currently the only working card surface in FinaSU that has an image, opacity, dim and element hiding items at the same time. The StatsUI grid top reuses the same configuration.
+The Grid working card is currently the only working card surface in YOJSU that has an image, opacity, dim and element hiding items at the same time. The StatsUI grid top reuses the same configuration.
 
 ## Complete Options
 
@@ -47,7 +47,7 @@ surface.layout.grid.workCard.flag.hide_text
 surface.layout.grid.workCard.flag.hide_mode
 ```
 
-The compatibility implementation also writes `isGridWorkingCardBackgroundEnabled`, `gridWorkingCardBackgroundOpacity`, `gridWorkingCardBackgroundDim`, the day and night opacities and the three hiding flags. FinaSU reads the primary keys first, then falls back to the historic keys.
+The compatibility implementation also writes `isGridWorkingCardBackgroundEnabled`, `gridWorkingCardBackgroundOpacity`, `gridWorkingCardBackgroundDim`, the day and night opacities and the three hiding flags. YOJSU reads the primary keys first, then falls back to the historic keys.
 
 ## Image and Enabling
 

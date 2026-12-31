@@ -52,8 +52,8 @@ class KeystoreSecretStoreTest {
     companion object {
         private const val PREFS_NAME = "keystore_migration_test"
         private const val ENTRY = "migration-probe"
-        private const val SECRET = "finasu-keystore-migration"
-        private const val CURRENT_ALIAS = "finasu_keystore_migration_test_v1"
+        private const val SECRET = "yojsu-keystore-migration"
+        private const val CURRENT_ALIAS = "yojsu_keystore_migration_test_v1"
         private const val LEGACY_ALIAS = "folksu_keystore_migration_test_v1"
     }
 }

@@ -1,6 +1,6 @@
 ---
 title: FolkZygisk
-description: Selection, injection state, boot protection and troubleshooting for the built-in FinaSU Zygisk engine
+description: Selection, injection state, boot protection and troubleshooting for the built-in YOJSU Zygisk engine
 createTime: 2026/10/25 00:00:00
 permalink: /en/builtin/folkzygisk/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="Zygisk Provider" type="info" /> <Badge text="Chosen on the Next Boot" type="warning" /> <Badge text="Supports 32/64-bit" type="tip" />
 
-==FolkZygisk is the Zygisk provider built into FinaSU==. During boot it injects the Zygisk runtime components into Zygote, so that Zygisk modules installed in the module directory can enter app processes. It is itself one of the backends Sui can use, but Sui is not its only user.
+==FolkZygisk is the Zygisk provider built into YOJSU==. During boot it injects the Zygisk runtime components into Zygote, so that Zygisk modules installed in the module directory can enter app processes. It is itself one of the backends Sui can use, but Sui is not its only user.
 
 ::: important The Switch Does Not Mean Currently Injected
 
@@ -26,7 +26,7 @@ The switch on the feature page means **whether to attempt FolkZygisk on the next
 
 ```mermaid
 flowchart LR
-    A["FinaSU boot flow"] --> B{"An external Zygisk provider exists?"}
+    A["YOJSU boot flow"] --> B{"An external Zygisk provider exists?"}
     B -->|Yes| C["FolkZygisk stands down"]
     B -->|No| D["Start the FolkZygisk monitor"]
     D --> E["Start daemons per ABI"]
@@ -52,7 +52,7 @@ Whether a module needs Zygisk, which Android versions it supports, and whether i
 
 2. **Check for an external provider**
 
-   If an external provider appears in the list, the external implementation will take over on the next boot. FinaSU will not modify, uninstall or rewrite that module.
+   If an external provider appears in the list, the external implementation will take over on the next boot. YOJSU will not modify, uninstall or rewrite that module.
 
 3. **Turn on the switch**
 
@@ -70,7 +70,7 @@ Whether a module needs Zygisk, which Android versions it supports, and whether i
 
 ::: tip Note for Sui Users
 
-A working FinaSU driver and an enabled FolkZygisk switch do not automatically equal a working Sui. Also confirm that a Zygisk provider really works in this boot, then check Sui's own service state.
+A working YOJSU driver and an enabled FolkZygisk switch do not automatically equal a working Sui. Also confirm that a Zygisk provider really works in this boot, then check Sui's own service state.
 
 :::
 
@@ -92,7 +92,7 @@ This stand-down does not modify the external module and does not consume the bui
 | --- | --- |
 | Current boot | The external provider has priority at boot; the built-in FolkZygisk does not start injection |
 | Sui | An external compatible provider can serve as the Sui backend, and Sui can run |
-| Injection verification | FinaSU cannot verify the external provider's full injection result |
+| Injection verification | YOJSU cannot verify the external provider's full injection result |
 | Module management | FolkZygisk will not update, disable or repair the external provider for you |
 | Restoring the built-in engine | After the external provider is removed or disabled, the next boot chooses again |
 
@@ -181,9 +181,9 @@ FolkZygisk writes a protection record for every boot attempt. After three consec
 
 ## Safe Mode and Magisk
 
-When safe mode or Magisk is detected, the boot stage skips the built-in Zygisk injection. This avoids stacking the boot flow of another Root environment on top of FinaSU.
+When safe mode or Magisk is detected, the boot stage skips the built-in Zygisk injection. This avoids stacking the boot flow of another Root environment on top of YOJSU.
 
-If Magisk and FinaSU both exist, do not treat the FolkZygisk state as the only entry point for Root or module diagnostics. Handle the coexistence of the two Root environments first.
+If Magisk and YOJSU both exist, do not treat the FolkZygisk state as the only entry point for Root or module diagnostics. Handle the coexistence of the two Root environments first.
 
 ## Modules and Compatibility
 
@@ -232,7 +232,7 @@ Common reasons are that no reboot has happened yet, the current boot has no vali
 
 ### It shows an external provider takeover. Can Sui still be used?
 
-Yes, Sui can run when the external provider is compatible. However, FinaSU cannot verify the external provider's injection result, so you need to verify it in practice in Sui and in compatible apps.
+Yes, Sui can run when the external provider is compatible. However, YOJSU cannot verify the external provider's injection result, so you need to verify it in practice in Sui and in compatible apps.
 
 ### How do I try again after three failures
 
@@ -283,4 +283,4 @@ The Manager is the main entry point for lifecycle operations. The command line s
 - Reboot fully once after changing a provider or modules.
 - On repeated failures, read the failure code first instead of relying on a fourth or fifth reboot to get lucky.
 - Do not treat "Sui can start" as proof that FolkZygisk injection is definitely healthy.
-- The external provider's logs and compatibility are the external implementation's responsibility; FinaSU can only report the facts it detects.
+- The external provider's logs and compatibility are the external implementation's responsibility; YOJSU can only report the facts it detects.

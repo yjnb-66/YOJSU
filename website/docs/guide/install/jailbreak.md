@@ -1,6 +1,6 @@
 ---
 title: 越狱模式安装
-description: 不修改启动分区、在当前系统会话内加载 FinaSU 驱动的完整说明
+description: 不修改启动分区、在当前系统会话内加载 YOJSU 驱动的完整说明
 createTime: 2026/10/24 00:00:00
 permalink: /guide/install/jailbreak/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="会话级" type="warning" /> <Badge text="不修改启动分区" type="tip" />
 
-越狱模式（late load）在当前系统启动后加载 FinaSU 驱动，不修改 `boot` 或 `init_boot`。它适合无法或不想修改启动分区的设备，但 Root 只对当前启动会话有效，普通重启后会消失。
+越狱模式（late load）在当前系统启动后加载 YOJSU 驱动，不修改 `boot` 或 `init_boot`。它适合无法或不想修改启动分区的设备，但 Root 只对当前启动会话有效，普通重启后会消失。
 
 ::: tip 已经有 Root？
 
@@ -37,7 +37,7 @@ copyright:
 ```mermaid
 flowchart LR
     A["已有提权入口"] --> B["取得 uid 0 / 绕过 seccomp"]
-    B --> C["执行 FinaSU ksud late-load"]
+    B --> C["执行 YOJSU ksud late-load"]
     C --> D["加载 kernelsu.ko"]
     D --> E["建立 SELinux 域与授权模型"]
     E --> F["管理器识别 Jailbreak mode"]
@@ -52,10 +52,10 @@ flowchart LR
 ::: field 提权入口
 @type `必需`
 @default `CVE 或 Magica`
-设备需要有可用的 CVE 提权工具，或满足 FinaSU 首页 Jailbreak 的 Magica/Permissive SELinux 条件。
+设备需要有可用的 CVE 提权工具，或满足 YOJSU 首页 Jailbreak 的 Magica/Permissive SELinux 条件。
 :::
 
-::: field FinaSU 载荷
+::: field YOJSU 载荷
 @type `必需`
 @default `ksud + kernelsu.ko`
 确认 APK 内包含对应 ABI 的 `ksud` 和对应 KMI 的 `kernelsu.ko`。
@@ -70,7 +70,7 @@ CVE 工具通常按 `uname -r` 精确匹配内核；不匹配时不要反复尝�
 ::: field 自启动
 @type `自动越狱时必需`
 @default `允许`
-使用 FinaSU 首页的自动越狱时，需要允许管理器自启动。
+使用 YOJSU 首页的自动越狱时，需要允许管理器自启动。
 :::
 
 ::: field 救砖方案
@@ -87,9 +87,9 @@ CVE 工具通常按 `uname -r` 精确匹配内核；不匹配时不要反复尝�
 
 :::
 
-## 入口一：FinaSU 首页 Jailbreak
+## 入口一：YOJSU 首页 Jailbreak
 
-FinaSU 管理器内置了一条兼容越狱路径。它由 `AppZygotePreload` 触发，执行随包的 `ksud late-load --magica 5555 --package-name <当前管理器包名>`，成功后强制停止并重新启动管理器。
+YOJSU 管理器内置了一条兼容越狱路径。它由 `AppZygotePreload` 触发，执行随包的 `ksud late-load --magica 5555 --package-name <当前管理器包名>`，成功后强制停止并重新启动管理器。
 
 ::: steps
 
@@ -123,7 +123,7 @@ FinaSU 管理器内置了一条兼容越狱路径。它由 `AppZygotePreload` �
 
 ## 入口二：CVE 提权工具
 
-当前更常见的做法是先通过 CVE 漏洞从一个普通未授权应用提权到 uid 0，再执行 FinaSU 的 `ksud late-load`。例如 GhostLock 利用 CVE-2026-43499 在匹配的内核上取得 uid 0 并绕过 seccomp，然后调用：
+当前更常见的做法是先通过 CVE 漏洞从一个普通未授权应用提权到 uid 0，再执行 YOJSU 的 `ksud late-load`。例如 GhostLock 利用 CVE-2026-43499 在匹配的内核上取得 uid 0 并绕过 seccomp，然后调用：
 
 ```sh
 ksud late-load --kmi <KMI> --allow-shell
@@ -131,7 +131,7 @@ ksud late-load --kmi <KMI> --allow-shell
 
 公开实现见 [YuKongA/ghostlock-app](https://github.com/YuKongA/ghostlock-app)。它按设备 `uname -r` 精确匹配内核 profile；内核不匹配或漏洞已修复时不能使用。
 
-::: warning GhostLock 默认不认识 FinaSU
+::: warning GhostLock 默认不认识 YOJSU
 
 GhostLock 查找 `ksud` 的顺序是：
 
@@ -140,15 +140,15 @@ GhostLock 查找 `ksud` 的顺序是：
 3. `/data/local/tmp/ksud`
 4. `/data/adb/ksu/bin/ksud`
 
-FinaSU 不在 GhostLock 的默认包名列表中。如果设备上还装着旧管理器，GhostLock 可能优先使用旧 `ksud`。要让它加载 FinaSU，可以卸载旧管理器，或直接替换 GhostLock 工作目录中的 `ksud`，或者在确认前两项不存在后把 FinaSU 的 `ksud` 放到 `/data/local/tmp/ksud`。
+YOJSU 不在 GhostLock 的默认包名列表中。如果设备上还装着旧管理器，GhostLock 可能优先使用旧 `ksud`。要让它加载 YOJSU，可以卸载旧管理器，或直接替换 GhostLock 工作目录中的 `ksud`，或者在确认前两项不存在后把 YOJSU 的 `ksud` 放到 `/data/local/tmp/ksud`。
 
 :::
 
 ::: steps
 
-1. **准备 FinaSU 的 ksud**
+1. **准备 YOJSU 的 ksud**
 
-   安装官方 FinaSU 管理器，或从 APK 中取出对应 ABI 的 `libksud.so`。它本质上就是可执行的 `ksud`，需要时改名为 `ksud`。
+   安装官方 YOJSU 管理器，或从 APK 中取出对应 ABI 的 `libksud.so`。它本质上就是可执行的 `ksud`，需要时改名为 `ksud`。
 
 2. **推送到设备**
 
@@ -162,9 +162,9 @@ FinaSU 不在 GhostLock 的默认包名列表中。如果设备上还装着旧�
 
    在 GhostLock 中运行对应内核的 profile。日志应出现 `ksud=...`、`late-load kmi=...` 和 `late-load exit=0`，随后能检测到 `kernelsu` 模块。
 
-5. **验证 FinaSU**
+5. **验证 YOJSU**
 
-   打开 FinaSU，首页应显示 **Jailbreak mode** 且 Root 可用。没有进入该状态时，先检查 GhostLock 实际使用的 `ksud` 路径和 KMI。
+   打开 YOJSU，首页应显示 **Jailbreak mode** 且 Root 可用。没有进入该状态时，先检查 GhostLock 实际使用的 `ksud` 路径和 KMI。
 
 :::
 
@@ -174,7 +174,7 @@ FinaSU 不在 GhostLock 的默认包名列表中。如果设备上还装着旧�
 
 ```sh
 # 把 arm64-v8a 换成设备实际 ABI
-unzip -p FinaSU.apk lib/arm64-v8a/libksud.so > ksud
+unzip -p YOJSU.apk lib/arm64-v8a/libksud.so > ksud
 ```
 
 @tab 推送到临时目录
@@ -196,23 +196,23 @@ GhostLock 需要与设备内核精确匹配的 profile，不能只凭 Android �
 
 如果提权工具支持选择已安装的管理器，应优先使用这种方式。工具会从所选管理器的原生库目录读取 `libksud.so`（本质上就是 `ksud`），而不是只认写死的 KernelSU 或分支包名。
 
-使用时选择 FinaSU 管理器即可。官方构建的包名通常是 `me.yuki.fina`，PR 构建是 `me.yuki.fina.pr`，自定义构建可能不同；以设备上实际安装的包名为准。工具应当读取这个包内的 `libksud.so`，而不是旧管理器留下的副本。
+使用时选择 YOJSU 管理器即可。官方构建的包名通常是 `yojyu.ovo`，PR 构建是 `yojyu.ovo.pr`，自定义构建可能不同；以设备上实际安装的包名为准。工具应当读取这个包内的 `libksud.so`，而不是旧管理器留下的副本。
 
 ::: tip 为什么优先用动态工具
 
-这样不需要手工替换 `ksud`，也不会因为工具的固定包名列表而误用旧管理器。只要工具每次运行都重新解析所选管理器，FinaSU 更新 APK 后也会使用新的 `ksud`；如果工具缓存了旧路径，需要重新选择管理器或清除它的缓存。
+这样不需要手工替换 `ksud`，也不会因为工具的固定包名列表而误用旧管理器。只要工具每次运行都重新解析所选管理器，YOJSU 更新 APK 后也会使用新的 `ksud`；如果工具缓存了旧路径，需要重新选择管理器或清除它的缓存。
 
 :::
 
 ::: warning 动态选择管理器不等于自动提权
 
-工具仍需对应的 CVE 或内核 profile 才能取得 uid 0。选择 FinaSU 只解决“用哪一份 `ksud`”的问题，不会绕过设备内核的漏洞匹配条件。
+工具仍需对应的 CVE 或内核 profile 才能取得 uid 0。选择 YOJSU 只解决“用哪一份 `ksud`”的问题，不会绕过设备内核的漏洞匹配条件。
 
 :::
 
 ## 入口四：固定工具替换载荷
 
-如果设备只能通过某个固定工具触发越狱，可以尝试让它执行 FinaSU 的载荷。这类工具最终通常只是执行数据目录中的某个 `ksud`，再由这个 `ksud` 加载同目录或内嵌的 `kernelsu.ko`；因此==替换工具实际执行的 `ksud`，通常就能让它加载 FinaSU 驱动==。部分工具还会直接加载自己的 `kernelsu.ko`，这时需要同时替换对应的模块和配置。
+如果设备只能通过某个固定工具触发越狱，可以尝试让它执行 YOJSU 的载荷。这类工具最终通常只是执行数据目录中的某个 `ksud`，再由这个 `ksud` 加载同目录或内嵌的 `kernelsu.ko`；因此==替换工具实际执行的 `ksud`，通常就能让它加载 YOJSU 驱动==。部分工具还会直接加载自己的 `kernelsu.ko`，这时需要同时替换对应的模块和配置。
 
 ::: steps
 
@@ -220,21 +220,21 @@ GhostLock 需要与设备内核精确匹配的 profile，不能只凭 Android �
 
    不要只凭文件名猜。查看工具的数据目录、日志和启动脚本，确认它执行的是 `/data/adb/ksud`、自带目录中的 `ksud`，还是从 APK 解压出的二进制。先把原文件完整备份。
 
-2. **准备匹配的 FinaSU 载荷**
+2. **准备匹配的 YOJSU 载荷**
 
-   从官方 FinaSU APK 的 `lib/<ABI>/libksud.so`（本质上是可执行的 `ksud`）或发布包中的独立 `ksud` 取出对应版本。工具只执行 `ksud` 时，它会从内嵌资源加载匹配 KMI 的模块；工具直接加载模块时，还要准备与该 KMI 匹配的 `<KMI>_kernelsu.ko`。ABI、KMI 或架构不匹配时不要替换。
+   从官方 YOJSU APK 的 `lib/<ABI>/libksud.so`（本质上是可执行的 `ksud`）或发布包中的独立 `ksud` 取出对应版本。工具只执行 `ksud` 时，它会从内嵌资源加载匹配 KMI 的模块；工具直接加载模块时，还要准备与该 KMI 匹配的 `<KMI>_kernelsu.ko`。ABI、KMI 或架构不匹配时不要替换。
 
 3. **按原路径替换并保留权限**
 
-   用 FinaSU 的 `ksud` 覆盖工具实际执行的那个文件，保持原文件名、可执行权限和 SELinux 上下文。只替换载荷，不要用工具的状态文件覆盖 `/data/adb/ksu` 中的授权或 Profile。
+   用 YOJSU 的 `ksud` 覆盖工具实际执行的那个文件，保持原文件名、可执行权限和 SELinux 上下文。只替换载荷，不要用工具的状态文件覆盖 `/data/adb/ksu` 中的授权或 Profile。
 
 4. **处理固定包名**
 
-   如果工具还写死了旧管理器的包名或 Activity，优先把启动目标改成 FinaSU；改不了时，FinaSU 驱动仍可能已经加载，但工具会重启旧管理器。此时手动打开 FinaSU，检查首页是否进入 **Jailbreak mode**。
+   如果工具还写死了旧管理器的包名或 Activity，优先把启动目标改成 YOJSU；改不了时，YOJSU 驱动仍可能已经加载，但工具会重启旧管理器。此时手动打开 YOJSU，检查首页是否进入 **Jailbreak mode**。
 
 5. **运行并验证**
 
-   重新执行工具的越狱流程，查看日志中实际加载的模块和 `ksud` 版本。只有 FinaSU 首页显示 **Jailbreak mode**，并且 Root 可用，才算切换成功。
+   重新执行工具的越狱流程，查看日志中实际加载的模块和 `ksud` 版本。只有 YOJSU 首页显示 **Jailbreak mode**，并且 Root 可用，才算切换成功。
 
 6. **保留回退文件**
 
@@ -252,13 +252,13 @@ GhostLock 需要与设备内核精确匹配的 profile，不能只凭 Android �
 
 ::: timeline 一次越狱会话
 
-- 系统正常启动，此时没有 FinaSU Root
+- 系统正常启动，此时没有 YOJSU Root
   time=启动 type=tip
 
 - CVE 或 Magica 取得 uid 0
   time=提权
 
-- `ksud late-load` 加载 FinaSU 驱动
+- `ksud late-load` 加载 YOJSU 驱动
   time=加载
 
 - 管理器重新启动并识别 Jailbreak mode
@@ -334,7 +334,7 @@ GhostLock 需要与设备内核精确匹配的 profile，不能只凭 Android �
 
 ```file-tree title="越狱相关位置"
 /data/adb
-├── ksud                      # FinaSU 用户态命令行工具
+├── ksud                      # YOJSU 用户态命令行工具
 ├── ksu/
 │   ├── .allowlist            # 授权状态
 │   └── profile/              # App Profile
@@ -356,7 +356,7 @@ GhostLock 需要与设备内核精确匹配的 profile，不能只凭 Android �
 
 - **CVE 工具提示 ksud 缺失**
 
-  工具没有找到 FinaSU 的 `ksud`。把 APK 内的 `libksud.so` 放到它能读取的位置，或改用动态提权工具选择 FinaSU。
+  工具没有找到 YOJSU 的 `ksud`。把 APK 内的 `libksud.so` 放到它能读取的位置，或改用动态提权工具选择 YOJSU。
 
 - **工具使用了旧管理器的 ksud**
 
@@ -366,7 +366,7 @@ GhostLock 需要与设备内核精确匹配的 profile，不能只凭 Android �
 
   内核 profile 不匹配或漏洞已被修复。不要在不支持的内核上反复尝试。
 
-- **显示越狱成功但 FinaSU 没有 Root**
+- **显示越狱成功但 YOJSU 没有 Root**
 
   可能仍在操作旧管理器或旧载荷。检查日志中的 `ksud` 路径、`late-load` 退出状态和 KMI。
 
@@ -376,7 +376,7 @@ GhostLock 需要与设备内核精确匹配的 profile，不能只凭 Android �
 
 - **模块没有挂载**
 
-  确认模块支持 FinaSU 的挂载方式，并检查 Folk Mount 提供方。越狱模式不会改变模块兼容性。
+  确认模块支持 YOJSU 的挂载方式，并检查 Folk Mount 提供方。越狱模式不会改变模块兼容性。
 
 - **设备无法开机**
 
@@ -397,7 +397,7 @@ GhostLock 需要与设备内核精确匹配的 profile，不能只凭 Android �
 首页 Jailbreak 和 CVE 工具是什么关系？
 
 {.}
-首页按钮是 FinaSU 自带的兼容路径，依赖 Permissive SELinux 或 Magica。CVE 工具则是先利用漏洞取得 uid 0，再执行 FinaSU 的 `ksud late-load`。
+首页按钮是 YOJSU 自带的兼容路径，依赖 Permissive SELinux 或 Magica。CVE 工具则是先利用漏洞取得 uid 0，再执行 YOJSU 的 `ksud late-load`。
 
 {用户}
 为什么固定工具会认错管理器？
@@ -409,7 +409,7 @@ GhostLock 需要与设备内核精确匹配的 profile，不能只凭 Android �
 替换 ksud 后还需要替换 kernelsu.ko 吗？
 
 {.}
-如果工具只执行 `ksud`，FinaSU 的 `ksud` 会从内嵌资源加载模块；如果工具直接加载固定的 `kernelsu.ko`，就需要同时替换模块。
+如果工具只执行 `ksud`，YOJSU 的 `ksud` 会从内嵌资源加载模块；如果工具直接加载固定的 `kernelsu.ko`，就需要同时替换模块。
 
 {用户}
 越狱后可以长期使用吗？

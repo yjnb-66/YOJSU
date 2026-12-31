@@ -11,12 +11,12 @@ export default defineUserConfig({
   lang: 'zh-CN',
   locales: {
     '/': {
-      title: 'FinaSU',
+      title: 'YOJSU',
       lang: 'zh-CN',
       description: '基于内核的 Android Root 方案',
     },
     '/en/': {
-      title: 'FinaSU',
+      title: 'YOJSU',
       lang: 'en-US',
       description: 'A kernel-based Root solution for Android',
     },
@@ -29,7 +29,7 @@ export default defineUserConfig({
   bundler: viteBundler(),
   shouldPrefetch: false,
 
-  docsRepo: 'https://github.com/LyraVoid/FinaSU',
+  docsRepo: 'https://github.com/yjnb-66/YOJSU',
   docsDir: 'website',
   docsBranch: 'refactor/docs',
 

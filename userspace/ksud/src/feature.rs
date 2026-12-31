@@ -230,7 +230,7 @@ pub fn detect_external_changes(stage: &str) {
         let changes = changed_features(&snapshot.values, &actual);
         if !changes.is_empty() {
             log::warn!(
-                "Features changed outside FinaSU after {stage}: {}",
+                "Features changed outside YOJSU after {stage}: {}",
                 serde_json::to_string(&changes)?
             );
         }
@@ -617,7 +617,7 @@ pub fn init_features() -> Result<()> {
         let name = FeatureId::from_u32(*id).map_or("unknown", FeatureId::name);
         if modules.len() > 1 {
             log::warn!(
-                "Feature '{name}' is declared by multiple modules ({}); FinaSU will not write or check it",
+                "Feature '{name}' is declared by multiple modules ({}); YOJSU will not write or check it",
                 modules.join(", ")
             );
         } else {

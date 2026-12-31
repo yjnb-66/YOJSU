@@ -27,7 +27,7 @@ copyright:
 
 ::: warning 这里的 LKM 不是第三方内核模块
 
-“LKM”专指 FinaSU 的 Root 驱动 `kernelsu.ko`。管理器“内核模块”页面里的条目由 `ksud kmod` 管理，与获得 Root 无关。
+“LKM”专指 YOJSU 的 Root 驱动 `kernelsu.ko`。管理器“内核模块”页面里的条目由 `ksud kmod` 管理，与获得 Root 无关。
 
 :::
 
@@ -67,7 +67,7 @@ Android 17 的 6.18 分成 `android17-6.18-kg5` 和 `android17-6.18-kg6` 两份�
 
 1. **准备管理器与备份**
 
-   安装官方 FinaSU 管理器，确认当前 KMI，并备份 `boot`、`init_boot` 或管理器提示的分区。
+   安装官方 YOJSU 管理器，确认当前 KMI，并备份 `boot`、`init_boot` 或管理器提示的分区。
 
 2. **在管理器中选择安装方式**
 
@@ -106,11 +106,11 @@ ksud boot-patch -b boot.img -m android15-6.6_kernelsu.ko
 
 ### 驱动文件从哪里来
 
-FinaSU release 会提供 `FinaSU_<tag>_kernel-bundle.zip`，其中包含 arm64 与 x86_64 各个 KMI 的驱动和 `ksud`：
+YOJSU release 会提供 `YOJSU_<tag>_kernel-bundle.zip`，其中包含 arm64 与 x86_64 各个 KMI 的驱动和 `ksud`：
 
 ::: file-tree title="kernel-bundle.zip"
 
-- FinaSU_\<tag\>_kernel-bundle.zip
+- YOJSU_\<tag\>_kernel-bundle.zip
   - arm64/
     - android15-6.6_kernelsu.ko
     - ...
@@ -124,7 +124,7 @@ FinaSU release 会提供 `FinaSU_<tag>_kernel-bundle.zip`，其中包含 arm64 �
 
 :::
 
-面向真实设备安装时，优先使用管理器内置的完整 release 资产。如果必须手动选择本地 `.ko`，应使用 FinaSU 为同一 KMI 构建的驱动；文件名写得一致并不能证明文件兼容。来源不明的 `.ko` 不应加载。
+面向真实设备安装时，优先使用管理器内置的完整 release 资产。如果必须手动选择本地 `.ko`，应使用 YOJSU 为同一 KMI 构建的驱动；文件名写得一致并不能证明文件兼容。来源不明的 `.ko` 不应加载。
 
 ::: warning 本地 LKM 不是通用文件
 
@@ -154,15 +154,15 @@ LKM 模式下，当管理器自带的内置驱动与当前运行版本不一致�
 
 :::: steps
 
-1. **接入 FinaSU 驱动**
+1. **接入 YOJSU 驱动**
 
    在目标内核源码根目录执行：
 
    ```sh
-   /path/to/FinaSU/kernel/setup.sh --dir /path/to/FinaSU
+   /path/to/YOJSU/kernel/setup.sh --dir /path/to/YOJSU
    ```
 
-   `setup.sh` 会创建 `drivers/kernelsu` 链接，并在 `drivers/Makefile` 与 `drivers/Kconfig` 中加入驱动入口。GKI 源码会自动使用 `common/drivers`。保留 FinaSU 仓库的 `.git`，完整版本号才能正常显示。
+   `setup.sh` 会创建 `drivers/kernelsu` 链接，并在 `drivers/Makefile` 与 `drivers/Kconfig` 中加入驱动入口。GKI 源码会自动使用 `common/drivers`。保留 YOJSU 仓库的 `.git`，完整版本号才能正常显示。
 
 2. **启用内核选项**
 
@@ -198,9 +198,9 @@ LKM 模式下，当管理器自带的内置驱动与当前运行版本不一致�
 
 ### 管理器签名
 
-内核校验的是管理器 APK 内签名证书的 DER 数据，不是 APK 文件本身的哈希。官方 FinaSU 管理器证书（`CN=FolkSU`）的签名信息已经公开，位于第二签名槽：
+内核校验的是管理器 APK 内签名证书的 DER 数据，不是 APK 文件本身的哈希。官方 YOJSU 管理器证书（`CN=FolkSU`）的签名信息已经公开，位于第二签名槽：
 
-| 参数 | 官方 FinaSU 管理器 |
+| 参数 | 官方 YOJSU 管理器 |
 | --- | --- |
 | 证书长度 | `0x02cc`（716 字节） |
 | 证书 SHA-256 | `2d89b50aaf1db013c2b6738f973f48b62ea21a3a8d7216bfec3521065d448458` |
@@ -222,7 +222,7 @@ make ... \
 自行重签的 APK 不能使用上面的官方哈希，需要从**最终要安装的那份 APK**导出证书。准备 Android SDK Build-Tools 中的 `apksigner`：
 
 ```sh
-manager_apk=/path/to/FinaSU_vX.Y.Z.apk
+manager_apk=/path/to/YOJSU_vX.Y.Z.apk
 
 apksigner verify --print-certs-pem "$manager_apk" |
   openssl x509 -outform DER > manager-cert.der
@@ -239,7 +239,7 @@ printf 'size=%s\nhash=%s\n' "$cert_size" "$cert_hash"
 
 ### SUSFS
 
-只有在内核目标版本匹配时，才应用 SUSFS 补丁并启用 `CONFIG_KSU_SUSFS`。当前集成还要求 `CONFIG_KSU=y` 和 `CONFIG_THREAD_INFO_IN_TASK=y`。FinaSU 仓库提供对接入口，但不包含 SUSFS 内核实现（`fs/susfs.c` 及各内核版本钩子）。
+只有在内核目标版本匹配时，才应用 SUSFS 补丁并启用 `CONFIG_KSU_SUSFS`。当前集成还要求 `CONFIG_KSU=y` 和 `CONFIG_THREAD_INFO_IN_TASK=y`。YOJSU 仓库提供对接入口，但不包含 SUSFS 内核实现（`fs/susfs.c` 及各内核版本钩子）。
 
 默认仍使用 Tracepoint。明确需要 SUSFS 直接入口时，再启用 `CONFIG_KSU_HOOK_SUSFS_INLINE`；它只支持 ARM64 Built-In，并要求补丁包含构建检查所需的全部 `ksu_handle_*` 调用。`CONFIG_KSU_SUSFS` 本身不选择后端。
 
@@ -247,7 +247,7 @@ printf 'size=%s\nhash=%s\n' "$cert_size" "$cert_hash"
 
 ### 自己构建 LKM
 
-这是维护者流程，普通安装不需要执行。需要 Docker 和目标 KMI 对应的 DDK 镜像，FinaSU 默认只构建 `android15-6.6`：
+这是维护者流程，普通安装不需要执行。需要 Docker 和目标 KMI 对应的 DDK 镜像，YOJSU 默认只构建 `android15-6.6`：
 
 ```sh
 KMIS=android15-6.6 ./build.sh lkm

@@ -10,16 +10,16 @@ import org.junit.Test
 
 class WebDavBrowserTest {
 
-    private val baseUrl = "https://example.com/dav/FinaSU/"
-    private val basePath = "/dav/FinaSU"
+    private val baseUrl = "https://example.com/dav/YOJSU/"
+    private val basePath = "/dav/YOJSU"
 
     private fun browser(transport: TestWebDavTransport) = WebDavBrowser(transport, baseUrl)
 
     @Test
     fun `list reports collections before files and hides the directory itself`() {
         val transport = TestWebDavTransport(basePath)
-        transport.addCollection("/dav/FinaSU/boot")
-        transport.files["/dav/FinaSU/manifest.json"] = "{}".toByteArray()
+        transport.addCollection("/dav/YOJSU/boot")
+        transport.files["/dav/YOJSU/manifest.json"] = "{}".toByteArray()
 
         val entries = runBlocking { browser(transport).list("") }.getOrThrow()
 
@@ -30,9 +30,9 @@ class WebDavBrowserTest {
     @Test
     fun `list of a subdirectory returns only its direct children`() {
         val transport = TestWebDavTransport(basePath)
-        transport.files["/dav/FinaSU/boot/boot-stock-abc.img"] = ByteArray(16)
-        transport.files["/dav/FinaSU/boot/boot-stock-abc.meta.json"] = "{}".toByteArray()
-        transport.files["/dav/FinaSU/allowlist/a.json"] = "{}".toByteArray()
+        transport.files["/dav/YOJSU/boot/boot-stock-abc.img"] = ByteArray(16)
+        transport.files["/dav/YOJSU/boot/boot-stock-abc.meta.json"] = "{}".toByteArray()
+        transport.files["/dav/YOJSU/allowlist/a.json"] = "{}".toByteArray()
 
         val entries = runBlocking { browser(transport).list("boot") }.getOrThrow()
 
@@ -52,7 +52,7 @@ class WebDavBrowserTest {
     @Test
     fun `read bounds the preview to the requested number of bytes`() {
         val transport = TestWebDavTransport(basePath)
-        transport.files["/dav/FinaSU/manifest.json"] = ByteArray(1000) { 'a'.code.toByte() }
+        transport.files["/dav/YOJSU/manifest.json"] = ByteArray(1000) { 'a'.code.toByte() }
 
         val preview = runBlocking { browser(transport).read("manifest.json", maxBytes = 32) }.getOrThrow()
 
@@ -63,8 +63,8 @@ class WebDavBrowserTest {
     fun `downloadTo streams the payload into the target file`() {
         val transport = TestWebDavTransport(basePath)
         val payload = ByteArray(32 * 1024) { (it % 97).toByte() }
-        transport.files["/dav/FinaSU/boot/big.img"] = payload
-        val target = File.createTempFile("finasu-browser-", ".img")
+        transport.files["/dav/YOJSU/boot/big.img"] = payload
+        val target = File.createTempFile("yojsu-browser-", ".img")
 
         runBlocking { browser(transport).downloadTo("boot/big.img", target) }.getOrThrow()
 
@@ -75,10 +75,10 @@ class WebDavBrowserTest {
     @Test
     fun `delete removes the remote file`() {
         val transport = TestWebDavTransport(basePath)
-        transport.files["/dav/FinaSU/boot/x.img"] = "data".toByteArray()
+        transport.files["/dav/YOJSU/boot/x.img"] = "data".toByteArray()
 
         runBlocking { browser(transport).delete("boot/x.img") }.getOrThrow()
 
-        assertFalse(transport.files.containsKey("/dav/FinaSU/boot/x.img"))
+        assertFalse(transport.files.containsKey("/dav/YOJSU/boot/x.img"))
     }
 }

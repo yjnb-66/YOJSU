@@ -10,7 +10,7 @@ experience. Keep it in sync with `.github/workflows/release.yml`,
    `nomount.ko` per KMI, `sui.yml` builds the Sui payload, `ksuinit` and `ksud` follow, the manager
    APK is built and repacked with that `ksud`, and `softprops/action-gh-release` publishes the APK
    plus a zip containing the standalone `kernelsu.ko` and `ksud` builds.
-2. The manager calls `GET https://api.github.com/repos/LyraVoid/FinaSU/releases/latest` every time
+2. The manager calls `GET https://api.github.com/repos/yjnb-66/YOJSU/releases/latest` every time
    the Home screen becomes visible or the app returns to the foreground (`checkNewVersion()`),
    unless the "Check for updates" setting is off.
 3. It picks the first asset whose name ends in `.apk` and parses `v<versionName>_<versionCode>` out
@@ -49,7 +49,7 @@ release) takes over the update prompt for everyone.
    cut from `dev` (tracking `origin/dev`, `push.default=upstream`), so publish it with a plain
    `git push`; the tag itself is what CI builds, so any remote branch carrying that commit is enough.
    `master` only moves when `dev` is merged into it.
-2. Tag and push: `git tag -a v0.1.0 -m "FinaSU v0.1.0" && git push origin v0.1.0`.
+2. Tag and push: `git tag -a v0.1.0 -m "YOJSU v0.1.0" && git push origin v0.1.0`.
 3. Wait for the `Release` workflow (LKM and NoMount via DDK, the Sui payload, ksuinit, ksud for three
    Android ABIs plus the desktop targets, manager APK, repack and resign, then the GitHub release).
 4. Write the release notes. The body is the changelog shown in the manager's update dialog; an empty
@@ -62,7 +62,7 @@ release) takes over the update prompt for everyone.
 ## 5. Verification
 
 ```bash
-curl -s https://api.github.com/repos/LyraVoid/FinaSU/releases/latest |
+curl -s https://api.github.com/repos/yjnb-66/YOJSU/releases/latest |
   jq -r '.tag_name, .prerelease, (.assets[] | select(.name | endswith(".apk")) | .name)'
 ```
 
@@ -71,10 +71,10 @@ curl -s https://api.github.com/repos/LyraVoid/FinaSU/releases/latest |
   code must exceed the previous release. A name that does not match the regex (for example
   `app-release.apk`) makes the update invisible to every user.
 - One APK asset per release: the parser returns the first match it finds. The accompanying
-  `FinaSU_<tag>_kernel-bundle.zip` is ignored by the updater.
+  `YOJSU_<tag>_kernel-bundle.zip` is ignored by the updater.
 - The release job fails early when the asset name does not match
   `<app>_v<versionName>_<versionCode>-<buildType>.apk`, so a silent update outage is caught in CI.
-- `aapt2 dump badging` on the downloaded APK should report `package: name='me.yuki.fina'` with the
+- `aapt2 dump badging` on the downloaded APK should report `package: name='yojyu.ovo'` with the
   expected version code and name.
 - The signing key must stay the same across releases, otherwise Android refuses to install the update
   over an existing one. The current releases use `manager/key.jks` (CN=FolkSU, certificate SHA-256
@@ -96,7 +96,7 @@ curl -s https://api.github.com/repos/LyraVoid/FinaSU/releases/latest |
   absent from the APK.
 - riscv64 has no LKM, NoMount, FolkZygisk or Sui payload upstream. The manager reports the missing
   module or driver instead of failing, and NoMount falls back to the built-in Folk Mount engine.
-- Release assets are the APK and `FinaSU_<tag>_kernel-bundle.zip`. The zip contains `arm64/` and
+- Release assets are the APK and `YOJSU_<tag>_kernel-bundle.zip`. The zip contains `arm64/` and
   `x86_64/` directories with all eight KMI `kernelsu.ko` files for each architecture, plus `ksud/`
   with the Android and desktop builds. Other build outputs stay on the run page as workflow
   artifacts, and GitHub attaches the tag's source archives, which also keeps the source available
@@ -111,7 +111,7 @@ curl -s https://api.github.com/repos/LyraVoid/FinaSU/releases/latest |
 ## 7. Verify the packaged payloads
 
 ```bash
-unzip -p FinaSU_vX.Y.Z_<code>-release.apk lib/arm64-v8a/libksud.so > /tmp/libksud.so
+unzip -p YOJSU_vX.Y.Z_<code>-release.apk lib/arm64-v8a/libksud.so > /tmp/libksud.so
 for p in 'android1[2-7]-[0-9]+\.[0-9]+_kernelsu\.ko' 'android1[2-7]-[0-9]+\.[0-9]+_nomount\.ko' \
          'folkzygisk/AGPL-3\.0\.txt' 'sui/payload\.json'; do
   printf '%-46s %s\n' "$p" "$(grep -a -o -E -- "$p" /tmp/libksud.so | wc -l)"
@@ -122,7 +122,7 @@ Expect `8`, `8`, `1`, `1` on arm64 and x86_64 and `0` for all of them on riscv64
 table above says yes means a staging step was skipped and the APK shipped without that payload.
 
 ```bash
-unzip -Z1 FinaSU_<tag>_kernel-bundle.zip |
+unzip -Z1 YOJSU_<tag>_kernel-bundle.zip |
   awk '/_kernelsu\.ko$/ { ko++ } /^ksud\// { ksud++ } END { print ko, ksud, (ko == 16 && ksud == 8 ? "ok" : "bad") }'
 ```
 

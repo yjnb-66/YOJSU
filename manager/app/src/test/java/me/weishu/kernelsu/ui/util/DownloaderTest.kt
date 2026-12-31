@@ -11,10 +11,10 @@ import org.junit.Test
 class DownloaderTest {
 
     @Test
-    fun `parses the released FinaSU asset name`() {
+    fun `parses the released YOJSU asset name`() {
         assertEquals(
             "0.1.0-dev1" to 32817,
-            parseReleaseAssetName("FinaSU_v0.1.0-dev1_32817-release.apk"),
+            parseReleaseAssetName("YOJSU_v0.1.0-dev1_32817-release.apk"),
         )
     }
 
@@ -22,7 +22,7 @@ class DownloaderTest {
     fun `parses an asset name without a build type suffix`() {
         assertEquals(
             "1.0.0" to 33000,
-            parseReleaseAssetName("FinaSU_v1.0.0_33000.apk"),
+            parseReleaseAssetName("YOJSU_v1.0.0_33000.apk"),
         )
     }
 
@@ -34,6 +34,6 @@ class DownloaderTest {
 
     @Test
     fun `rejects apk names without a version code`() {
-        assertNull(parseReleaseAssetName("FinaSU-release.apk"))
+        assertNull(parseReleaseAssetName("YOJSU-release.apk"))
     }
 }

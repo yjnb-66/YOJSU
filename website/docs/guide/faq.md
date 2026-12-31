@@ -1,6 +1,6 @@
 ---
 title: 常见问题
-description: FinaSU 的安装、Root、模块、更新与排错常见问题
+description: YOJSU 的安装、Root、模块、更新与排错常见问题
 createTime: 2026/10/24 00:00:00
 permalink: /guide/faq/
 copyright:
@@ -32,7 +32,7 @@ copyright:
 
 | 阶段 | 常见问题 | 先看 |
 | --- | --- | --- |
-| 了解 FinaSU | 它是什么、和 KernelSU/Magisk 的关系 | [基础问题](#基础问题) |
+| 了解 YOJSU | 它是什么、和 KernelSU/Magisk 的关系 | [基础问题](#基础问题) |
 | 安装前 | 设备支持、Bootloader、选哪种方案 | [安装与启动](#安装与启动) |
 | 安装后 | 无法开机、Root 不生效、授权弹窗 | [Root 与权限](#root-与权限) |
 | 模块 | 模块不生效、开机循环、Zygisk/Sui/SUSFS | [模块与引擎](#模块与引擎) |
@@ -43,9 +43,9 @@ copyright:
 
 ## 基础问题
 
-### FinaSU 是什么？
+### YOJSU 是什么？
 
-FinaSU 是 KernelSU 系的下游分支，核心 Root 裁决发生在内核中。它提供内核级 `su` 与白名单、Folk Mount、App Profile、FolkZygisk、Sui、SUSFS 能力接口、NoMount、`.fpt` 主题和模块仓库。
+YOJSU 是 KernelSU 系的下游分支，核心 Root 裁决发生在内核中。它提供内核级 `su` 与白名单、Folk Mount、App Profile、FolkZygisk、Sui、SUSFS 能力接口、NoMount、`.fpt` 主题和模块仓库。
 
 ::: important 它不只是管理器
 
@@ -53,17 +53,17 @@ FinaSU 是 KernelSU 系的下游分支，核心 Root 裁决发生在内核中。
 
 :::
 
-### FinaSU、KernelSU 和 Magisk 是什么关系？
+### YOJSU、KernelSU 和 Magisk 是什么关系？
 
-FinaSU 与 KernelSU 系方案一样，由内核负责最终授权；Magisk 则通过修补启动镜像并在用户态运行守护进程来提供 Root。三者的管理器、模块挂载和启动链修改不能随意混用。
+YOJSU 与 KernelSU 系方案一样，由内核负责最终授权；Magisk 则通过修补启动镜像并在用户态运行守护进程来提供 Root。三者的管理器、模块挂载和启动链修改不能随意混用。
 
 ::: warning 不要同时保留两套 Root
 
-FinaSU、Magisk、KernelSU 或其分支、APatch/KernelPatch 同时接管启动链时，可能出现授权异常、模块冲突或无法开机。切换前先移除旧方案。
+YOJSU、Magisk、KernelSU 或其分支、APatch/KernelPatch 同时接管启动链时，可能出现授权异常、模块冲突或无法开机。切换前先移除旧方案。
 
 :::
 
-### FinaSU 支持哪些设备？
+### YOJSU 支持哪些设备？
 
 官方预构建 LKM 当前覆盖以下 KMI：
 
@@ -133,11 +133,11 @@ FinaSU、Magisk、KernelSU 或其分支、APatch/KernelPatch 同时接管启动�
 
 :::
 
-### 可以同时保留旧 Root 再安装 FinaSU 吗？
+### 可以同时保留旧 Root 再安装 YOJSU 吗？
 
 不建议。LKM、Built-In 和旧 Root 可能同时修改启动链或内核入口。已有 Root 的设备应先按切换文章还原旧驱动，再按目标方案安装。
 
-唯一的过渡例外是：旧 LKM 仍能提供可用的 Root shell，且目标分区与旧 LKM 一致时，可以用 FinaSU 的“直接安装”替换；完成后尽快重启并移除旧管理器。具体条件见[从 KernelSU 切换](/guide/switch/kernelsu/)。
+唯一的过渡例外是：旧 LKM 仍能提供可用的 Root shell，且目标分区与旧 LKM 一致时，可以用 YOJSU 的“直接安装”替换；完成后尽快重启并移除旧管理器。具体条件见[从 KernelSU 切换](/guide/switch/kernelsu/)。
 
 ## Root 与权限
 
@@ -192,17 +192,17 @@ FinaSU、Magisk、KernelSU 或其分支、APatch/KernelPatch 同时接管启动�
 - Folk Mount 是否被设为“关闭挂载”。
 - 模块是否需要重启后才生效。
 - 模块依赖的 Zygisk、Sui 或配置应用是否已经就绪。
-- 模块是否支持 FinaSU 的挂载方式。
+- 模块是否支持 YOJSU 的挂载方式。
 
 ### 安装模块后无法正常开机
 
-设备开始启动、屏幕刚亮起时，快速执行 3 次“按下音量减键后松开”，尝试进入 FinaSU 安全模式。
+设备开始启动、屏幕刚亮起时，快速执行 3 次“按下音量减键后松开”，尝试进入 YOJSU 安全模式。
 
 **仍然失败时**，恢复原厂启动分区，并把启动阶段日志交给模块作者。若故障来自错误的 LKM 或 KMI，音量键安全模式可能根本没有机会运行。
 
 ### 什么是元模块，我需要安装吗？
 
-元模块接管普通模块的挂载或安装流程，同时只能启用一个。FinaSU 内置的 Folk Mount 已能处理普通模块；只有需要特定挂载实现时才安装元模块。
+元模块接管普通模块的挂载或安装流程，同时只能启用一个。YOJSU 内置的 Folk Mount 已能处理普通模块；只有需要特定挂载实现时才安装元模块。
 
 ### Folk Mount 和 NoMount 有什么区别？
 
@@ -210,19 +210,19 @@ Folk Mount 是选择挂载提供者并注入模块的引擎；NoMount 通过内�
 
 ### FolkZygisk 是什么？还需要安装其他 Zygisk 提供者吗？
 
-FolkZygisk 是内置 Zygisk 引擎。启用并重启即可运行 Zygisk 模块；检测到外部提供者时，内置引擎会让位。FinaSU 只保留一个活动的 Zygisk 实现。
+FolkZygisk 是内置 Zygisk 引擎。启用并重启即可运行 Zygisk 模块；检测到外部提供者时，内置引擎会让位。YOJSU 只保留一个活动的 Zygisk 实现。
 
-### FinaSU 支持 Xposed 吗？
+### YOJSU 支持 Xposed 吗？
 
 支持。在可用的 Zygisk 提供者上安装 LSPosed 等现代 Xposed 衍生框架即可。内置 FolkZygisk 与外部提供者只能保留一个。
 
 ### 什么是 Sui？还需要 Shizuku 吗？
 
-Sui 是内置的 Shizuku API 后端，兼容应用不需要另外安装 Shizuku。应用权限、默认策略、隐藏规则和诊断由 FinaSU 管理器管理；Sui 依赖 Zygisk 后端。
+Sui 是内置的 Shizuku API 后端，兼容应用不需要另外安装 Shizuku。应用权限、默认策略、隐藏规则和诊断由 YOJSU 管理器管理；Sui 依赖 Zygisk 后端。
 
 ### 为什么找不到 SUSFS 设置？
 
-SUSFS 是内核侧能力。FinaSU 可以对接源码集成版或已加载的 SUSFS-LKM；当前内核未报告支持时，相关开关不可用。FinaSU 自身不提供 SUSFS 实现，也不会加载 LKM。源码集成版的 Hook 类型在编译期固定为 Tracepoint 或 ARM64 Built-In 专用的 SUSFS Inline，不能从管理器切换。
+SUSFS 是内核侧能力。YOJSU 可以对接源码集成版或已加载的 SUSFS-LKM；当前内核未报告支持时，相关开关不可用。YOJSU 自身不提供 SUSFS 实现，也不会加载 LKM。源码集成版的 Hook 类型在编译期固定为 Tracepoint 或 ARM64 Built-In 专用的 SUSFS Inline，不能从管理器切换。
 
 ## 更新与卸载
 
@@ -232,9 +232,9 @@ OTA 会替换启动镜像。A/B 设备应在 OTA 尚未重启时使用“安装�
 
 ### 更新管理器后驱动还是旧版本
 
-APK 更新不会自动替换已经刷入的 LKM 或 Built-In 驱动。按[更新 FinaSU](/guide/update/)对应方案重新修补或刷入；越狱模式需要完整重启后重新越狱。
+APK 更新不会自动替换已经刷入的 LKM 或 Built-In 驱动。按[更新 YOJSU](/guide/update/)对应方案重新修补或刷入；越狱模式需要完整重启后重新越狱。
 
-### 如何卸载 FinaSU？
+### 如何卸载 YOJSU？
 
 LKM 模式下，设置首页的“卸载”提供永久卸载和恢复原厂镜像。前者进入卸载刷写流程，后者刷回匹配的原厂启动分区，两者不是同一个操作。
 
@@ -247,7 +247,7 @@ LKM 模式下，设置首页的“卸载”提供永久卸载和恢复原厂镜�
 
 :::
 
-不要删除整个 `/data/adb`；其中还有模块、授权和 FinaSU 状态。
+不要删除整个 `/data/adb`；其中还有模块、授权和 YOJSU 状态。
 
 ## 反馈问题
 
@@ -259,7 +259,7 @@ LKM 模式下，设置首页的“卸载”提供永久卸载和恢复原厂镜�
 | --- | --- |
 | 设备与系统 | 型号、Android 版本、系统构建 |
 | 内核 | 内核版本、完整 KMI |
-| FinaSU | 管理器版本、内核构建版本、运行方式 |
+| YOJSU | 管理器版本、内核构建版本、运行方式 |
 | 安装 | LKM / Built-In / 越狱，实际修改的分区 |
 | 模块 | 相关模块名称和版本 |
 | 复现 | 操作步骤、预期结果、实际结果 |
@@ -271,7 +271,7 @@ LKM 模式下，设置首页的“卸载”提供永久卸载和恢复原厂镜�
 
 ## 一句话问答
 
-::: chat title="FinaSU 快速问答"
+::: chat title="YOJSU 快速问答"
 {用户}
 只安装管理器 APK 就能 Root 吗？
 
@@ -315,7 +315,7 @@ APK 只更新用户态；驱动需要按 LKM、Built-In 或越狱模式分别更
 - [LKM 安装](/guide/install/lkm/)
 - [Built-In 安装](/guide/install/built-in/)
 - [越狱模式安装](/guide/install/jailbreak/)
-- [更新 FinaSU](/guide/update/)
+- [更新 YOJSU](/guide/update/)
 - [救砖](/guide/rescue-bootloop/)
 - [从 Magisk 切换](/guide/switch/magisk/)
 - [从 KernelSU 切换](/guide/switch/kernelsu/)

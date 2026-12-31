@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="Layered capabilities" type="warning" /> <Badge text="No universal invisibility" type="danger" /> <Badge text="Confirm the detection surface" type="tip" />
 
-FinaSU has no single switch that guarantees passing every app's detection. Different switches handle different observable surfaces: the module file view, `/proc` mount records, SELinux changes, AVC auditing, kernel version fields, or external SUSFS capabilities. Confirm what the target app actually sees, then choose the matching layer.
+YOJSU has no single switch that guarantees passing every app's detection. Different switches handle different observable surfaces: the module file view, `/proc` mount records, SELinux changes, AVC auditing, kernel version fields, or external SUSFS capabilities. Confirm what the target app actually sees, then choose the matching layer.
 
 ## How Hiding Capabilities Are Layered
 
@@ -101,8 +101,8 @@ The two features are related but not equivalent:
 
 | Feature | What it handles | Do not expect |
 | --- | --- | --- |
-| **Hide SELinux changes** | Reduces what apps can observe about policy changes, context queries or permission computation differences introduced by FinaSU | Hiding mounts, files, processes or Root authorization |
-| **AVC log spoofing** | Adjusts records in the SELinux audit that relate to FinaSU target contexts | Preventing policy denials, or hiding all audit events |
+| **Hide SELinux changes** | Reduces what apps can observe about policy changes, context queries or permission computation differences introduced by YOJSU | Hiding mounts, files, processes or Root authorization |
+| **AVC log spoofing** | Adjusts records in the SELinux audit that relate to YOJSU target contexts | Preventing policy denials, or hiding all audit events |
 
 ::::
 
@@ -110,11 +110,11 @@ A wrong SELinux setting can also break app features directly. If an app cannot a
 
 ## SUSFS, UTS View and Other Surfaces
 
-**SUSFS** is not provided by the FinaSU kernel itself. Only after kernel source integration or loading a matching SUSFS-LKM can FinaSU configure it. The source integration and the LKM may differ in feature scope; judge hiding items by the current implementation and page state. See [SUSFS](/en/builtin/susfs/).
+**SUSFS** is not provided by the YOJSU kernel itself. Only after kernel source integration or loading a matching SUSFS-LKM can YOJSU configure it. The source integration and the LKM may differ in feature scope; judge hiding items by the current implementation and page state. See [SUSFS](/en/builtin/susfs/).
 
 **UTS View** only affects the `uname` fields that selected processes see. It cannot change hardware attestation, system properties, app caches or a full device fingerprint. See [UTS View](/en/builtin/uts-view/).
 
-**System properties**: after FinaSU Hide is enabled, only bootloader-state properties are overridden; other property surfaces remain outside its scope.
+**System properties**: after YOJSU Hide is enabled, only bootloader-state properties are overridden; other property surfaces remain outside its scope.
 
 **FolkZygisk and Sui** are feature providers, not hiding switches. They may themselves create new observable surfaces; do not assume the system is stealthier because Zygisk or Sui is enabled.
 
@@ -166,7 +166,7 @@ This is normal. Different UIDs, isolated processes, Root states, App Profiles an
 
 ### An External Zygisk Provider Took Over
 
-FinaSU cannot verify its injection result. Check the external provider's own management page instead of judging the full injection chain from FinaSU's Sui or status page.
+YOJSU cannot verify its injection result. Check the external provider's own management page instead of judging the full injection chain from YOJSU's Sui or status page.
 
 ::::
 
@@ -176,7 +176,7 @@ FinaSU cannot verify its injection result. Check the external provider's own man
 - stacking NoMount, Mount View Filter, SUSFS and every SELinux hiding item at the same time;
 - keeping SELinux in Permissive mode long term to pass detection;
 - treating UTS View as full device fingerprint spoofing;
-- using hiding modules of unknown origin that modify the same kernel interface as FinaSU;
+- using hiding modules of unknown origin that modify the same kernel interface as YOJSU;
 - force-enabling capabilities the kernel does not support by editing state files under `/data/adb/ksu`.
 
 ## Minimal Verification Flow

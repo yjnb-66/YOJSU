@@ -28,7 +28,7 @@ copyright:
 
 | 功能 | 作用 | 风险 |
 | --- | --- | --- |
-| **隐藏 SELinux 修改** | 减少应用检测到 FinaSU 对 SELinux 策略的修改 | 可能需重启；不是万能隐藏 |
+| **隐藏 SELinux 修改** | 减少应用检测到 YOJSU 对 SELinux 策略的修改 | 可能需重启；不是万能隐藏 |
 | **SELinux 模式** | 查看当前模式，并在 Enforcing 与 Permissive 间切换 | Permissive 会降低整机防护 |
 | **ADB Root** | 以 Root 运行 `adbd`，让 ADB Shell 直接获得高权限 | 暴露调试入口 |
 | **限制 Shell 仅可通过 ADB 获取 Root** | 阻止普通应用先成为 shell 再取得 Root | 可能影响非 ADB 的 Shell 工作流 |
@@ -37,7 +37,7 @@ copyright:
 
 ## 隐藏 SELinux 修改
 
-SELinux 是 Android 的强制访问控制机制。FinaSU 为了实现 Root 与模块功能，可能加载额外策略或改变运行状态；开启该选项会尽量阻止应用检测这些修改。
+SELinux 是 Android 的强制访问控制机制。YOJSU 为了实现 Root 与模块功能，可能加载额外策略或改变运行状态；开启该选项会尽量阻止应用检测这些修改。
 
 使用方式：
 
@@ -56,7 +56,7 @@ SELinux 是 Android 的强制访问控制机制。FinaSU 为了实现 Root 与�
 
 :::
 
-如果显示“不支持”，当前 FinaSU 内核没有提供这个功能；检测到 SUSFS 也不代表此开关可用。如果显示“强制”或“由模块管理”，则由启动配置或模块控制。
+如果显示“不支持”，当前 YOJSU 内核没有提供这个功能；检测到 SUSFS 也不代表此开关可用。如果显示“强制”或“由模块管理”，则由启动配置或模块控制。
 
 ## SELinux 模式
 
@@ -109,9 +109,9 @@ ADB Root 以 Root 权限运行 `adbd`，让通过 ADB 连接的 Shell 直接具�
 
 如果电脑仍显示普通 Shell，可以重新插拔 USB、重启 ADB 服务或断开重连。不同厂商对 `adbd` 和调试授权的限制不同。
 
-## FinaSU Hide
+## YOJSU Hide
 
-FinaSU Hide 在 `post-fs-data` 阶段把部分 bootloader 状态属性改写为“已锁定”的值，让直接读取系统属性的检测看到锁定状态。打开开关会立即应用，并在后续启动中继续生效。
+YOJSU Hide 在 `post-fs-data` 阶段把部分 bootloader 状态属性改写为“已锁定”的值，让直接读取系统属性的检测看到锁定状态。打开开关会立即应用，并在后续启动中继续生效。
 
 只覆盖已经存在的属性：`ro.boot.vbmeta.device_state`、`ro.boot.verifiedbootstate`、`ro.boot.flash.locked`、`ro.boot.veritymode`、`vendor.boot.vbmeta.device_state`、`vendor.boot.verifiedbootstate`、`ro.boot.warranty_bit`、`ro.warranty_bit`、`ro.vendor.boot.warranty_bit`、`ro.vendor.warranty_bit`、`ro.secureboot.lockstate`、`ro.boot.realmebootstate`、`ro.boot.realme.lockstate`、`ro.debuggable`、`ro.adb.secure` 和 `ro.secure`。`service.adb.root` 只在存在时删除；缺失的属性不会被凭空创建。
 
@@ -119,7 +119,7 @@ FinaSU Hide 在 `post-fs-data` 阶段把部分 bootloader 状态属性改写为�
 
 ::: warning 能力边界
 
-FinaSU Hide 不解决 Play Integrity、keybox 或硬件完整性认证。它不修改 `/proc/bootconfig` 或 `/proc/cmdline`；需要这些检测面保持一致时，应配合 SUSFS 的 cmdline/bootconfig spoof。它也不隐藏 USB 调试、无线调试状态或 ADB Root 期间 `adbd` 的 root 身份。
+YOJSU Hide 不解决 Play Integrity、keybox 或硬件完整性认证。它不修改 `/proc/bootconfig` 或 `/proc/cmdline`；需要这些检测面保持一致时，应配合 SUSFS 的 cmdline/bootconfig spoof。它也不隐藏 USB 调试、无线调试状态或 ADB Root 期间 `adbd` 的 root 身份。
 
 :::
 

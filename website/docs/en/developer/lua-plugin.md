@@ -57,7 +57,7 @@ hello-plugin.zip
 local function greeting()
   local name = get_config("name")
   if name == "" then
-    name = "FinaSU"
+    name = "YOJSU"
   end
   return "Hello, " .. name .. "!\n"
 end
@@ -110,9 +110,9 @@ After installation the directory is fixed:
 The host locks, staging and allow records live in:
 
 ```text
-/data/adb/ksu/plugin_locks/finasu/
-/data/adb/ksu/plugin_stage/finasu/
-/data/adb/ksu/plugin_state/finasu/
+/data/adb/ksu/plugin_locks/yojsu/
+/data/adb/ksu/plugin_stage/yojsu/
+/data/adb/ksu/plugin_state/yojsu/
 ```
 
 These paths are managed by the host; plugins must not read them, tamper with them or depend on their internal file names.
@@ -130,7 +130,7 @@ These paths are managed by the host; plugins must not read them, tamper with the
 | `description` | string | No | Main description |
 | `descriptions` | object | No | Descriptions per language code; the Manager prefers the one matching the system language (`zh-CN`, then `zh_CN`, then `zh`) and falls back to `description` |
 | `license` | string | No | License text |
-| `min_version` | number | No | Minimum required FinaSU host versionCode |
+| `min_version` | number | No | Minimum required YOJSU host versionCode |
 | `depends` | string[] | No | Plugin IDs this plugin depends on |
 | `entry` | string | No | Entry file name, defaults to `main.lua` |
 | `config` | object[] | No | Configuration control declarations |
@@ -283,7 +283,7 @@ After installation all package files are set to `0644`. Files that need execute 
 
 When a plugin is installed or enabled, the host records the fingerprint of the current package contents. Automatic boot stages run only plugins whose fingerprint matches:
 
-- A plugin that was never installed or enabled in FinaSU is not run automatically.
+- A plugin that was never installed or enabled in YOJSU is not run automatically.
 - If the plugin code files are modified externally, the fingerprint becomes invalid and automatic stages refuse to run it.
 - Reinstalling or re-enabling registers the current package fingerprint.
 - `config.json`, logs and `disable` are runtime state and do not take part in the fingerprint.
@@ -398,17 +398,17 @@ ksud plugin config --id hello_plugin delete mode
 
 ## Compatibility Boundaries with FolkPatch
 
-The plugin directory, `plugin.json`, the Lua callback table and part of the CLI shape are close to the FolkPatch ecosystem, so simple plugins usually migrate. But the FinaSU implementation is not a complete copy of the FolkPatch API:
+The plugin directory, `plugin.json`, the Lua callback table and part of the CLI shape are close to the FolkPatch ecosystem, so simple plugins usually migrate. But the YOJSU implementation is not a complete copy of the FolkPatch API:
 
 :::: table Interfaces not to copy over
 
-| Interface | FinaSU status |
+| Interface | YOJSU status |
 | --- | --- |
 | `save_text` / `read_text` | Not provided; use `write_file` / `read_file` |
 | `getConfig` / `setConfig` | Not provided; use `get_config` / `set_config` |
 | `install_module` | Not provided |
 | `modules` global table | Not provided |
-| Lua 5.4 specific behavior | Not guaranteed for compatibility; FinaSU uses Lua 5.5 |
+| Lua 5.4 specific behavior | Not guaranteed for compatibility; YOJSU uses Lua 5.5 |
 | Native `io` / `os` | Not a stable contract; use the APIs in this page |
 
 ::::
@@ -468,7 +468,7 @@ The current Manager uses `quick_action.function` first and otherwise calls `acti
 Can a plugin freely choose between `io.open` and `write_file`?
 
 {.}
-Do not rely on native `io`. Use `write_file` / `read_file`; they have defined size and error semantics and are also the FinaSU compatibility interface.
+Do not rely on native `io`. Use `write_file` / `read_file`; they have defined size and error semantics and are also the YOJSU compatibility interface.
 ::::
 
 ## Related Pages

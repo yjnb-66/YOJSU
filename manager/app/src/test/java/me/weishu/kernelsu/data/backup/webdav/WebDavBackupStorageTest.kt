@@ -15,8 +15,8 @@ import org.junit.Test
 
 class WebDavBackupStorageTest {
 
-    private val baseUrl = "https://example.com/dav/FinaSU/"
-    private val basePath = "/dav/FinaSU"
+    private val baseUrl = "https://example.com/dav/YOJSU/"
+    private val basePath = "/dav/YOJSU"
 
     private fun storage(transport: TestWebDavTransport) = WebDavBackupStorage(transport, baseUrl)
 
@@ -32,9 +32,9 @@ class WebDavBackupStorageTest {
         val result = runBlocking { storage(transport).put("modules/example/a.zip", "zip".toByteArray()) }
 
         assertTrue(result.isSuccess)
-        assertEquals("zip", String(transport.files.getValue("/dav/FinaSU/modules/example/a.zip")))
-        assertTrue(transport.collections.contains("/dav/FinaSU/modules"))
-        assertTrue(transport.collections.contains("/dav/FinaSU/modules/example"))
+        assertEquals("zip", String(transport.files.getValue("/dav/YOJSU/modules/example/a.zip")))
+        assertTrue(transport.collections.contains("/dav/YOJSU/modules"))
+        assertTrue(transport.collections.contains("/dav/YOJSU/modules/example"))
     }
 
     @Test
@@ -80,7 +80,7 @@ class WebDavBackupStorageTest {
         runBlocking { storage.delete("boot/x.img") }.getOrThrow()
         val entries = runBlocking { storage.list("boot/") }.getOrThrow()
 
-        assertFalse(transport.files.containsKey("/dav/FinaSU/boot/x.img"))
+        assertFalse(transport.files.containsKey("/dav/YOJSU/boot/x.img"))
         assertTrue(entries.none { it.relativePath == "boot/x.img" })
     }
 

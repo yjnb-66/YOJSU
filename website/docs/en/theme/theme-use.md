@@ -1,6 +1,6 @@
 ---
 title: Theme Preview & Usage
-description: Browse, download, verify, import and restore FinaSU Manager themes
+description: Browse, download, verify, import and restore YOJSU Manager themes
 createTime: 2026/10/24 00:00:00
 permalink: /en/theme/theme-use/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="Changes Manager appearance only" type="tip" /> <Badge text=".fpt is not a signature" type="danger" /> <Badge text="Compatible with FolkPatch theme fields" type="warning" />
 
-A FinaSU theme only changes the display and interaction resources of the Manager. It does not change root authorization, App Profile, the module list, kernel configuration or mount results. A single theme package can contain colors, background, font, home layout, navigation icons, music and sound effects, but each feature must still meet its own conditions for taking effect.
+A YOJSU theme only changes the display and interaction resources of the Manager. It does not change root authorization, App Profile, the module list, kernel configuration or mount results. A single theme package can contain colors, background, font, home layout, navigation icons, music and sound effects, but each feature must still meet its own conditions for taking effect.
 
 ==Downloading a theme does not mean it is applied.== After a theme store download completes, the confirmation and `.fpt` import flow still follow; saving the file to the download directory alone does not change the Manager.
 
@@ -47,7 +47,7 @@ A FinaSU theme only changes the display and interaction resources of the Manager
 
 ::::
 
-The `default` and `sign` values in a FolkPatch theme map to FinaSU `circle`; `kernelsu`, `focus`, `dashboard_ui` and `stats` correspond directly. An unknown layout token does not forcibly override the current layout and produces a warning during import.
+The `default` and `sign` values in a FolkPatch theme map to YOJSU `circle`; `kernelsu`, `focus`, `dashboard_ui` and `stats` correspond directly. An unknown layout token does not forcibly override the current layout and produces a warning during import.
 
 ### Fun Badge
 
@@ -70,7 +70,7 @@ The download progress is shown in the app and can be paused, resumed or canceled
 
 :::: field Compatibility mode
 @type `Browser fallback`
-Tapping download hands the theme link to the browser. After saving the `.fpt`, open it with FinaSU from the file manager, or return to the wallpaper page and import it manually. This suits devices where the built-in download or file import flow is unstable.
+Tapping download hands the theme link to the browser. After saving the `.fpt`, open it with YOJSU from the file manager, or return to the wallpaper page and import it manually. This suits devices where the built-in download or file import flow is unstable.
 ::::
 
 :::::
@@ -114,7 +114,7 @@ The theme import confirmation dialog offers **Preview** so you can see the effec
 
 2. **Open it in the app**
 
-   You can tap Apply in the theme store, open it with FinaSU from the file manager, or pick the file from Settings → Appearance → Wallpaper → Import theme package.
+   You can tap Apply in the theme store, open it with YOJSU from the file manager, or pick the file from Settings → Appearance → Wallpaper → Import theme package.
 
 3. **Check the preview and metadata**
 
@@ -177,12 +177,12 @@ Root authorization, App Profile, module enable state, SUSFS rules, kernel config
 
 ## Relationship with FolkPatch Themes
 
-FinaSU reuses the `.fpt` container, many historical JSON keys, layout tokens and surface compatibility keys from the FolkPatch ecosystem, so themes from either side can often be imported into the other. That compatibility has clear limits:
+YOJSU reuses the `.fpt` container, many historical JSON keys, layout tokens and surface compatibility keys from the FolkPatch ecosystem, so themes from either side can often be imported into the other. That compatibility has clear limits:
 
-- `default` and `sign` are historical FolkPatch layout values, and FinaSU interprets them as CircleUI;
-- FinaSU reads its own `surface.<id>.<field>` keys first and falls back to the historical compatibility keys;
+- `default` and `sign` are historical FolkPatch layout values, and YOJSU interprets them as CircleUI;
+- YOJSU reads its own `surface.<id>.<field>` keys first and falls back to the historical compatibility keys;
 - unrecognized fields and unused resources are kept in `theme_passthrough/` so they can be exported again;
-- FinaSU extensions such as arbitrary ARGB seeds and title fields may not be fully understood by other implementations;
+- YOJSU extensions such as arbitrary ARGB seeds and title fields may not be fully understood by other implementations;
 - passing a theme through another platform may drop extension keys or change disabled states and resource descriptions, so it is not a lossless sync;
 - the two sides may differ in how they interpret missing fields, default values and some switches, so always run a real export and re-import test before publishing.
 

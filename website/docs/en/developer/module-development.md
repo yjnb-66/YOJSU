@@ -1,6 +1,6 @@
 ---
 title: Standard Module Development
-description: Build a standard systemless module that FinaSU can install, mount and run during boot
+description: Build a standard systemless module that YOJSU can install, mount and run during boot
 createTime: 2026/10/25 00:00:00
 permalink: /en/developer/module-development/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="module.prop" type="tip" /> <Badge text="ZIP root" type="warning" /> <Badge text="Boot stages" type="danger" />
 
-A standard module is a ZIP with a `module.prop`, which FinaSU extracts into the module directory and then handles `system/` files, properties, SELinux rules and boot scripts according to module rules. ==Zygisk modules, WebUI modules and metamodules are also built on this module format==, but each of them has additional requirements.
+A standard module is a ZIP with a `module.prop`, which YOJSU extracts into the module directory and then handles `system/` files, properties, SELinux rules and boot scripts according to module rules. ==Zygisk modules, WebUI modules and metamodules are also built on this module format==, but each of them has additional requirements.
 
 ::: important First decide what "module" means here
 
@@ -72,7 +72,7 @@ Missing other fields usually does not block installation, but the Manager shows 
 | `versionCode` | Number used to compare versions | Required, increment on every release |
 | `author` | Author | Required |
 | `description` | Module description | Required, keep it short |
-| `managedFeatures` | Comma-separated FinaSU features the module manages | Fill in only when the module really takes over a feature |
+| `managedFeatures` | Comma-separated YOJSU features the module manages | Fill in only when the module really takes over a feature |
 
 ::::
 
@@ -171,7 +171,7 @@ The detected architecture, primary ABI and Android API level respectively.
 
 :::: field `BOOTMODE`
 @type `Boolean`
-FinaSU installs from a booted Android, so this value is true. Scripts should still avoid assuming a recovery environment.
+YOJSU installs from a booted Android, so this value is true. Scripts should still avoid assuming a recovery environment.
 ::::
 
 :::::
@@ -293,11 +293,11 @@ Hot install suits modules that have already verified their replacement protocol.
 
 ## Metamodule Boundaries
 
-A module that declares `metamodule=1` in `module.prop` takes over the module install or mount flow. FinaSU allows only one active Metamodule at a time, and its stage scripts run first.
+A module that declares `metamodule=1` in `module.prop` takes over the module install or mount flow. YOJSU allows only one active Metamodule at a time, and its stage scripts run first.
 
 Before developing a Metamodule, confirm:
 
-- The custom installer follows the FinaSU script environment and exit codes.
+- The custom installer follows the YOJSU script environment and exit codes.
 - It does not take over the same paths at the same time as an active NoMount injection backend.
 - There is a recovery path if uninstall or disable is interrupted halfway.
 - An update does not lose user configuration, other modules or the current mount state.

@@ -1,6 +1,6 @@
 ---
 title: Settings Overview
-description: Find one of the eight FinaSU Manager settings entries quickly by goal
+description: Find one of the eight YOJSU Manager settings entries quickly by goal
 createTime: 2026/10/24 00:00:00
 permalink: /en/setting/overview/
 copyright:
@@ -87,7 +87,7 @@ These entries are not part of the eight categories, but they can be used directl
 | Entry | What it can do | Note |
 | --- | --- | --- |
 | **Profile header** | Tap the avatar to edit the nickname, signature, avatar and avatar opacity. The avatar can be a local image, a QQ avatar or a Gravatar. | Only changes the displayed profile inside the Manager. |
-| **Wallpaper gallery** | Browse, preview and download wallpapers; on Android 10 and above they are saved to `Pictures/FinaSU`. | Downloads are not applied automatically; select an image later under "Appearance → Wallpaper". See [Wallpaper Gallery](/en/setting/wallpaper-gallery/). |
+| **Wallpaper gallery** | Browse, preview and download wallpapers; on Android 10 and above they are saved to `Pictures/YOJSU`. | Downloads are not applied automatically; select an image later under "Appearance → Wallpaper". See [Wallpaper Gallery](/en/setting/wallpaper-gallery/). |
 | **Bug feedback** | Opens the project's public issue tracker. | Before submitting, prepare the version, runtime mode, reproduction steps and logs; never publish credentials. |
 | **Disclaimer** | Read the risk notes on Root, flashing, modules and security policy changes. | Does not replace backups and bootloop rescue preparation. |
 | **Send logs** | Select and export Manager diagnostic logs. | Logs may contain package names, paths and device information; check them before sending. |

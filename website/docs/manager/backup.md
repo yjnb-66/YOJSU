@@ -36,7 +36,7 @@ copyright:
 
 ```file-tree title="本地备份结构"
 Download/
-└── FinaSU/
+└── YOJSU/
     ├── modules/
     │   └── <module-id>/
     │       ├── <module>-installer-...zip
@@ -179,7 +179,7 @@ flowchart TD
 
 删除会移除所选备份文件及其元数据 sidecar：
 
-- 本地文件从 `Download/FinaSU/` 删除；
+- 本地文件从 `Download/YOJSU/` 删除；
 - WebDAV 文件从远端目录删除；
 - 删除通常不可撤销；
 - 不要删除不认识的远端文件，尤其是多人共用目录。

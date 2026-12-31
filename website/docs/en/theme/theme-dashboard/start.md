@@ -29,7 +29,7 @@ flowchart TD
     F --> G["Home screen bottom card"]
 ```
 
-Dashboard currently does not become two columns based on width. Even when a tablet is 600dp wide, the Hero, the counts and the system info are still arranged vertically; where this differs from the implementation of some FolkPatch reference layouts, the current FinaSU source is authoritative.
+Dashboard currently does not become two columns based on width. Even when a tablet is 600dp wide, the Hero, the counts and the system info are still arranged vertically; where this differs from the implementation of some FolkPatch reference layouts, the current YOJSU source is authoritative.
 
 ## Hero
 

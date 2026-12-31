@@ -42,7 +42,7 @@ SU 日志记录与 Root 相关的事件，帮助确认应用是否发起请求�
 ```mermaid
 sequenceDiagram
     participant App as 目标应用
-    participant Kernel as FinaSU 内核
+    participant Kernel as YOJSU 内核
     participant Ksud as ksud / 管理器
     participant Log as sulog 文件
     App->>Kernel: 执行 su 或进入 Root execve

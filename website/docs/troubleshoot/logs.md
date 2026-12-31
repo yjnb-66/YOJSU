@@ -1,6 +1,6 @@
 ---
 title: 日志与反馈
-description: 导出 FinaSU 诊断包、采集最小系统日志并识别敏感信息
+description: 导出 YOJSU 诊断包、采集最小系统日志并识别敏感信息
 createTime: 2026/10/24 00:00:00
 permalink: /troubleshoot/logs/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="先复现再导出" type="tip" /> <Badge text="压缩包含敏感信息" type="danger" /> <Badge text="保留时间线" type="warning" />
 
-有效的反馈不是“日志都在这里”，而是让人能从时间线看出：做了什么、预期是什么、实际发生了什么、当时运行在哪一层。FinaSU 的“发送日志”会导出完整环境快照，不只是管理器自己的几行记录。
+有效的反馈不是“日志都在这里”，而是让人能从时间线看出：做了什么、预期是什么、实际发生了什么、当时运行在哪一层。YOJSU 的“发送日志”会导出完整环境快照，不只是管理器自己的几行记录。
 
 :::: steps
 
@@ -137,7 +137,7 @@ adb shell dmesg -r > dmesg.txt
 adb shell logcat -b all -v uid -d > logcat.txt
 ```
 
-@tab FinaSU 状态
+@tab YOJSU 状态
 
 ```sh
 adb shell /data/adb/ksud boot-info current-kmi > current-kmi.txt
@@ -197,7 +197,7 @@ ADB 是普通 Shell 时，部分命令可能被 SELinux 或权限拒绝。若设
 
 ### 管理器与备份凭据
 
-不要公开管理器密码、WebDAV 用户名/密码、应用锁 PIN、私钥或备份密钥。FinaSU 的普通日志包不应被当作可直接公开的附件。
+不要公开管理器密码、WebDAV 用户名/密码、应用锁 PIN、私钥或备份密钥。YOJSU 的普通日志包不应被当作可直接公开的附件。
 
 ### 内核符号与内存地址
 

@@ -43,7 +43,7 @@ Search covers module ID, name, description, author, and pinyin. The list and the
 
 1. **Choose a ZIP**
 
-   Tap the install button and choose one or more module packages. FinaSU, KernelSU, and common Magisk module formats are supported, but the module scripts themselves decide how far compatibility goes.
+   Tap the install button and choose one or more module packages. YOJSU, KernelSU, and common Magisk module formats are supported, but the module scripts themselves decide how far compatibility goes.
 
 2. **Confirm the module information**
 

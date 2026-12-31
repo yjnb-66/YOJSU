@@ -1,6 +1,6 @@
 ---
 title: 内置能力总览
-description: FinaSU 内置引擎、内核功能的入口、依赖、生效时机与排错总览
+description: YOJSU 内置引擎、内核功能的入口、依赖、生效时机与排错总览
 createTime: 2026/10/25 00:00:00
 permalink: /builtin/
 copyright:
@@ -14,11 +14,11 @@ copyright:
 
 <Badge text="按需启用" type="info" /> <Badge text="多数需要重启" type="warning" /> <Badge text="设置入口" type="tip" />
 
-“内置能力”指随 FinaSU 发布、由 `ksud` 和内核驱动提供运行支持的功能。它们不是需要单独安装的普通模块；入口集中在管理器的 **设置 → 功能**，但每项能力的依赖、生效时机和风险并不相同。
+“内置能力”指随 YOJSU 发布、由 `ksud` 和内核驱动提供运行支持的功能。它们不是需要单独安装的普通模块；入口集中在管理器的 **设置 → 功能**，但每项能力的依赖、生效时机和风险并不相同。
 
 ::: warning “内置能力”不等于 Built-In 安装方案
 
-这里的“内置”描述的是功能随 FinaSU 提供。它与安装文章中的 [Built-In 内核构建方案](/guide/install/built-in/) 不是同一个概念。LKM 安装同样可以使用 Folk Mount、FolkZygisk、Sui、UTS View 和网络隔离。
+这里的“内置”描述的是功能随 YOJSU 提供。它与安装文章中的 [Built-In 内核构建方案](/guide/install/built-in/) 不是同一个概念。LKM 安装同样可以使用 Folk Mount、FolkZygisk、Sui、UTS View 和网络隔离。
 
 :::
 
@@ -30,7 +30,7 @@ copyright:
 | --- | --- | --- | --- |
 | 让 Magisk 风格模块出现在系统路径中 | [Folk Mount](/builtin/folk-mount/) | 当前挂载模式、模块目录 | 通常下次启动 |
 | 运行 Zygisk 模块 | [FolkZygisk](/builtin/folkzygisk/) | 是否已有外部 Zygisk 提供者 | 下次启动 |
-| 给兼容 Shizuku API 的应用提供 Root 或 Shell | [Sui](/builtin/sui/) | FinaSU 驱动、Zygisk 后端、Sui 载荷 | 启用后通常重启 |
+| 给兼容 Shizuku API 的应用提供 Root 或 Shell | [Sui](/builtin/sui/) | YOJSU 驱动、Zygisk 后端、Sui 载荷 | 启用后通常重启 |
 | 不建立传统挂载记录就注入模块 | [NoMount](/builtin/nomount/) | VFS 驱动状态、当前 KMI、挂载模式 | 启动注入，规则可热操作 |
 | 给选定应用伪装 `uname` 信息 | [UTS View](/builtin/uts-view/) | 内核特性、SUSFS 是否接管 | 新启动的目标进程 |
 | 阻止选定应用建立新的网络连接 | [网络隔离](/builtin/net-isolate/) | 内核钩子、目标 UID、隔离模式 | 保存后立即更新规则 |
@@ -45,7 +45,7 @@ copyright:
 
 ```mermaid
 flowchart TD
-    K["FinaSU 内核驱动"] --> M["Folk Mount"]
+    K["YOJSU 内核驱动"] --> M["Folk Mount"]
     K --> Z["FolkZygisk"]
     K --> U["UTS View"]
     K --> N["网络隔离"]
@@ -64,7 +64,7 @@ flowchart TD
     O -. 接管 uname .-> U
 ```
 
-图中实线表示由 FinaSU 直接提供或驱动；虚线表示外部提供者。Sui 可以使用内置 FolkZygisk，也可以使用外部兼容的 Zygisk 提供者。外部提供者的实际差异是：==Sui 可以运行，但 FinaSU 无法验证其注入结果==。
+图中实线表示由 YOJSU 直接提供或驱动；虚线表示外部提供者。Sui 可以使用内置 FolkZygisk，也可以使用外部兼容的 Zygisk 提供者。外部提供者的实际差异是：==Sui 可以运行，但 YOJSU 无法验证其注入结果==。
 
 ## 三类能力，不要混在一起
 
@@ -82,7 +82,7 @@ flowchart TD
 
 ### 内核补丁与 LKM
 
-**SUSFS** 的实现不在此仓库。FinaSU 只提供状态检测、配置和安全对接。没有内核补丁时可以使用匹配的 SUSFS-LKM，但其功能范围通常少于源码集成版。源码集成版在编译期选择 Tracepoint 或 SUSFS Inline；SUSFS-LKM 不会让现有的 Tracepoint 驱动自动变成 Inline。
+**SUSFS** 的实现不在此仓库。YOJSU 只提供状态检测、配置和安全对接。没有内核补丁时可以使用匹配的 SUSFS-LKM，但其功能范围通常少于源码集成版。源码集成版在编译期选择 Tracepoint 或 SUSFS Inline；SUSFS-LKM 不会让现有的 Tracepoint 驱动自动变成 Inline。
 
 ## 开关、配置与本次启动
 
@@ -122,7 +122,7 @@ UTS View 主要影响之后启动、且仍使用初始 UTS namespace 的进程�
 
 1. **先确认 Root 工作正常**
 
-   打开管理器，确认驱动已连接，并能正常执行一次受控 Root 操作。内置能力不能修复损坏的 FinaSU 驱动。
+   打开管理器，确认驱动已连接，并能正常执行一次受控 Root 操作。内置能力不能修复损坏的 YOJSU 驱动。
 
 2. **一次只启用一项能力**
 
@@ -152,7 +152,7 @@ UTS View 主要影响之后启动、且仍使用初始 UTS namespace 的进程�
 | **已注入 / Mounted / Ready** | 当前启动通过了对应检查 | 所有应用场景都一定兼容 |
 | **部分 / Partial** | 只有部分 ABI、目标或步骤成功 | 完全失败或完全成功 |
 | **不可用 / Unsupported** | 当前内核缺少特性或驱动没有响应 | 管理器按钮损坏 |
-| **由外部提供者接管** | 另一个模块或内核功能正在负责 | FinaSU 的配置一定被修改 |
+| **由外部提供者接管** | 另一个模块或内核功能正在负责 | YOJSU 的配置一定被修改 |
 
 不同功能的检查标准不同。例如 FolkZygisk 的“已注入”要求当前启动、对应 ABI、守护进程和 Zygote 进程都得到确认；Sui 的外部提供者状态则可能只能验证服务存在，不能验证完整注入链。
 
@@ -173,7 +173,7 @@ UTS View 主要影响之后启动、且仍使用初始 UTS namespace 的进程�
 ├── path_hide.runtime.json      # 指定路径隐藏应用结果
 ├── nomount_runtime             # NoMount 最近一次注入结果
 ├── nomount_uids                # NoMount 例外 UID
-└── finasu-susfs/               # SUSFS 对接配置与状态
+└── yojsu-susfs/               # SUSFS 对接配置与状态
 ```
 
 这些文件用于诊断，不是手工配置入口。直接编辑可能绕过校验、锁和事务回滚，导致管理器显示与内核实际状态不一致。
@@ -210,7 +210,7 @@ UTS View 主要影响之后启动、且仍使用初始 UTS namespace 的进程�
 - **Sui 不是无条件 Root。** 应用仍要连接 Sui 并取得逐应用权限。
 - **网络隔离不是系统级防火墙。** 它只约束选中的应用，且不保证切断已有连接。
 - **UTS View 不是完整设备指纹伪装。** 它处理 `uname` 字段，不改变系统属性、硬件证明或应用侧缓存。
-- **外部 Zygisk 提供者不由 FinaSU 管理。** FinaSU 可以让位并检测服务，但不会替你验证或修复外部提供者的注入链。
+- **外部 Zygisk 提供者不由 YOJSU 管理。** YOJSU 可以让位并检测服务，但不会替你验证或修复外部提供者的注入链。
 
 ## 继续阅读
 
@@ -245,7 +245,7 @@ UTS View 主要影响之后启动、且仍使用初始 UTS namespace 的进程�
 
 ### 为什么文档不推荐同时安装另一个同类提供者？
 
-两个 Zygisk 提供者、两套挂载执行器或两个 Sui 实例会竞争同一注入点、挂载路径或 Binder 服务。FinaSU 能在部分场景主动让位，但不会替外部实现解决冲突。
+两个 Zygisk 提供者、两套挂载执行器或两个 Sui 实例会竞争同一注入点、挂载路径或 Binder 服务。YOJSU 能在部分场景主动让位，但不会替外部实现解决冲突。
 
 ::::
 

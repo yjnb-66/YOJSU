@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="The signature is the identity" type="warning" /> <Badge text="A package name proves nothing" type="danger" /> <Badge text="Check the UAPI first" type="tip" />
 
-The FinaSU Manager is not an ordinary viewer. The kernel only lets a trusted Manager call management interfaces, read the driver version and maintain authorization. An APK that installs, opens, and even carries exactly the official package name does not automatically become the Manager accepted by the current kernel.
+The YOJSU Manager is not an ordinary viewer. The kernel only lets a trusted Manager call management interfaces, read the driver version and maintain authorization. An APK that installs, opens, and even carries exactly the official package name does not automatically become the Manager accepted by the current kernel.
 
 ## Distinguish the Fault Types
 

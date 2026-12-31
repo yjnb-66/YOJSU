@@ -1,7 +1,7 @@
 ---
 title: 视频背景
 icon: material-symbols:movie
-description: FinaSU 视频背景格式、裁切循环、音量、前台生命周期与主题资源
+description: YOJSU 视频背景格式、裁切循环、音量、前台生命周期与主题资源
 createTime: 2026/10/24 00:00:00
 permalink: /theme/global/video/
 copyright:

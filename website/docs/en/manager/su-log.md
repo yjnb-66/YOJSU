@@ -42,7 +42,7 @@ The log may also contain `Dropped` entries or unknown types. `Dropped` means the
 ```mermaid
 sequenceDiagram
     participant App as Target app
-    participant Kernel as FinaSU kernel
+    participant Kernel as YOJSU kernel
     participant Ksud as ksud / Manager
     participant Log as sulog file
     App->>Kernel: Run su or enter Root execve

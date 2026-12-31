@@ -2,20 +2,20 @@
 set -eu
 
 GKI_ROOT=$(pwd)
-FINASU_URL="${FINASU_URL:-${FOLKSU_URL:-https://github.com/LyraVoid/FinaSU.git}}"
-FINASU_REF="${FINASU_REF:-${FOLKSU_REF:-dev}}"
-FINASU_DIR="${FINASU_DIR:-${FOLKSU_DIR:-}}"
-FINASU_KEEP_SOURCE="${FINASU_KEEP_SOURCE:-${FOLKSU_KEEP_SOURCE:-0}}"
+YOJSU_URL="${YOJSU_URL:-${FOLKSU_URL:-https://github.com/yjnb-66/YOJSU.git}}"
+YOJSU_REF="${YOJSU_REF:-${FOLKSU_REF:-dev}}"
+YOJSU_DIR="${YOJSU_DIR:-${FOLKSU_DIR:-}}"
+YOJSU_KEEP_SOURCE="${YOJSU_KEEP_SOURCE:-${FOLKSU_KEEP_SOURCE:-0}}"
 
 display_usage() {
     echo "Usage: $0 [--cleanup] [--dir <path>] [<commit-or-tag>]"
     echo "  --cleanup:              Reverts the changes made by this script."
-    echo "  --dir <path>:           Uses an existing FinaSU checkout instead of cloning."
-    echo "  <commit-or-tag>:        Checks out the given ref (default: \$FINASU_REF, $FINASU_REF)."
+    echo "  --dir <path>:           Uses an existing YOJSU checkout instead of cloning."
+    echo "  <commit-or-tag>:        Checks out the given ref (default: \$YOJSU_REF, $YOJSU_REF)."
     echo "  -h, --help:             Displays this usage information."
-    echo "  (no args):              Clones or updates FinaSU and hooks it into the kernel tree."
+    echo "  (no args):              Clones or updates YOJSU and hooks it into the kernel tree."
     echo ""
-    echo "Environment: FINASU_URL, FINASU_REF, FINASU_DIR, FINASU_KEEP_SOURCE"
+    echo "Environment: YOJSU_URL, YOJSU_REF, YOJSU_DIR, YOJSU_KEEP_SOURCE"
     echo "Run this from the kernel source root (the directory that contains drivers/)."
 }
 
@@ -47,21 +47,21 @@ perform_cleanup() {
         sed -i '/drivers\/kernelsu\/Kconfig/d' "$DRIVER_KCONFIG"
         echo "[-] Kconfig reverted."
     fi
-    if [ -d "$GKI_ROOT/FinaSU" ] && [ "$FINASU_KEEP_SOURCE" != "1" ]; then
-        rm -rf "$GKI_ROOT/FinaSU"
-        echo "[-] FinaSU directory deleted."
+    if [ -d "$GKI_ROOT/YOJSU" ] && [ "$YOJSU_KEEP_SOURCE" != "1" ]; then
+        rm -rf "$GKI_ROOT/YOJSU"
+        echo "[-] YOJSU directory deleted."
     fi
 }
 
-setup_finasu() {
-    ref="${1:-$FINASU_REF}"
+setup_yojsu() {
+    ref="${1:-$YOJSU_REF}"
 
-    if [ -n "$FINASU_DIR" ]; then
-        SRC_DIR="$FINASU_DIR"
+    if [ -n "$YOJSU_DIR" ]; then
+        SRC_DIR="$YOJSU_DIR"
     else
-        SRC_DIR="$GKI_ROOT/FinaSU"
+        SRC_DIR="$GKI_ROOT/YOJSU"
         if [ ! -d "$SRC_DIR" ]; then
-            git clone "$FINASU_URL" "$SRC_DIR"
+            git clone "$YOJSU_URL" "$SRC_DIR"
         fi
         cd "$SRC_DIR"
         git fetch origin --tags || true
@@ -99,7 +99,7 @@ setup_finasu() {
 
 if [ "$#" -eq 0 ]; then
     initialize_variables
-    setup_finasu
+    setup_yojsu
 else
     REF=""
     while [ "$#" -gt 0 ]; do
@@ -119,7 +119,7 @@ else
                 echo "[ERROR] --dir requires a path."
                 exit 127
             }
-            FINASU_DIR="$1"
+            YOJSU_DIR="$1"
             ;;
         -*)
             echo "[ERROR] Unknown option: $1"
@@ -133,5 +133,5 @@ else
         shift
     done
     initialize_variables
-    setup_finasu "$REF"
+    setup_yojsu "$REF"
 fi

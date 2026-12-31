@@ -77,7 +77,7 @@ class KeystoreSecretStore(
         const val PREFS_NAME = "backup_secrets"
         private const val TAG = "KeystoreSecretStore"
         private const val ANDROID_KEYSTORE = "AndroidKeyStore"
-        private const val KEY_ALIAS = "finasu_backup_secret_v1"
+        private const val KEY_ALIAS = "yojsu_backup_secret_v1"
         private const val LEGACY_KEY_ALIAS = "folksu_backup_secret_v1"
     }
 }

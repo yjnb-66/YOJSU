@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="Start with the goal" type="tip" /> <Badge text="The Manager is not the driver" type="warning" />
 
-The FinaSU Manager displays status, handles authorization, installs modules and plugins, and performs maintenance operations. Root itself comes from the kernel driver loaded by the current boot method. The APK alone does not grant Root just because it is installed.
+The YOJSU Manager displays status, handles authorization, installs modules and plugins, and performs maintenance operations. Root itself comes from the kernel driver loaded by the current boot method. The APK alone does not grant Root just because it is installed.
 
 ::: tip Fastest way to find something
 
@@ -84,7 +84,7 @@ Manager → Plugins → Install at the bottom right
 
 ```mermaid
 flowchart TD
-    M["FinaSU Manager"] --> H["Home"]
+    M["YOJSU Manager"] --> H["Home"]
     M --> P["Plugins"]
     M --> S["Superuser"]
     M --> A["Modules"]
@@ -160,7 +160,7 @@ If you cannot even reach the "Working" state, do not go on to install modules, c
 
 The info card usually shows the Manager version, kernel version, full kernel version, hook type, device model, SELinux, Seccomp, and the Zygisk and module mount implementation that were actually detected. SUSFS appears only when it is detected. The hook type comes from the kernel `GET_INFO` ABI: the normal values are `Tracepoint` or `SUSFS Inline`; older kernels show "Legacy / unknown", and a failed entry-point registration is shown as abnormal. This field describes the compile-time backend and cannot be switched in the Manager. Some rows can be hidden in [Home Info Settings](/en/setting/home/).
 
-The card at the bottom of the home screen switches between "Learn about FinaSU", "Traditional support content", "Hidden", and "Custom". It only affects presentation and outbound links, not Root or module behavior.
+The card at the bottom of the home screen switches between "Learn about YOJSU", "Traditional support content", "Hidden", and "Custom". It only affects presentation and outbound links, not Root or module behavior.
 
 ## What Each Action Changes
 

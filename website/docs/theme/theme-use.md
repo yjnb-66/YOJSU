@@ -1,6 +1,6 @@
 ---
 title: 主题预览与使用
-description: 浏览、下载、验证、导入和恢复 FinaSU 管理器主题
+description: 浏览、下载、验证、导入和恢复 YOJSU 管理器主题
 createTime: 2026/10/24 00:00:00
 permalink: /theme/theme-use/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="只改管理器外观" type="tip" /> <Badge text=".fpt 不是签名" type="danger" /> <Badge text="兼容 FolkPatch 主题字段" type="warning" />
 
-FinaSU 主题只改变管理器的显示与交互资源，不改变 Root 授权、App Profile、模块列表、内核配置或挂载结果。一个主题包可以同时包含颜色、背景、字体、首页布局、导航图标、音乐和音效，但每项功能都必须满足自己的启用条件。
+YOJSU 主题只改变管理器的显示与交互资源，不改变 Root 授权、App Profile、模块列表、内核配置或挂载结果。一个主题包可以同时包含颜色、背景、字体、首页布局、导航图标、音乐和音效，但每项功能都必须满足自己的启用条件。
 
 ==下载主题不等于已经应用主题。==主题商店下载完成后仍需经过确认和 `.fpt` 导入流程；只把文件保存到下载目录也不会立即改变管理器。
 
@@ -47,7 +47,7 @@ FinaSU 主题只改变管理器的显示与交互资源，不改变 Root 授权�
 
 ::::
 
-FolkPatch 主题中的 `default` 和 `sign` 会映射为 FinaSU 的 `circle`；`kernelsu`、`focus`、`dashboard_ui` 和 `stats` 直接对应。未知布局 token 不会强行覆盖当前布局，并会在导入时产生警告。
+FolkPatch 主题中的 `default` 和 `sign` 会映射为 YOJSU 的 `circle`；`kernelsu`、`focus`、`dashboard_ui` 和 `stats` 直接对应。未知布局 token 不会强行覆盖当前布局，并会在导入时产生警告。
 
 ### 娱乐徽章
 
@@ -70,7 +70,7 @@ FolkPatch 主题中的 `default` 和 `sign` 会映射为 FinaSU 的 `circle`；`
 
 :::: field 兼容模式
 @type `浏览器回退`
-点击下载后把主题链接交给浏览器。保存 `.fpt` 后，再从文件管理器用 FinaSU 打开，或回到壁纸页手动导入。适合内置下载或文件导入流程不稳定的设备。
+点击下载后把主题链接交给浏览器。保存 `.fpt` 后，再从文件管理器用 YOJSU 打开，或回到壁纸页手动导入。适合内置下载或文件导入流程不稳定的设备。
 ::::
 
 :::::
@@ -114,7 +114,7 @@ FolkPatch 主题中的 `default` 和 `sign` 会映射为 FinaSU 的 `circle`；`
 
 2. **在应用中打开**
 
-   可以从主题商店点击“应用”，也可以在文件管理器中用 FinaSU 打开，或从“设置 → 外观 → 壁纸 → 导入主题包”选择文件。
+   可以从主题商店点击“应用”，也可以在文件管理器中用 YOJSU 打开，或从“设置 → 外观 → 壁纸 → 导入主题包”选择文件。
 
 3. **检查预览与元数据**
 
@@ -177,12 +177,12 @@ Root 授权、App Profile、模块启用状态、SUSFS 规则、内核配置、�
 
 ## 与 FolkPatch 主题的关系
 
-FinaSU 复用了 FolkPatch 生态的 `.fpt` 容器、大量历史 JSON 键、布局 token 和 surface 兼容键，因此两边的主题可以在很多情况下互相导入。这个兼容关系有明确边界：
+YOJSU 复用了 FolkPatch 生态的 `.fpt` 容器、大量历史 JSON 键、布局 token 和 surface 兼容键，因此两边的主题可以在很多情况下互相导入。这个兼容关系有明确边界：
 
-- `default` 与 `sign` 是 FolkPatch 历史布局值，FinaSU 将它们解释为 CircleUI；
-- FinaSU 会优先读取自己的 `surface.<id>.<field>` 键，同时回退到历史兼容键；
+- `default` 与 `sign` 是 FolkPatch 历史布局值，YOJSU 将它们解释为 CircleUI；
+- YOJSU 会优先读取自己的 `surface.<id>.<field>` 键，同时回退到历史兼容键；
 - 未识别字段和不使用的资源会保留在 `theme_passthrough/`，便于再次导出；
-- FinaSU 的任意 ARGB 种子、标题字段等扩展不一定能被其他实现完整解释；
+- YOJSU 的任意 ARGB 种子、标题字段等扩展不一定能被其他实现完整解释；
 - 跨端中转可能丢失扩展键或改变关闭状态/资源描述，不能视为无损同步；
 - 两边对缺失字段、默认值和某些开关的语义可能不同，发布前必须实际回导测试。
 

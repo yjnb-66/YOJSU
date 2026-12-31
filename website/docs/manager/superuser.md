@@ -81,7 +81,7 @@ copyright:
 
 ::: warning 系统应用不是普通应用
 
-系统与特殊 UID 的权限边界更复杂。只应在明确知道调用方和用途时授予 Root；FinaSU 也会拒绝某些系统 UID 的普通 Root 授权。
+系统与特殊 UID 的权限边界更复杂。只应在明确知道调用方和用途时授予 Root；YOJSU 也会拒绝某些系统 UID 的普通 Root 授权。
 
 :::
 

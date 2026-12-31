@@ -38,7 +38,7 @@ flowchart TD
 | Status card | Running, not installed or unsupported; version and run mode |
 | Counts | Superuser count, enabled module count |
 | System info | Manager, kernel, full version, hook type, device, SELinux, Seccomp and optional capabilities |
-| Bottom | Learn about FinaSU, classic support, custom or hidden |
+| Bottom | Learn about YOJSU, classic support, custom or hidden |
 
 ::::
 
@@ -56,7 +56,7 @@ In a full-featured environment, the two count cards sit side by side horizontall
 
 ::::: field-group
 
-:::: field FinaSU
+:::: field YOJSU
 @type `circle`
 Select CircleUI in "Settings → Appearance → Layout → Home Layout".
 ::::

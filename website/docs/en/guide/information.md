@@ -1,6 +1,6 @@
 ---
 title: Core Concepts
-description: Understand the FinaSU boot chain, driver, root authorization, modules and built-in engines
+description: Understand the YOJSU boot chain, driver, root authorization, modules and built-in engines
 createTime: 2026/10/24 00:00:00
 permalink: /en/guide/information/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="Read this first if you are new" type="warning" /> <Badge text="Concepts are not operations" type="tip" />
 
-FinaSU involves the kernel, the boot image, root authorization and module injection. Many failures come from mixing up different layers: the APK is not the driver, LKM is not a regular module, and Built-In is not another kind of "mode switch". This page separates those concepts first, then points to the articles that cover the actual operations.
+YOJSU involves the kernel, the boot image, root authorization and module injection. Many failures come from mixing up different layers: the APK is not the driver, LKM is not a regular module, and Built-In is not another kind of "mode switch". This page separates those concepts first, then points to the articles that cover the actual operations.
 
 ::: tip Already rooted?
 
@@ -26,7 +26,7 @@ If you already get root from Magisk, KernelSU or one of its forks, or APatch/Ker
 
 :::
 
-## FinaSU at a Glance
+## YOJSU at a Glance
 
 ```mermaid
 flowchart LR
@@ -41,15 +41,15 @@ flowchart LR
     G --> H["Manager / root authorization / modules / built-in engines"]
 ```
 
-Whichever method is used, the goal is the same: get the FinaSU driver inside the kernel working, after which `ksud` and the Manager provide authorization, module and engine management. What differs is where the driver comes from, when it is loaded, and whether it survives a reboot.
+Whichever method is used, the goal is the same: get the YOJSU driver inside the kernel working, after which `ksud` and the Manager provide authorization, module and engine management. What differs is where the driver comes from, when it is loaded, and whether it survives a reboot.
 
 ## Boot Chain
 
-When Android boots, the bootloader first verifies and loads the boot image, then starts the Linux kernel and the first userspace program `init`. A persistent FinaSU installation has to step in at this early stage, so it modifies one of the images in the boot chain.
+When Android boots, the bootloader first verifies and loads the boot image, then starts the Linux kernel and the first userspace program `init`. A persistent YOJSU installation has to step in at this early stage, so it modifies one of the images in the boot chain.
 
 ::: table Boot partitions
 
-| Partition | Main contents | Relation to FinaSU |
+| Partition | Main contents | Relation to YOJSU |
 | --- | --- | --- |
 | `boot` | The Linux kernel; on some devices also the generic ramdisk | Built-In replaces the kernel; LKM modifies the ramdisk when there is no `init_boot` |
 | `init_boot` | A separate generic ramdisk on some newer devices | When present and the KMI is not `android12-*`, LKM usually modifies this one |
@@ -80,7 +80,7 @@ A/B devices have two system slots, commonly with the suffixes `_a` and `_b`. An 
 ::: field `kernelsu.ko`
 @type `LKM / Jailbreak`
 @default `Kernel driver`
-The root driver of FinaSU. LKM puts it into the ramdisk, jailbreak mode loads it after boot, and Built-In compiles it into the kernel so it no longer exists separately.
+The root driver of YOJSU. LKM puts it into the ramdisk, jailbreak mode loads it after boot, and Built-In compiles it into the kernel so it no longer exists separately.
 :::
 
 ::: field `ksuinit`
@@ -111,7 +111,7 @@ The management interface the kernel exposes to userspace; the Manager and `ksud`
 
 ::: important LKM is not a regular module on the "Kernel Modules" page
 
-LKM in these docs refers specifically to the FinaSU root driver `kernelsu.ko`. The entries on the Manager's "Modules" page are regular modules or managed kernel module items, which is not the same thing as "how root is obtained".
+LKM in these docs refers specifically to the YOJSU root driver `kernelsu.ko`. The entries on the Manager's "Modules" page are regular modules or managed kernel module items, which is not the same thing as "how root is obtained".
 :::
 
 ::: info `sulogd` is the exception
@@ -158,7 +158,7 @@ The official prebuilt LKM supports `arm64-v8a` and `x86_64`; riscv64 currently h
 
 ## Root Authorization Model
 
-FinaSU's root decision happens on the kernel side; the Manager only sends requests and displays results.
+YOJSU's root decision happens on the kernel side; the Manager only sends requests and displays results.
 
 ### Allowlist
 
@@ -185,13 +185,13 @@ By default the kernel only trusts the Manager signature written at build time. D
 
 ### su Compatibility
 
-FinaSU keeps a `su` compatibility layer: when a qualifying app executes `/system/bin/su`, it is routed to the `ksud` authorization flow. This keeps older apps working, but it does not bypass the allowlist or the App Profile.
+YOJSU keeps a `su` compatibility layer: when a qualifying app executes `/system/bin/su`, it is routed to the `ksud` authorization flow. This keeps older apps working, but it does not bypass the allowlist or the App Profile.
 
 ## Module System
 
 A regular module is usually a ZIP with a `module.prop`. `ksud` unpacks it into `/data/adb/modules/<id>/` and runs the module scripts during boot.
 
-```file-tree title="Modules and the FinaSU data directory"
+```file-tree title="Modules and the YOJSU data directory"
 /data/adb
 ├── ksud                      # userspace command-line tool (file)
 ├── ksu/
@@ -225,28 +225,28 @@ A regular module is usually a ZIP with a `module.prop`. `ksud` unpacks it into `
 
 ### Metamodule
 
-A Metamodule is a special module that declares `metamodule=1` in `module.prop`. It takes over the mount or installation hooks for regular modules, and only one Metamodule can be active at a time. FinaSU does not require a Metamodule by default.
+A Metamodule is a special module that declares `metamodule=1` in `module.prop`. It takes over the mount or installation hooks for regular modules, and only one Metamodule can be active at a time. YOJSU does not require a Metamodule by default.
 
 ## Mounting, Injection and Kernel Capabilities
 
-::: table FinaSU module and injection components
+::: table YOJSU module and injection components
 
 | Component | Role | Dependency |
 | --- | --- | --- |
-| [Folk Mount](/en/builtin/folk-mount/) | Selects a mount provider and injects modules; can delegate to a Metamodule | FinaSU driver |
+| [Folk Mount](/en/builtin/folk-mount/) | Selects a mount provider and injects modules; can delegate to a Metamodule | YOJSU driver |
 | [NoMount](/en/builtin/nomount/) | Injects files through kernel VFS path redirection without creating a traditional mount | A NoMount module matching the KMI |
 | [FolkZygisk](/en/builtin/folkzygisk/) | Built-in Zygisk engine that injects during the Zygote startup stage | Enabled and rebooted |
-| [Sui](/en/builtin/sui/) | Shizuku API backend | FinaSU driver and Zygisk |
+| [Sui](/en/builtin/sui/) | Shizuku API backend | YOJSU driver and Zygisk |
 | [SUSFS](/en/builtin/susfs/) | Interface for hiding and path spoofing capabilities | Source integration or an already loaded SUSFS-LKM |
 | [Path Hiding](/en/builtin/path-hide/) | Kernel backend that makes selected paths invisible to target apps | Kernel path hiding support |
 
 :::
 
-FolkZygisk steps aside when an external Zygisk provider is detected; features that depend on Zygisk, such as Sui and LSPosed, need at least one available provider. SUSFS is not a kernel implementation built into FinaSU; it needs a source-integrated build or an already loaded SUSFS-LKM. A source-integrated build can use the default Tracepoint backend or the ARM64 Built-In-only SUSFS Inline backend at compile time.
+FolkZygisk steps aside when an external Zygisk provider is detected; features that depend on Zygisk, such as Sui and LSPosed, need at least one available provider. SUSFS is not a kernel implementation built into YOJSU; it needs a source-integrated build or an already loaded SUSFS-LKM. A source-integrated build can use the default Tracepoint backend or the ARM64 Built-In-only SUSFS Inline backend at compile time.
 
 ## SELinux and Hiding
 
-SELinux is Android's mandatory access control mechanism. Root does not mean SELinux is disabled; FinaSU sets up the matching domains and permissions for authorized processes.
+SELinux is Android's mandatory access control mechanism. Root does not mean SELinux is disabled; YOJSU sets up the matching domains and permissions for authorized processes.
 
 ::: warning Do not disable SELinux permanently
 
@@ -284,11 +284,11 @@ Hiding root usually requires combining the App Profile module unmount policy, No
 
   No. Zygisk is an injection mechanism that needs working root or kernel capabilities; it does not provide root itself.
 
-- **FinaSU ships SUSFS**
+- **YOJSU ships SUSFS**
 
-  No. SUSFS needs a source-integrated build or a separately loaded SUSFS-LKM; FinaSU only provides the configuration interface.
+  No. SUSFS needs a source-integrated build or a separately loaded SUSFS-LKM; YOJSU only provides the configuration interface.
 
-- **Magisk modules always work under FinaSU**
+- **Magisk modules always work under YOJSU**
 
   Not necessarily. The module structure may be compatible, but scripts that depend on Magisk-specific interfaces or mount methods can fail.
 
@@ -300,9 +300,9 @@ Hiding root usually requires combining the App Profile module unmount policy, No
 
 | Term | One-line explanation |
 | --- | --- |
-| Root | Executing system operations with the highest privileges; FinaSU decides this in the kernel |
+| Root | Executing system operations with the highest privileges; YOJSU decides this in the kernel |
 | KernelSU family | A class of solutions where a kernel driver provides root and the Manager handles authorization |
-| LKM | Loadable kernel module; in this article, specifically the FinaSU root driver |
+| LKM | Loadable kernel module; in this article, specifically the YOJSU root driver |
 | Built-In | The driver is compiled directly into the Linux kernel |
 | Jailbreak / late load | Loading the driver temporarily after the system boots, gone after a reboot |
 | ramdisk | The early userspace filesystem inside the boot image |
@@ -359,7 +359,7 @@ No. They can load the same `kernelsu.ko`; the difference is the load timing and 
 - [LKM Installation](/en/guide/install/lkm/)
 - [Built-In Installation](/en/guide/install/built-in/)
 - [Jailbreak Mode Installation](/en/guide/install/jailbreak/)
-- [Updating FinaSU](/en/guide/update/)
+- [Updating YOJSU](/en/guide/update/)
 - [FAQ](/en/guide/faq/)
 - [Dynamic Manager](/en/manager/dynamic-manager/)
 - [Bootloop Rescue](/en/guide/rescue-bootloop/)

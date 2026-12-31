@@ -1,5 +1,5 @@
 ---
-title: 更新 FinaSU
+title: 更新 YOJSU
 description: 区分内置内核、LKM 与越狱模式的更新路径、兼容性检查与 OTA 处理
 createTime: 2026/10/24 00:00:00
 permalink: /guide/update/
@@ -10,11 +10,11 @@ copyright:
     name: LyraVoid
 ---
 
-# 更新 FinaSU
+# 更新 YOJSU
 
 <Badge text="三种部署方式" type="warning" /> <Badge text="先确认再动手" type="danger" />
 
-FinaSU 由管理器 APK、内核驱动 `kernelsu.ko`、用户态命令行工具 `ksud` 和内嵌引擎组成。它们可能来自同一次发布，但**安装位置和生效时机并不相同**：更新管理器 APK 不会自动替换正在运行的内核驱动，内置内核构建也不会因为安装新版 APK 而改变。
+YOJSU 由管理器 APK、内核驱动 `kernelsu.ko`、用户态命令行工具 `ksud` 和内嵌引擎组成。它们可能来自同一次发布，但**安装位置和生效时机并不相同**：更新管理器 APK 不会自动替换正在运行的内核驱动，内置内核构建也不会因为安装新版 APK 而改变。
 
 因此更新前必须先确认设备属于哪一种部署方式：**内置内核构建**、**LKM**，还是**越狱模式**。三者的驱动文件可以相同，加载方式和更新路径却完全不同。
 
@@ -91,7 +91,7 @@ flowchart TD
 
 ## 更新管理器 APK
 
-管理器默认在启动后检查更新。开启 **设置 → 通用 → 检查更新** 时，它会请求 FinaSU 仓库的最新正式发布，并从发布资产中解析版本信息。
+管理器默认在启动后检查更新。开启 **设置 → 通用 → 检查更新** 时，它会请求 YOJSU 仓库的最新正式发布，并从发布资产中解析版本信息。
 
 ::: steps
 
@@ -110,7 +110,7 @@ flowchart TD
    - **应用内更新**：由管理器下载官方 APK，经 GitHub 下载加速（若已开启），并在安装前校验包名、版本码、签名和设备架构。Root 可用时直接执行安装；否则提交系统安装器，由你确认。
    - **浏览器下载**：把官方发布页的下载地址交给系统浏览器，由你手动安装。这条路径不经过管理器，不受 GitHub 下载加速影响。
 
-   只使用 FinaSU 官方发布页提供的 APK，不要混用来源不明的管理器或所谓“增强版”。
+   只使用 YOJSU 官方发布页提供的 APK，不要混用来源不明的管理器或所谓“增强版”。
 
 4. **完成安装**
 
@@ -137,13 +137,13 @@ flowchart TD
 @tab 正式版示例
 
 ```text
-FinaSU_v1.0.10_33034-release.apk
+YOJSU_v1.0.10_33034-release.apk
 ```
 
 @tab 预发布示例
 
 ```text
-FinaSU_v1.1.0-beta1_33102-release.apk
+YOJSU_v1.1.0-beta1_33102-release.apk
 ```
 
 :::
@@ -162,7 +162,7 @@ LKM 模式下，驱动以 `kernelsu.ko` 的形式放在启动镜像的 ramdisk �
 
 ### 随包 LKM
 
-没有 **Custom** 徽标时，当前驱动来自 FinaSU 官方 APK 内置的载荷。当内核版本码与管理器版本码不一致，且 UAPI 兼容时，首页会提示有新版本的内置 LKM。
+没有 **Custom** 徽标时，当前驱动来自 YOJSU 官方 APK 内置的载荷。当内核版本码与管理器版本码不一致，且 UAPI 兼容时，首页会提示有新版本的内置 LKM。
 
 ::: steps
 
@@ -241,10 +241,10 @@ LKM 模式下，驱动以 `kernelsu.ko` 的形式放在启动镜像的 ramdisk �
 
 ::: code-tabs
 
-@tab 接入 FinaSU
+@tab 接入 YOJSU
 
 ```sh
-./kernel/setup.sh --dir /path/to/FinaSU
+./kernel/setup.sh --dir /path/to/YOJSU
 scripts/config --enable KSU
 scripts/config --enable KPROBES
 scripts/config --enable KALLSYMS_ALL
@@ -266,7 +266,7 @@ make ... KSU_REQUIRE_PREINIT=1
 
 1. **同步源码**
 
-   拉取目标版本的 FinaSU 源码，并按当前内核版本重新执行接入脚本。不要只替换旧内核源码中的单个文件。
+   拉取目标版本的 YOJSU 源码，并按当前内核版本重新执行接入脚本。不要只替换旧内核源码中的单个文件。
 
 2. **确认配置**
 
@@ -343,7 +343,7 @@ make ... KSU_REQUIRE_PREINIT=1
 
 ## Android 系统 OTA
 
-系统 OTA 会替换启动链和内核，因此所有部署方式都要在 OTA 后重新确认 FinaSU 状态。模块和大部分设置位于 `/data`，通常不会被 OTA 删除，但旧模块可能因系统变化而失效。
+系统 OTA 会替换启动链和内核，因此所有部署方式都要在 OTA 后重新确认 YOJSU 状态。模块和大部分设置位于 `/data`，通常不会被 OTA 删除，但旧模块可能因系统变化而失效。
 
 ::: table OTA 后的处理方式
 
@@ -371,11 +371,11 @@ make ... KSU_REQUIRE_PREINIT=1
 - **FolkZygisk** 和 **Sui** 需要重启才能重新注入 Zygote。
 - **Sui** 状态异常时，可以在其页面执行“修复载荷”，从当前 `ksud` 重新发布文件。
 - **NoMount** 的内核模块按 KMI 编译；更换系统内核后必须使用匹配新 KMI 的版本。
-- 已安装模块由“检查模块更新”独立检查，与 FinaSU 自身的版本更新不是同一件事。
+- 已安装模块由“检查模块更新”独立检查，与 YOJSU 自身的版本更新不是同一件事。
 
 ::: warning 模块更新不是系统更新
 
-模块作者没有提供可靠版本信息时，管理器可能不会提示更新。不要把模块列表中的“最新”理解为整个 FinaSU 已是最新版本。
+模块作者没有提供可靠版本信息时，管理器可能不会提示更新。不要把模块列表中的“最新”理解为整个 YOJSU 已是最新版本。
 
 :::
 
@@ -473,7 +473,7 @@ make ... KSU_REQUIRE_PREINIT=1
 
 ## 常见问题
 
-::: chat title="更新 FinaSU 问答"
+::: chat title="更新 YOJSU 问答"
 {用户}
 只更新管理器 APK，内核驱动会一起更新吗？
 
@@ -502,7 +502,7 @@ make ... KSU_REQUIRE_PREINIT=1
 OTA 后可以直接重启吗？
 
 {.}
-A/B 设备如果希望把 FinaSU 安装到新槽位，必须在 OTA 完成但尚未重启时操作。其他部署方式也应在重启前确认新系统对应的内核或越狱条件。
+A/B 设备如果希望把 YOJSU 安装到新槽位，必须在 OTA 完成但尚未重启时操作。其他部署方式也应在重启前确认新系统对应的内核或越狱条件。
 
 {用户}
 更新失败后最先检查什么？

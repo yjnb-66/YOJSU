@@ -1,7 +1,7 @@
 ---
 title: 夜间模式、颜色与标题
 icon: material-symbols:palette-outline
-description: FinaSU 明暗模式、强调色、色彩规范、色彩风格、壁纸取色与顶栏标题
+description: YOJSU 明暗模式、强调色、色彩规范、色彩风格、壁纸取色与顶栏标题
 createTime: 2026/10/24 00:00:00
 permalink: /theme/global/theme-style/
 copyright:
@@ -49,7 +49,7 @@ AMOLED 是深色模式的附加开关，不是第四种独立模式。切回浅�
 light_blue light_green lime deep_orange ink_wash
 ```
 
-FinaSU 导出时同时写入 `customColor` 和精确的 `finasu_keyColor`。前者让兼容实现有可识别的目录项，后者让 FinaSU 在回导时保留任意 ARGB 精度。
+YOJSU 导出时同时写入 `customColor` 和精确的 `yojsu_keyColor`。前者让兼容实现有可识别的目录项，后者让 YOJSU 在回导时保留任意 ARGB 精度。
 
 :::: warning 壁纸取色优先于强调色
 
@@ -63,7 +63,7 @@ FinaSU 导出时同时写入 `customColor` 和精确的 `finasu_keyColor`。前�
 
 :::: field MD3 2021
 @type `colorStandard=MD3_2021`
-使用 Material Design 3 2021 色彩规范。FinaSU 的 `classic` 生成模式还会优先使用内置 FolkPatch 色表。
+使用 Material Design 3 2021 色彩规范。YOJSU 的 `classic` 生成模式还会优先使用内置 FolkPatch 色表。
 ::::
 
 :::: field M3E 2025

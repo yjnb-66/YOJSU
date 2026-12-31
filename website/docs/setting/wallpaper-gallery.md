@@ -1,6 +1,6 @@
 ---
 title: 壁纸图鉴
-description: 浏览、预览和下载 FinaSU 壁纸图鉴中的图片
+description: 浏览、预览和下载 YOJSU 壁纸图鉴中的图片
 createTime: 2026/10/25 00:00:00
 permalink: /setting/wallpaper-gallery/
 copyright:
@@ -96,7 +96,7 @@ flowchart TD
 
 ::: tip 下拉刷新会清空图库缓存
 
-刷新不是只重新排列当前列表，而是清理图库缓存后重新获取。已经下载到 `Pictures/FinaSU` 的图片不受影响。
+刷新不是只重新排列当前列表，而是清理图库缓存后重新获取。已经下载到 `Pictures/YOJSU` 的图片不受影响。
 
 :::
 
@@ -108,8 +108,8 @@ flowchart TD
 
 | 系统版本 | 保存位置 | 是否容易在文件管理器中找到 |
 | --- | --- | --- |
-| **Android 10 及以上** | 公共图片目录 `Pictures/FinaSU` | 是，可从“图片”或“文件”应用查看 |
-| **Android 9 及以下** | 管理器专属外部图片目录下的 `FinaSU` | 取决于设备文件管理器，可能不如公共目录直观 |
+| **Android 10 及以上** | 公共图片目录 `Pictures/YOJSU` | 是，可从“图片”或“文件”应用查看 |
+| **Android 9 及以下** | 管理器专属外部图片目录下的 `YOJSU` | 取决于设备文件管理器，可能不如公共目录直观 |
 
 :::
 
@@ -117,7 +117,7 @@ Android 10 及以上通常可以在文件管理中按以下路径找到：
 
 ```file-tree title="Android 10+ 下载位置"
 Pictures/
-└── FinaSU/
+└── YOJSU/
     └── 下载的壁纸图片
 ```
 
@@ -150,7 +150,7 @@ Pictures/
 - 使用视频背景。
 - 选择“恢复默认主题”清除当前壁纸与相关主题资源。
 
-图鉴下载的文件仍会保留，恢复默认壁纸不会删除 `Pictures/FinaSU` 中已经下载的图片。
+图鉴下载的文件仍会保留，恢复默认壁纸不会删除 `Pictures/YOJSU` 中已经下载的图片。
 
 ## 常见问题
 

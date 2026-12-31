@@ -1,7 +1,7 @@
 ---
 title: Sound Effects
 icon: material-symbols:volume-up
-description: FinaSU touch sound effects, boot sound effect, preset resources, feedback scope and theme export boundaries
+description: YOJSU touch sound effects, boot sound effect, preset resources, feedback scope and theme export boundaries
 createTime: 2026/10/24 00:00:00
 permalink: /en/theme/global/sound/
 copyright:
@@ -15,7 +15,7 @@ copyright:
 
 <Badge text="Touch and boot are separate" type="tip" /> <Badge text="Local or preset" type="info" /> <Badge text="Boot sound is not exported with themes" type="warning" />
 
-FinaSU has two independent sound effect features:
+YOJSU has two independent sound effect features:
 
 - **Touch sound effects**: played when interface controls are tapped; can cover all touches or navigation controls only;
 - **Boot sound effect**: played when the Manager opens; currently not exported with a `.fpt` theme.

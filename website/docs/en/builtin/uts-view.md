@@ -1,6 +1,6 @@
 ---
 title: UTS View
-description: Scope, fields, SUSFS takeover, observation log and troubleshooting for FinaSU kernel info spoofing
+description: Scope, fields, SUSFS takeover, observation log and troubleshooting for YOJSU kernel info spoofing
 createTime: 2026/10/25 00:00:00
 permalink: /en/builtin/uts-view/
 copyright:

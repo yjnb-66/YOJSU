@@ -1,6 +1,6 @@
 ---
 title: Wallpaper Gallery
-description: Browse, preview and download images from the FinaSU wallpaper gallery
+description: Browse, preview and download images from the YOJSU wallpaper gallery
 createTime: 2026/10/25 00:00:00
 permalink: /en/setting/wallpaper-gallery/
 copyright:
@@ -96,7 +96,7 @@ As you scroll down near the end of the list, the page keeps loading images. When
 
 ::: tip Pull to refresh clears the gallery cache
 
-A refresh does not merely rearrange the current list; it clears the gallery cache and fetches again. Images already downloaded to `Pictures/FinaSU` are not affected.
+A refresh does not merely rearrange the current list; it clears the gallery cache and fetches again. Images already downloaded to `Pictures/YOJSU` are not affected.
 
 :::
 
@@ -108,8 +108,8 @@ The save location depends on the Android version:
 
 | System version | Save location | Easy to find in a file manager |
 | --- | --- | --- |
-| **Android 10 and later** | The public pictures directory `Pictures/FinaSU` | Yes, visible from the "Photos" or "Files" app |
-| **Android 9 and earlier** | `FinaSU` under Manager's own external pictures directory | Depends on the device file manager, may be less obvious than a public directory |
+| **Android 10 and later** | The public pictures directory `Pictures/YOJSU` | Yes, visible from the "Photos" or "Files" app |
+| **Android 9 and earlier** | `YOJSU` under Manager's own external pictures directory | Depends on the device file manager, may be less obvious than a public directory |
 
 :::
 
@@ -117,7 +117,7 @@ On Android 10 and later you can usually find it in a file manager at this path:
 
 ```file-tree title="Android 10+ download location"
 Pictures/
-└── FinaSU/
+└── YOJSU/
     └── Downloaded wallpaper images
 ```
 
@@ -150,7 +150,7 @@ You can choose to:
 - Use a video background.
 - Choose "Restore the default theme" to clear the current wallpaper and related theme resources.
 
-Files downloaded from the gallery are kept, and restoring the default wallpaper does not delete images already downloaded to `Pictures/FinaSU`.
+Files downloaded from the gallery are kept, and restoring the default wallpaper does not delete images already downloaded to `Pictures/YOJSU`.
 
 ## Common Questions
 

@@ -1,7 +1,7 @@
 ---
 title: 导出主题
 icon: material-symbols:save-as-outline
-description: FinaSU .fpt 的导出入口、元数据、资源范围、保存位置和限制
+description: YOJSU .fpt 的导出入口、元数据、资源范围、保存位置和限制
 createTime: 2026/10/24 00:00:00
 permalink: /theme/export/info/
 category: 主题
@@ -56,7 +56,7 @@ copyright:
 | 导航图标 | `nav_icon_<页面>.png` 与 `navIcons` | 自定义导航图标启用且文件存在时 |
 | 音乐 | 当前音乐实际文件名与播放字段 | 音乐启用且文件存在时 |
 | 音效 | 本地音效实际文件名或 `sound_effect_preset_<Preset>.wav` | 触摸音效启用且资源存在时 |
-| 设置 | 颜色、布局、Stats 顶部、状态标签、语言等 | 当前 FinaSU 主题字段 |
+| 设置 | 颜色、布局、Stats 顶部、状态标签、语言等 | 当前 YOJSU 主题字段 |
 
 :::::
 
@@ -84,7 +84,7 @@ copyright:
 管理器使用 `MediaStore.Downloads` 写入公共下载集合：
 
 ```text
-Download/FinaSU/Themes/<主题名称>.fpt
+Download/YOJSU/Themes/<主题名称>.fpt
 ```
 
 默认基础名为 `wallpaper.fpt`，但正常导出对话框会使用主题名生成文件名。选择 `application/octet-stream` 是为了避免部分下载提供器把未知 `.fpt` 后缀改成 `.bin`。
@@ -127,11 +127,11 @@ Download/FinaSU/Themes/<主题名称>.fpt
 ::::
 
 :::: collapse 文件没有出现在预期目录
-部分系统的下载目录需要等待媒体库刷新。先确认系统“下载”中存在 `FinaSU/Themes`，再检查存储权限和剩余空间。
+部分系统的下载目录需要等待媒体库刷新。先确认系统“下载”中存在 `YOJSU/Themes`，再检查存储权限和剩余空间。
 ::::
 
 :::: collapse 文件后缀变成 `.bin`
-这只应出现在其他 SAF 写入流程。当前 FinaSU 导出到 Downloads 会显式保留 `.fpt` 名称；若仍被改写，应保存后手动恢复扩展名再验证。
+这只应出现在其他 SAF 写入流程。当前 YOJSU 导出到 Downloads 会显式保留 `.fpt` 名称；若仍被改写，应保存后手动恢复扩展名再验证。
 ::::
 
 :::: collapse 导出后体积异常大

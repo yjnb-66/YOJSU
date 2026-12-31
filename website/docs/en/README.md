@@ -1,5 +1,5 @@
 ---
-title: FinaSU
+title: YOJSU
 createTime: 2026/10/24 00:00:00
 permalink: /en/
 pageLayout: home
@@ -10,7 +10,7 @@ config:
     background: tint-plate
     tintPlate: 250,232,238
     hero:
-      name: FinaSU
+      name: YOJSU
       tagline: Kernel-based Android Root
       text: A simple and feature-rich Root manager solution
       image: /icon.png
@@ -21,7 +21,7 @@ config:
           suffixIcon: ri:arrow-right-line
         - theme: alt
           text: GitHub
-          link: https://github.com/LyraVoid/FinaSU
+          link: https://github.com/yjnb-66/YOJSU
           icon: ri:github-fill
           target: _blank
           rel: noopener noreferrer
@@ -88,7 +88,7 @@ config:
           width: 26
           height: 26
           wrap: true
-        details: Folk Mount, FolkZygisk, NoMount, and Sui ship with FinaSU and are managed by ksud, so you no longer install a matching set of upstream modules.
+        details: Folk Mount, FolkZygisk, NoMount, and Sui ship with YOJSU and are managed by ksud, so you no longer install a matching set of upstream modules.
         link: /en/builtin/
       - title: Zygisk & Sui
         icon:

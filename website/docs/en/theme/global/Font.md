@@ -1,7 +1,7 @@
 ---
 title: Custom Fonts
 icon: material-symbols:font-download-outline
-description: FinaSU font modes, file formats, font theme resources and missing glyph fallback
+description: YOJSU font modes, file formats, font theme resources and missing glyph fallback
 createTime: 2026/10/24 00:00:00
 permalink: /en/theme/global/font/
 copyright:
@@ -15,7 +15,7 @@ copyright:
 
 <Badge text="Manager only" type="tip" /> <Badge text="TTF / OTF" type="info" /> <Badge text="Missing glyphs fall back" type="warning" />
 
-FinaSU supports three modes: app default, system default and custom font. The font only affects the Compose interface of the Manager; it does not replace the Android system font and does not affect other apps or the output of root commands.
+YOJSU supports three modes: app default, system default and custom font. The font only affects the Compose interface of the Manager; it does not replace the Android system font and does not affect other apps or the output of root commands.
 
 ## Three Modes
 
@@ -60,7 +60,7 @@ At minimum check the following before publishing a theme font:
 - the text in a custom theme title;
 - the extended glyphs required by the target languages.
 
-If the font has no complete CJK coverage, FinaSU does not generate the missing glyphs and does not merge another font into it.
+If the font has no complete CJK coverage, YOJSU does not generate the missing glyphs and does not merge another font into it.
 
 ## Theme Fields
 
@@ -95,7 +95,7 @@ The font lacks the corresponding glyphs and the system falls back to another fon
 ::::
 
 :::: collapse The original file in the file manager disappears after importing a font
-FinaSU copies an independent private copy, so deleting the original should not affect the saved font. If the original was deleted by another tool, restore it or pick the font again.
+YOJSU copies an independent private copy, so deleting the original should not affect the saved font. If the original was deleted by another tool, restore it or pick the font again.
 ::::
 
 :::: collapse The theme font did not load

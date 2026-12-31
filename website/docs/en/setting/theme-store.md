@@ -21,7 +21,7 @@ Downloading, progress display, pausing and resuming all happen inside the Manage
 
 ## Compatibility Mode
 
-The theme download link is handed to the system browser. After saving, open the `.fpt` with FinaSU from a file manager, or select the file from "Settings → Appearance → Wallpaper → Import theme package". This mode suits devices where the built-in download or the file import flow is unstable.
+The theme download link is handed to the system browser. After saving, open the `.fpt` with YOJSU from a file manager, or select the file from "Settings → Appearance → Wallpaper → Import theme package". This mode suits devices where the built-in download or the file import flow is unstable.
 
 ## Applying a Theme
 

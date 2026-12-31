@@ -1,6 +1,6 @@
 ---
 title: Path Hiding
-description: Entry, requirements, states, SUSFS priority and boundaries of FinaSU's independent kernel path hiding
+description: Entry, requirements, states, SUSFS priority and boundaries of YOJSU's independent kernel path hiding
 createTime: 2026/12/25 00:00:00
 permalink: /en/builtin/path-hide/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="Kernel feature" type="info" /> <Badge text="Up to 256 rules" type="tip" /> <Badge text="SUSFS takes priority" type="warning" />
 
-==Path hiding makes selected paths appear not to exist to target apps through FinaSU's kernel backend==. It does not depend on SUSFS and does not change real mounts or file contents; it is a different mechanism from SUSFS path hiding and [Custom Unmount Mountpoints](/en/setting/umount-paths/).
+==Path hiding makes selected paths appear not to exist to target apps through YOJSU's kernel backend==. It does not depend on SUSFS and does not change real mounts or file contents; it is a different mechanism from SUSFS path hiding and [Custom Unmount Mountpoints](/en/setting/umount-paths/).
 
 ## Entry and Page
 

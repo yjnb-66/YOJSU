@@ -194,7 +194,7 @@ fun SusfsScreen() {
     }
     val actions = SusfsScreenActions(
         importConfig = { import.launch(arrayOf("application/json", "text/plain")) },
-        exportConfig = { export.launch("finasu-susfs.json") },
+        exportConfig = { export.launch("yojsu-susfs.json") },
         requestOwnership = { ownershipAction = it },
         dismissOwnership = { ownershipAction = null },
         confirmOwnership = { action ->

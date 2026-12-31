@@ -1,7 +1,7 @@
 ---
 title: Share Theme
 icon: material-symbols:share-outline
-description: Distributing FinaSU .fpt themes, receiver import and cross-FolkPatch compatibility notes
+description: Distributing YOJSU .fpt themes, receiver import and cross-FolkPatch compatibility notes
 createTime: 2026/10/24 00:00:00
 permalink: /en/theme/export/share/
 category: Themes
@@ -19,7 +19,7 @@ copyright:
 
 <Badge text="A single .fpt file" type="tip" /> <Badge text="Verify before going public" type="warning" /> <Badge text="No source signature" type="danger" />
 
-`.fpt` wraps `theme.json` and the resources in one file, which suits distribution through cloud drives, instant messaging, the project community or a compatible theme index. The receiver still has to complete the import confirmation in FinaSU.
+`.fpt` wraps `theme.json` and the resources in one file, which suits distribution through cloud drives, instant messaging, the project community or a compatible theme index. The receiver still has to complete the import confirmation in YOJSU.
 
 ## Before Sharing
 
@@ -44,7 +44,7 @@ If the theme went through FolkPatch or another compatible implementation, also c
 | Author | Name or team |
 | Target device | Phone, tablet or both |
 | Recommended layout | Circle, Grid, Focus, Dashboard, Stats |
-| FinaSU version | The Manager version that was tested |
+| YOJSU version | The Manager version that was tested |
 | Known limits | "Focus only", "large video", "font without complete CJK" |
 | File checksum | Optional SHA-256 |
 
@@ -57,7 +57,7 @@ A checksum only helps confirm that the downloaded file matches the value the pub
 :::: steps
 
 1. Save the complete `.fpt` file; do not preview it online or let a chat app rename it automatically.
-2. Open the file with FinaSU from the file manager, or pick it from Settings → Appearance → Wallpaper → Import theme package.
+2. Open the file with YOJSU from the file manager, or pick it from Settings → Appearance → Wallpaper → Import theme package.
 3. Check the preview, name, author, version, device type and resource count.
 4. Confirm and apply after passing theme import authentication.
 5. Check the background, colors, font, layout, navigation icons, music and sound effects.
@@ -67,15 +67,15 @@ A checksum only helps confirm that the downloaded file matches the value the pub
 
 ## Distribution Across FolkPatch
 
-FinaSU and FolkPatch share many historical keys and surface names, but the two are not the same complete implementation:
+YOJSU and FolkPatch share many historical keys and surface names, but the two are not the same complete implementation:
 
-- `default` and `sign` map to CircleUI in FinaSU;
-- unknown fields and unused resources can be kept, but other implementations are not guaranteed to understand FinaSU extensions;
+- `default` and `sign` map to CircleUI in YOJSU;
+- unknown fields and unused resources can be kept, but other implementations are not guaranteed to understand YOJSU extensions;
 - the same field may have a different default value or switch meaning on either side;
 - after a third-party editor saves the theme again, unknown fields may be dropped or rewritten;
 - some images may be kept as resources even when display is disabled, and whether they survive the crossing depends on the other implementation.
 
-So when publishing, write "compatible" explicitly rather than promising that "FolkPatch and FinaSU are fully lossless interoperable".
+So when publishing, write "compatible" explicitly rather than promising that "FolkPatch and YOJSU are fully lossless interoperable".
 
 :::: warning Receiver device differences
 
@@ -88,7 +88,7 @@ Player decoding capability, font glyphs, screen ratio and performance can all ma
 ::::: collapse accordion
 
 :::: collapse Do not run a "theme install script"
-A FinaSU theme is a flat resource package, not a module. Any theme that requires flashing a module, granting root or running a shell before it can be installed is already outside this theme format.
+A YOJSU theme is a flat resource package, not a module. Any theme that requires flashing a module, granting root or running a shell before it can be installed is already outside this theme format.
 ::::
 
 :::: collapse Do not ignore abnormal size

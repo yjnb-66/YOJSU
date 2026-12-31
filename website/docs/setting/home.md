@@ -1,6 +1,6 @@
 ---
 title: 首页与布局
-description: FinaSU 首页布局、底部卡片、顶栏标题与信息显隐
+description: YOJSU 首页布局、底部卡片、顶栏标题与信息显隐
 createTime: 2026/10/24 00:00:00
 permalink: /setting/home/
 copyright:
@@ -77,19 +77,19 @@ flowchart TD
 
 | 模式 | 实际内容 | 点击后 |
 | --- | --- | --- |
-| **了解 FinaSU**（默认） | “了解 FinaSU”标题和“了解 FinaSU 的功能与模块”说明 | 用外部浏览器打开 FinaSU 官网 |
+| **了解 YOJSU**（默认） | “了解 YOJSU”标题和“了解 YOJSU 的功能与模块”说明 | 用外部浏览器打开 YOJSU 官网 |
 | **支持开发与 KernelSU** | 第一行“支持开发”，第二行“了解 KernelSU” | 分别打开捐赠页和 KernelSU 指南 |
 | **隐藏** | 完全不绘制卡片 | 无 |
 | **自定义** | 你自己填写的标题、副标题和链接 | 打开填写的 HTTP(S) 链接 |
 
 :::
 
-### 了解 FinaSU
+### 了解 YOJSU
 
 这是默认模式，只有一行：
 
-- 标题：了解 FinaSU。
-- 副标题：了解 FinaSU 的功能与模块。
+- 标题：了解 YOJSU。
+- 副标题：了解 YOJSU 的功能与模块。
 - 点击：打开 `https://fina.mysqil.com/`。
 
 不知道选什么时保持这个模式即可。
@@ -120,7 +120,7 @@ flowchart TD
 
 选择“隐藏”后，首页不会绘制底部卡片，也不会显示空白占位。
 
-隐藏只影响当前显示。以后切回“了解 FinaSU”或“自定义”，之前保存的自定义内容仍然保留。
+隐藏只影响当前显示。以后切回“了解 YOJSU”或“自定义”，之前保存的自定义内容仍然保留。
 
 ### 自定义
 
@@ -232,7 +232,7 @@ flowchart TD
 
 - 按手机、平板或融合设备筛选。
 - 切换瀑布流或堆叠展示。
-- 预览并下载壁纸；Android 10 及以上保存到 `Pictures/FinaSU`。
+- 预览并下载壁纸；Android 10 及以上保存到 `Pictures/YOJSU`。
 
 ::: warning 下载不等于应用
 

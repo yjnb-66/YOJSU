@@ -21,7 +21,7 @@ copyright:
 ```mermaid
 sequenceDiagram
     participant App as Target app
-    participant Kernel as FinaSU kernel
+    participant Kernel as YOJSU kernel
     participant Policy as UID / Profile
     participant Ksud as /data/adb/ksud
     participant Manager as Manager
@@ -30,7 +30,7 @@ sequenceDiagram
     App->>Kernel: exec /system/bin/su
     Kernel->>Policy: check calling UID and Shell origin
     alt UID allowed
-        Kernel->>Ksud: enter the FinaSU Root path
+        Kernel->>Ksud: enter the YOJSU Root path
         Ksud->>Shell: apply the Root Profile and exec the shell
     else UID not allowed
         Kernel-->>App: continue on the original path or provide no Root
@@ -39,7 +39,7 @@ sequenceDiagram
     Kernel-->>Manager: return current authorization and events
 ```
 
-The Manager is responsible for managing authorization and policy, but whether traditional `su` enters the FinaSU path is first decided by the kernel from the current UID, the allowlist, the Shell origin and the Profile. Do not treat "the kernel notifies the Manager to show a dialog" as the only working model.
+The Manager is responsible for managing authorization and policy, but whether traditional `su` enters the YOJSU path is first decided by the kernel from the current UID, the allowlist, the Shell origin and the Profile. Do not treat "the kernel notifies the Manager to show a dialog" as the only working model.
 
 ::: important No dialog can also be a normal result
 
@@ -164,12 +164,12 @@ Sui is a Shizuku API compatible backend, not another name for the traditional `s
 
 If the app explicitly uses Sui:
 
-1. check whether the FinaSU driver is available;
+1. check whether the YOJSU driver is available;
 2. check whether a Zygisk provider is actually available on this boot;
 3. check the Sui service state and the target app's permissions;
 4. then check the traditional SU log.
 
-See [Sui](/en/builtin/sui/) for detailed states. An external compatible Zygisk provider can run Sui, but FinaSU cannot verify that provider's injection result.
+See [Sui](/en/builtin/sui/) for detailed states. An external compatible Zygisk provider can run Sui, but YOJSU cannot verify that provider's injection result.
 
 ## Recommended Order
 

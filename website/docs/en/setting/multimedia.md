@@ -1,6 +1,6 @@
 ---
 title: Multimedia
-description: Touch haptics, background music and sound effects in FinaSU Manager
+description: Touch haptics, background music and sound effects in YOJSU Manager
 createTime: 2026/10/24 00:00:00
 permalink: /en/setting/multimedia/
 copyright:
@@ -197,7 +197,7 @@ Uses the sound built into Manager directly; switching presets does not create a 
 
 - **Do multimedia settings affect system sounds**
 
-  No. They do not replace the system ringtone, notification sounds or system fonts. They only manage FinaSU Manager's own feedback.
+  No. They do not replace the system ringtone, notification sounds or system fonts. They only manage YOJSU Manager's own feedback.
 
 ::::
 

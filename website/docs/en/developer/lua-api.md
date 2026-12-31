@@ -1,6 +1,6 @@
 ---
 title: Lua API Reference
-description: The 18 global functions, return values, errors and resource limits of the FinaSU plugin runtime
+description: The 18 global functions, return values, errors and resource limits of the YOJSU plugin runtime
 createTime: 2026/10/25 00:00:00
 permalink: /en/developer/lua-api/
 copyright:

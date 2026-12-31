@@ -1,6 +1,6 @@
 ---
 title: Font
-description: Font modes, import and restore in the FinaSU Manager
+description: Font modes, import and restore in the YOJSU Manager
 createTime: 2026/10/24 00:00:00
 permalink: /en/setting/font/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="Changes the Manager only" type="tip" /> <Badge text="Recoverable on failure" type="warning" />
 
-The font setting only changes the text in the FinaSU Manager interface; it does not replace the Android system font, and it does not change modules, Root authorization or other apps.
+The font setting only changes the text in the YOJSU Manager interface; it does not replace the Android system font, and it does not change modules, Root authorization or other apps.
 
 ## Three Font Modes
 
@@ -22,7 +22,7 @@ The font setting only changes the text in the FinaSU Manager interface; it does 
 
 | Mode | Which font it uses | Suits |
 | --- | --- | --- |
-| **App default** | Uses the font bundled with FinaSU | Users who want the Manager's own unified look |
+| **App default** | Uses the font bundled with YOJSU | Users who want the Manager's own unified look |
 | **System default** | Follows the device's current system font | Users who want consistency with other apps |
 | **Custom** | Uses a font file imported by the user | Users who know exactly which font they want |
 

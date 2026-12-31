@@ -1,10 +1,10 @@
-# Building FinaSU into a kernel image
+# Building YOJSU into a kernel image
 
-FinaSU ships as a loadable module (`CONFIG_KSU=m`) by default. A kernel builder can
+YOJSU ships as a loadable module (`CONFIG_KSU=m`) by default. A kernel builder can
 also compile it into the image (`CONFIG_KSU=y`); the manager then reports
 `Built-In` instead of `LKM`. This document is the supported path for that.
 
-Unlike some forks, FinaSU does not keep a separate kernel-only branch. LKM builds use
+Unlike some forks, YOJSU does not keep a separate kernel-only branch. LKM builds use
 the default Tracepoint backend; a Built-In kernel can use either Tracepoint or the
 SUSFS Inline backend. The backend is selected at compile time, not at runtime.
 
@@ -28,9 +28,9 @@ Run from the kernel source root (the directory that contains `drivers/`, or
 `common/` for GKI trees):
 
 ```sh
-./kernel/setup.sh                 # default: clone FinaSU, checkout ${FINASU_REF:-dev}
+./kernel/setup.sh                 # default: clone YOJSU, checkout ${YOJSU_REF:-dev}
 ./kernel/setup.sh v1.0.7          # or an explicit tag/commit
-./kernel/setup.sh --dir /path/to/FinaSU
+./kernel/setup.sh --dir /path/to/YOJSU
 ./kernel/setup.sh --cleanup
 ```
 
@@ -51,7 +51,7 @@ make ... KSU_REQUIRE_PREINIT=1
 
 The produced kernel image has to be flashed the usual way (AnyKernel3, `magiskboot`
 unpack/repack, or the vendor boot image tool). Nothing in the repack step is
-FinaSU-specific.
+YOJSU-specific.
 
 ## Syscall hook backend
 
@@ -153,7 +153,7 @@ SUSFS support in the kernel requires `CONFIG_KSU_SUSFS`, which this tree exposes
 
 `CONFIG_KSU_SUSFS` enables this feature layer under either syscall backend. With
 Tracepoint, the existing dispatcher and kprobe paths remain active. With SUSFS Inline,
-the matching kernel patch must call FinaSU at the sites that would otherwise be
+the matching kernel patch must call YOJSU at the sites that would otherwise be
 intercepted by kprobes or syscall replacement.
 
 What is **not** in this repository is the SUSFS kernel implementation itself
@@ -218,8 +218,8 @@ the 50 patch applies without rejects. Update the pin or failure baseline only af
 reviewing the reported hunks.
 
 Current SUSFS patches reference KernelSU symbols such as `my_write_context` directly
-and do not export them for modules, so a SUSFS kernel has to carry FinaSU built in
-(`CONFIG_KSU=y`). Loading FinaSU as a module against such a kernel fails at modpost.
+and do not export them for modules, so a SUSFS kernel has to carry YOJSU built in
+(`CONFIG_KSU=y`). Loading YOJSU as a module against such a kernel fails at modpost.
 
 Before release, build all supported configurations and treat an unsupported one as a
 build failure rather than a fallback:

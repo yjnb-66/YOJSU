@@ -87,7 +87,7 @@ actual_commit=$(git -c safe.directory="$upstream" -C "$upstream" rev-parse HEAD 
 [ "$actual_commit" = "$EXPECTED_COMMIT" ] ||
     die "upstream is $actual_commit, expected $EXPECTED_COMMIT; review the new patch set first"
 
-tmp=$(mktemp -d "${TMPDIR:-/tmp}/finasu-susfs-check.XXXXXX")
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/yojsu-susfs-check.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 
 echo "== interfaces =="

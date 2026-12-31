@@ -1,7 +1,7 @@
 ---
 title: 音效设置
 icon: material-symbols:volume-up
-description: FinaSU 触摸音效、启动音效、预置资源、反馈范围和主题导出边界
+description: YOJSU 触摸音效、启动音效、预置资源、反馈范围和主题导出边界
 createTime: 2026/10/24 00:00:00
 permalink: /theme/global/sound/
 copyright:
@@ -15,7 +15,7 @@ copyright:
 
 <Badge text="触摸与启动分开" type="tip" /> <Badge text="可本地或预置" type="info" /> <Badge text="启动音不随主题导出" type="warning" />
 
-FinaSU 有两个独立音效功能：
+YOJSU 有两个独立音效功能：
 
 - **触摸音效**：点击界面控件时播放，可选择所有触摸或仅导航控件；
 - **启动音效**：打开管理器时播放，目前不随 `.fpt` 主题导出。

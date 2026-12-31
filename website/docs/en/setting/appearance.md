@@ -124,7 +124,7 @@ The scrim can still be used in video mode, but "Surface opacity", "Blur" and "Pi
 
 The "Wallpaper gallery" on the settings home screen is for browsing and previewing wallpapers, filtering by phone, tablet or foldable device, and switching between a masonry or stacked presentation.
 
-Tapping "Download" only saves the image: on Android 10 and above it is written to `Pictures/FinaSU`, and on Android 9 and below to the Manager's dedicated external picture directory. A download ==does not turn into a Manager wallpaper automatically==; to use the image, go back to "Appearance → Wallpaper" and pick it with "Select image" in the system file picker.
+Tapping "Download" only saves the image: on Android 10 and above it is written to `Pictures/YOJSU`, and on Android 9 and below to the Manager's dedicated external picture directory. A download ==does not turn into a Manager wallpaper automatically==; to use the image, go back to "Appearance → Wallpaper" and pick it with "Select image" in the system file picker.
 
 For the full description, see [Wallpaper Gallery](/en/setting/wallpaper-gallery/).
 
@@ -181,7 +181,7 @@ See [Theme Store](/en/setting/theme-store/).
 
 ## Launcher Icon
 
-The launcher icon decides which icon style FinaSU uses on the home screen, for example default, geometric or the KernelSU style. It only changes the launcher presentation and does not change the package name, signature, authorization or runtime mode.
+The launcher icon decides which icon style YOJSU uses on the home screen, for example default, geometric or the KernelSU style. It only changes the launcher presentation and does not change the package name, signature, authorization or runtime mode.
 
 ## Home Layout
 
@@ -218,14 +218,14 @@ A shortcut card can be placed at the very bottom of the home screen. It appears 
 
 | Option | Card content | Tap behavior |
 | --- | --- | --- |
-| **Learn about FinaSU** | One line, "Learn about FinaSU / Learn about FinaSU features and modules" | Opens the FinaSU website |
+| **Learn about YOJSU** | One line, "Learn about YOJSU / Learn about YOJSU features and modules" | Opens the YOJSU website |
 | **Support development and KernelSU** | Two lines: support development, learn about KernelSU | Opens the donation page and the KernelSU guide respectively |
 | **Hidden** | No card is shown | None |
 | **Custom** | The title, subtitle and link you fill in yourself | Opens the HTTP(S) link you entered |
 
 :::
 
-"Learn about FinaSU" is the default option. Switching to "Hidden", or leaving the custom content empty for now, only affects what the home screen shows; it does not delete custom text you already entered.
+"Learn about YOJSU" is the default option. Switching to "Hidden", or leaving the custom content empty for now, only affects what the home screen shows; it does not delete custom text you already entered.
 
 ### Custom Card
 

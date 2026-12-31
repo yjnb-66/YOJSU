@@ -20,7 +20,7 @@ The update dialog shows the release notes and offers two ways to install:
 - **Update in app**: the Manager downloads the APK and verifies its package name, version code, signature and device ABI; a failed check blocks installation. It installs directly when Root is available, otherwise hands over to the system installer confirmation.
 - **Open in browser**: hands the official release download URL to the system browser. This path bypasses the Manager, so GitHub download acceleration does not apply.
 
-Updating the kernel driver still depends on the deployment method; see [Updating FinaSU](/en/guide/update/).
+Updating the kernel driver still depends on the deployment method; see [Updating YOJSU](/en/guide/update/).
 
 ## Check for Module Updates
 
@@ -32,4 +32,4 @@ Updating the kernel driver still depends on the deployment method; see [Updating
 - A kernel driver update requires patching again or flashing the boot partition.
 - `ksud`, the built-in engines and the APK are normally released together in a complete official build.
 
-Do not assume the kernel driver was updated as well when only the Manager version changed. For the complete release flow, see [Updating FinaSU](/en/guide/update/).
+Do not assume the kernel driver was updated as well when only the Manager version changed. For the complete release flow, see [Updating YOJSU](/en/guide/update/).

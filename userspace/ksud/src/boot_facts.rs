@@ -14,7 +14,7 @@ const MAPPER_DIR: &str = "/dev/block/mapper";
 const AVB_FOOTER_MAGIC: &[u8; 4] = b"AVBf";
 const AVB_FOOTER_SIZE: u64 = 64;
 const BLKGETSIZE64: u32 = 0x8008_1272;
-const PARSER: &str = "finasu-boot-facts/1";
+const PARSER: &str = "yojsu-boot-facts/1";
 const MAX_KERNEL_PROBE: usize = 256 * 1024 * 1024;
 
 #[derive(Debug, Serialize)]

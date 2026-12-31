@@ -1,6 +1,6 @@
 ---
 title: SuperCall 与 UAPI
-description: FinaSU 驱动 FD、ioctl 分发、权限模型与跨内核/ksud/Manager ABI 同步
+description: YOJSU 驱动 FD、ioctl 分发、权限模型与跨内核/ksud/Manager ABI 同步
 createTime: 2026/10/25 00:00:00
 permalink: /developer/supercall/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="UAPI v7" type="tip" /> <Badge text="权限先检查" type="warning" /> <Badge text="全链路同步" type="danger" />
 
-SuperCall 是 FinaSU 内核驱动暴露给 `ksud` 与管理器 JNI 的 ioctl 接口。用户态不直接猜测内核地址：驱动安装一个匿名 inode 文件描述符，调用方对 FD 发 ioctl，==内核先检查调用者权限==，再解析固定布局的命令结构体。
+SuperCall 是 YOJSU 内核驱动暴露给 `ksud` 与管理器 JNI 的 ioctl 接口。用户态不直接猜测内核地址：驱动安装一个匿名 inode 文件描述符，调用方对 FD 发 ioctl，==内核先检查调用者权限==，再解析固定布局的命令结构体。
 
 ## 整体结构
 
@@ -128,7 +128,7 @@ flowchart TD
 ## 源码布局
 
 ```file-tree title="UAPI 与调用方"
-FinaSU
+YOJSU
 ├── kernel/include/uapi/
 │   ├── supercall.h
 │   ├── app_profile.h
@@ -192,7 +192,7 @@ FinaSU
 - 同一字段不能在多份头文件中手工维护出不同值；根 `uapi/` 是 Manager 镜像，不是第二套协议。
 - Feature 查询要区分“不支持”“支持但未启用”“已强制”和“当前值”，不要只返回一个布尔值。
 - 管理器身份检查依赖签名和包观察逻辑；不能把“安装了同名包”当作授权。
-- 与上游 KernelSU 共用的命令号（包括 23–25 号的 `CHECK_FASTBOOTD`、`GET_UID_POLICY_SNAPSHOT`、`GET_UID_POLICY_EVENT_FD`）保持上游方向与结构，供按上游接口编写的模块调用；FinaSU 扩展按不同方向或大小区分完整 ioctl 编码。
+- 与上游 KernelSU 共用的命令号（包括 23–25 号的 `CHECK_FASTBOOTD`、`GET_UID_POLICY_SNAPSHOT`、`GET_UID_POLICY_EVENT_FD`）保持上游方向与结构，供按上游接口编写的模块调用；YOJSU 扩展按不同方向或大小区分完整 ioctl 编码。
 
 ::: warning 不要绕过 `perm.c`
 

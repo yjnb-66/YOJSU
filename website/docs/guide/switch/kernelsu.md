@@ -1,6 +1,6 @@
 ---
 title: 从 KernelSU 切换
-description: 从 KernelSU 系 LKM、内置内核构建或越狱环境迁移到 FinaSU
+description: 从 KernelSU 系 LKM、内置内核构建或越狱环境迁移到 YOJSU
 createTime: 2026/10/24 00:00:00
 permalink: /guide/switch/kernelsu/
 copyright:
@@ -14,13 +14,13 @@ copyright:
 
 <Badge text="四种起点" type="warning" /> <Badge text="不要双驱动" type="danger" />
 
-FinaSU 保留了 KernelSU 的核心模型，但管理器信任、内置引擎和部分存储协议已经不同。KernelSU 系设备可能运行 LKM、把驱动编入内核，或使用只认固定管理器的越狱工具，这三类环境不能套用同一个卸载流程。
+YOJSU 保留了 KernelSU 的核心模型，但管理器信任、内置引擎和部分存储协议已经不同。KernelSU 系设备可能运行 LKM、把驱动编入内核，或使用只认固定管理器的越狱工具，这三类环境不能套用同一个卸载流程。
 
-切换的第一步不是安装 FinaSU，而是确认 ==旧驱动位于哪里==。旧驱动的位置决定了能否直接安装、必须先换内核，还是只能重新越狱。
+切换的第一步不是安装 YOJSU，而是确认 ==旧驱动位于哪里==。旧驱动的位置决定了能否直接安装、必须先换内核，还是只能重新越狱。
 
 ::: danger 不要叠加两套驱动
 
-同一台设备只保留一套内核级 Root。FinaSU LKM 与旧的内置驱动、两套 LKM 同时存在时，会争抢 hook、supercall、白名单和 `/data/adb/ksud`，轻则无法授权，重则无法开机。
+同一台设备只保留一套内核级 Root。YOJSU LKM 与旧的内置驱动、两套 LKM 同时存在时，会争抢 hook、supercall、白名单和 `/data/adb/ksud`，轻则无法授权，重则无法开机。
 
 :::
 
@@ -31,7 +31,7 @@ FinaSU 保留了 KernelSU 的核心模型，但管理器信任、内置引擎和
 ::: field 旧管理器 LKM
 @type `常见`
 @default `启动镜像已修补`
-旧管理器通过修补 `boot` 或 `init_boot` 提供 Root，启动镜像的 ramdisk 中存在 `kernelsu.ko`。这种情况通常可以借旧 Root 直接安装 FinaSU。
+旧管理器通过修补 `boot` 或 `init_boot` 提供 Root，启动镜像的 ramdisk 中存在 `kernelsu.ko`。这种情况通常可以借旧 Root 直接安装 YOJSU。
 :::
 
 ::: field 内置内核构建
@@ -43,13 +43,13 @@ FinaSU 保留了 KernelSU 的核心模型，但管理器信任、内置引擎和
 ::: field 越狱环境
 @type `会话级`
 @default `重启失效`
-Root 只在当前启动会话中存在，没有可恢复的启动镜像补丁。切换取决于越狱工具能否加载 FinaSU 的载荷并指定 FinaSU 包名。
+Root 只在当前启动会话中存在，没有可恢复的启动镜像补丁。切换取决于越狱工具能否加载 YOJSU 的载荷并指定 YOJSU 包名。
 :::
 
 ::: field 无法确定
 @type `安全优先`
 @default `按内置处理`
-无法确认驱动位置时，不要直接安装。先准备与当前系统匹配的原厂启动镜像，按“其他内核构建 → FinaSU LKM”的流程处理。
+无法确认驱动位置时，不要直接安装。先准备与当前系统匹配的原厂启动镜像，按“其他内核构建 → YOJSU LKM”的流程处理。
 :::
 
 ::::
@@ -70,7 +70,7 @@ Root 只在当前启动会话中存在，没有可恢复的启动镜像补丁。
 
 ::: table 内置与 LKM 分别改哪里
 
-| FinaSU 部署方式 | 驱动实际放在哪里 | 默认修改的分区 | 回原厂时刷回 |
+| YOJSU 部署方式 | 驱动实际放在哪里 | 默认修改的分区 | 回原厂时刷回 |
 | --- | --- | --- | --- |
 | **Built-In** | Linux 内核镜像内部 | `boot` | 原厂 `boot` |
 | **LKM**，设备有 `init_boot` 且 KMI 不是 `android12-*` | `init_boot` 的 ramdisk | `init_boot` | 原厂 `init_boot` |
@@ -127,7 +127,7 @@ fastboot flash init_boot_a init_boot.img
 
 ::: collapse 不确定旧管理器改了哪个分区
 
-1. 打开旧管理器或 FinaSU 的安装页，查看它显示的默认分区。
+1. 打开旧管理器或 YOJSU 的安装页，查看它显示的默认分区。
 2. 连接电脑，执行 `adb shell getprop ro.boot.slot_suffix` 确认当前槽位；输出为空表示不是 A/B 设备。
 3. 仍然不确定时，刷回与当前系统匹配的原厂 `boot`；如果设备存在 `init_boot`，也一并刷回原厂 `init_boot`。这样会移除两类启动镜像修改，但不会影响 `/data` 中的模块。
 4. 不要通过“刷了还能开机”来反推分区；错误的镜像有时能启动，但会在下一次 OTA 或切换槽位时失败。
@@ -138,13 +138,13 @@ fastboot flash init_boot_a init_boot.img
 
 ::: table 按旧驱动选择路径
 
-| 当前状态 | 能否直接安装 FinaSU | 应走的路径 |
+| 当前状态 | 能否直接安装 YOJSU | 应走的路径 |
 | --- | --- | --- |
 | 其他管理器的 LKM | 通常可以，使用旧 Root | 路径一：直接安装 |
 | 旧驱动编入内核，目标是 LKM | 不可以 | 路径二：先换干净内核，再安装 LKM |
 | 旧驱动编入内核，目标是内置构建 | 不可以 | 路径三：重新编译并刷入内核 |
-| 越狱且工具可传包名 | 视提权环境而定 | 路径四：加载 FinaSU 载荷 |
-| 越狱工具写死旧管理器 | 不可以 | 不能复用，改用 FinaSU 自带越狱或通用 late-load |
+| 越狱且工具可传包名 | 视提权环境而定 | 路径四：加载 YOJSU 载荷 |
+| 越狱工具写死旧管理器 | 不可以 | 不能复用，改用 YOJSU 自带越狱或通用 late-load |
 | 不确定 | 不可以 | 先还原干净启动镜像，再按路径二处理 |
 
 :::
@@ -152,18 +152,18 @@ fastboot flash init_boot_a init_boot.img
 ```mermaid
 flowchart TD
     A["当前 KernelSU 系 Root"] --> B{"旧驱动在哪里？"}
-    B -->|"启动镜像 ramdisk"| C["路径一<br/>旧管理器授权 Root<br/>FinaSU 直接安装"]
+    B -->|"启动镜像 ramdisk"| C["路径一<br/>旧管理器授权 Root<br/>YOJSU 直接安装"]
     B -->|"编入内核镜像"| D{"目标部署方式"}
-    D -->|"FinaSU LKM"| E["路径二<br/>先换干净内核<br/>再修补 LKM"]
-    D -->|"FinaSU Built-In"| F["路径三<br/>重编并刷完整内核"]
+    D -->|"YOJSU LKM"| E["路径二<br/>先换干净内核<br/>再修补 LKM"]
+    D -->|"YOJSU Built-In"| F["路径三<br/>重编并刷完整内核"]
     B -->|"仅当前会话的越狱"| G{"越狱工具是否固定管理器？"}
-    G -->|"是"| H["不能直接复用<br/>改用 FinaSU 越狱或通用 late-load"]
-    G -->|"否，可传包名"| I["路径四<br/>加载 FinaSU 载荷<br/>指定 FinaSU 包名"]
+    G -->|"是"| H["不能直接复用<br/>改用 YOJSU 越狱或通用 late-load"]
+    G -->|"否，可传包名"| I["路径四<br/>加载 YOJSU 载荷<br/>指定 YOJSU 包名"]
 ```
 
-## 路径一：其他管理器 LKM → FinaSU LKM
+## 路径一：其他管理器 LKM → YOJSU LKM
 
-这是最常见的切换方式。旧管理器仍然提供可用的 Root，FinaSU 管理器只是作为另一个应用申请 Root，然后借助这个 Root 执行 `boot-patch`，把启动镜像中的旧 LKM 替换成 FinaSU 的版本。
+这是最常见的切换方式。旧管理器仍然提供可用的 Root，YOJSU 管理器只是作为另一个应用申请 Root，然后借助这个 Root 执行 `boot-patch`，把启动镜像中的旧 LKM 替换成 YOJSU 的版本。
 
 ::: info LKM 改的是 ramdisk，不是内核
 
@@ -179,7 +179,7 @@ LKM 只替换 ramdisk 中的 `kernelsu.ko` 和启动包装，不替换 Linux 内
 
 ::: table 直接安装时选哪个分区
 
-| 旧 LKM 实际所在分区 | FinaSU 直接安装应选 |
+| 旧 LKM 实际所在分区 | YOJSU 直接安装应选 |
 | --- | --- |
 | `boot` | `boot` |
 | `init_boot` | `init_boot` |
@@ -194,19 +194,19 @@ LKM 只替换 ramdisk 中的 `kernelsu.ko` 和启动包装，不替换 Linux 内
 
    备份当前槽位的 `boot` 和 `init_boot`（存在时）、`/data/adb/ksu/.allowlist`、需要保留的模块和 App Profile。记录系统版本、KMI、槽位，以及旧管理器实际修改的分区。
 
-2. **安装 FinaSU 管理器**
+2. **安装 YOJSU 管理器**
 
-   在旧管理器仍可工作时安装官方 FinaSU APK。此时先不要卸载旧管理器，也不要清理旧模块。
+   在旧管理器仍可工作时安装官方 YOJSU APK。此时先不要卸载旧管理器，也不要清理旧模块。
 
-3. **在旧管理器中授权 FinaSU**
+3. **在旧管理器中授权 YOJSU**
 
-   打开旧管理器，给 FinaSU 管理器授予 Root。切换完成前，FinaSU 首页可能显示“未安装”或版本未知，这不影响它使用已授权的 Root shell。
+   打开旧管理器，给 YOJSU 管理器授予 Root。切换完成前，YOJSU 首页可能显示“未安装”或版本未知，这不影响它使用已授权的 Root shell。
 
-4. **在 FinaSU 中直接安装**
+4. **在 YOJSU 中直接安装**
 
-   进入 **安装与刷写 → 直接安装**。确认 KMI 和目标分区，开启刷写前备份，然后执行。该流程会重新修补当前启动镜像，并把 FinaSU 的 `ksud` 写入 `/data/adb/ksud`。
+   进入 **安装与刷写 → 直接安装**。确认 KMI 和目标分区，开启刷写前备份，然后执行。该流程会重新修补当前启动镜像，并把 YOJSU 的 `ksud` 写入 `/data/adb/ksud`。
 
-   分区必须与旧管理器实际修改的分区一致：旧 LKM 在 `init_boot` 就选 `init_boot`，在 `boot` 就选 `boot`。如果 FinaSU 的默认分区与旧管理器不同，不要直接继续，改为手动选择旧分区，或先刷回原厂 `boot` 和 `init_boot` 再用文件修补。
+   分区必须与旧管理器实际修改的分区一致：旧 LKM 在 `init_boot` 就选 `init_boot`，在 `boot` 就选 `boot`。如果 YOJSU 的默认分区与旧管理器不同，不要直接继续，改为手动选择旧分区，或先刷回原厂 `boot` 和 `init_boot` 再用文件修补。
 
 5. **尽快重启**
 
@@ -214,7 +214,7 @@ LKM 只替换 ramdisk 中的 `kernelsu.ko` 和启动包装，不替换 Linux 内
 
 6. **验证并移除旧管理器**
 
-   重启后确认首页显示 **LKM**、管理器身份正常、Root 可用。确认 FinaSU 工作正常后，再卸载旧管理器并清理只属于旧管理器的模块或配置。
+   重启后确认首页显示 **LKM**、管理器身份正常、Root 可用。确认 YOJSU 工作正常后，再卸载旧管理器并清理只属于旧管理器的模块或配置。
 
 :::
 
@@ -223,13 +223,13 @@ LKM 只替换 ramdisk 中的 `kernelsu.ko` 和启动包装，不替换 Linux 内
 - 备份启动镜像与 `/data/adb` 状态
   time=准备 type=tip
 
-- 安装 FinaSU，由旧管理器授予 Root
+- 安装 YOJSU，由旧管理器授予 Root
   time=过渡
 
-- FinaSU 修补启动镜像并写入自己的 `ksud`
+- YOJSU 修补启动镜像并写入自己的 `ksud`
   time=替换
 
-- 重启，加载 FinaSU LKM
+- 重启，加载 YOJSU LKM
   time=生效
 
 - 验证 Root、模块和内置引擎
@@ -242,17 +242,17 @@ LKM 只替换 ramdisk 中的 `kernelsu.ko` 和启动包装，不替换 Linux 内
 **直接安装**要求当前已有 Root 且设备为 GKI。条件不满足时：
 
 1. 准备与当前系统完全匹配的原厂 `boot`；如果设备有 `init_boot`，也准备原厂 `init_boot`。
-2. 在 FinaSU 安装页选择 **选择文件并修补**。
+2. 在 YOJSU 安装页选择 **选择文件并修补**。
 3. 使用原厂镜像而不是已经由其他管理器修补过的镜像；修补 `boot` 或 `init_boot` 后，刷入对应分区。
 4. 如果旧管理器改的是 `init_boot`，不要只刷 `boot`；反过来也一样。
 
 ### 切换后不要保留两套管理器
 
-旧管理器可以暂时保留到 FinaSU 验证完成，但不应长期共存。FinaSU 内核只信任自己的管理器证书和已登记的管理器；旧管理器既不能正确管理 FinaSU，也可能继续修改共享目录。
+旧管理器可以暂时保留到 YOJSU 验证完成，但不应长期共存。YOJSU 内核只信任自己的管理器证书和已登记的管理器；旧管理器既不能正确管理 YOJSU，也可能继续修改共享目录。
 
-## 路径二：其他内核构建 → FinaSU LKM
+## 路径二：其他内核构建 → YOJSU LKM
 
-如果旧驱动已经编入内核，==直接安装会把 FinaSU LKM 叠加在旧驱动之上==，两套驱动会同时接管内核。正确做法是先把内核换成不含旧驱动的版本，再安装 FinaSU LKM。
+如果旧驱动已经编入内核，==直接安装会把 YOJSU LKM 叠加在旧驱动之上==，两套驱动会同时接管内核。正确做法是先把内核换成不含旧驱动的版本，再安装 YOJSU LKM。
 
 ### 步骤
 
@@ -270,13 +270,13 @@ LKM 只替换 ramdisk 中的 `kernelsu.ko` 和启动包装，不替换 Linux 内
 
    重启后确认旧管理器不再能授权。若旧驱动仍然存在，说明内核没有真正替换，继续之前必须先解决。
 
-4. **安装 FinaSU 管理器**
+4. **安装 YOJSU 管理器**
 
-   安装与目标 FinaSU LKM 匹配的官方管理器。此时设备没有 Root，属于正常的中间状态。
+   安装与目标 YOJSU LKM 匹配的官方管理器。此时设备没有 Root，属于正常的中间状态。
 
 5. **修补干净启动镜像**
 
-   在 FinaSU 中选择 **选择文件并修补**。修补输入应当是原厂 `init_boot`（设备存在且 KMI 不是 `android12-*` 时），或原厂 `boot`；这与第 2 步用于移除内置驱动的 `boot` 不一定是同一个镜像。管理器会把 FinaSU 的 `ksuinit` 和对应 KMI 的 `kernelsu.ko` 放入 ramdisk。
+   在 YOJSU 中选择 **选择文件并修补**。修补输入应当是原厂 `init_boot`（设备存在且 KMI 不是 `android12-*` 时），或原厂 `boot`；这与第 2 步用于移除内置驱动的 `boot` 不一定是同一个镜像。管理器会把 YOJSU 的 `ksuinit` 和对应 KMI 的 `kernelsu.ko` 放入 ramdisk。
 
 6. **刷入并验证**
 
@@ -286,7 +286,7 @@ LKM 只替换 ramdisk 中的 `kernelsu.ko` 和启动包装，不替换 Linux 内
 
 ::: danger 不要用“保留自定义内核”当借口跳过清理
 
-如果必须保留自定义内核，也要先在源码中关闭旧 KernelSU 的配置和补丁，重新编译并刷入，再修补 FinaSU LKM。旧的 hook、supercall 或内核补丁仍然存在时，FinaSU 不能安全接管。
+如果必须保留自定义内核，也要先在源码中关闭旧 KernelSU 的配置和补丁，重新编译并刷入，再修补 YOJSU LKM。旧的 hook、supercall 或内核补丁仍然存在时，YOJSU 不能安全接管。
 
 :::
 
@@ -294,9 +294,9 @@ LKM 只替换 ramdisk 中的 `kernelsu.ko` 和启动包装，不替换 Linux 内
 
 切换会替换当前槽位的 `boot` 或 `init_boot`。确认另一个槽位仍有可启动的系统，并且知道如何切回。不要在 OTA 尚未完成时同时刷写两个槽位。
 
-## 路径三：其他内核构建 → FinaSU 内核构建
+## 路径三：其他内核构建 → YOJSU 内核构建
 
-目标是让 FinaSU 直接编入内核，而不是继续使用 LKM。这条路径必须重新编译完整内核，不能通过管理器安装完成。
+目标是让 YOJSU 直接编入内核，而不是继续使用 LKM。这条路径必须重新编译完整内核，不能通过管理器安装完成。
 
 ### 清理旧集成
 
@@ -312,10 +312,10 @@ LKM 只替换 ramdisk 中的 `kernelsu.ko` 和启动包装，不替换 Linux 内
 
 ::: code-tabs
 
-@tab 接入 FinaSU
+@tab 接入 YOJSU
 
 ```sh
-./kernel/setup.sh --dir /path/to/FinaSU
+./kernel/setup.sh --dir /path/to/YOJSU
 scripts/config --enable KSU
 scripts/config --enable KPROBES
 scripts/config --enable KALLSYMS_ALL
@@ -337,7 +337,7 @@ make ... KSU_REQUIRE_PREINIT=1
 
 1. **从干净源码开始**
 
-   使用与设备系统和内核版本匹配的源码。不要在其他 Root 方案的补丁上继续叠加 FinaSU。
+   使用与设备系统和内核版本匹配的源码。不要在其他 Root 方案的补丁上继续叠加 YOJSU。
 
 2. **执行接入脚本**
 
@@ -363,19 +363,19 @@ make ... KSU_REQUIRE_PREINIT=1
 
 ::: warning 内核构建与系统 OTA 绑定
 
-系统 OTA 会替换内核。OTA 后必须重新构建并刷入匹配新系统的 FinaSU 内核，不能继续使用旧的内核镜像。
+系统 OTA 会替换内核。OTA 后必须重新构建并刷入匹配新系统的 YOJSU 内核，不能继续使用旧的内核镜像。
 
 :::
 
 ## 路径四：从固定管理器的越狱工具切换
 
-越狱模式在当前系统启动后加载驱动，没有可恢复的启动镜像补丁。FinaSU 自带的越狱流程由管理器内的 `AppZygotePreload` 触发：它执行随包的 `ksud late-load --magica 5555 --package-name <当前管理器包名>`，由 `ksud` 加载 FinaSU 的 `<KMI>_kernelsu.ko`，成功后强制停止并重新启动当前管理器。
+越狱模式在当前系统启动后加载驱动，没有可恢复的启动镜像补丁。YOJSU 自带的越狱流程由管理器内的 `AppZygotePreload` 触发：它执行随包的 `ksud late-load --magica 5555 --package-name <当前管理器包名>`，由 `ksud` 加载 YOJSU 的 `<KMI>_kernelsu.ko`，成功后强制停止并重新启动当前管理器。
 
-首页的 **Jailbreak** 按钮是 FinaSU 自带的兼容方案；当前更主流的做法是先通过 CVE 漏洞取得 uid 0，再执行 FinaSU 的 `ksud late-load`。固定工具能否复用，取决于它是只启动固定管理器，还是允许替换它执行的 `ksud` 或内核模块。
+首页的 **Jailbreak** 按钮是 YOJSU 自带的兼容方案；当前更主流的做法是先通过 CVE 漏洞取得 uid 0，再执行 YOJSU 的 `ksud late-load`。固定工具能否复用，取决于它是只启动固定管理器，还是允许替换它执行的 `ksud` 或内核模块。
 
 ::: danger 固定管理器的工具不会自动变成通用工具
 
-这类工具可能提示“越狱成功”，实际却仍在操作旧管理器或旧载荷。不要把“工具显示成功”等同于 FinaSU 已经获得 Root。
+这类工具可能提示“越狱成功”，实际却仍在操作旧管理器或旧载荷。不要把“工具显示成功”等同于 YOJSU 已经获得 Root。
 
 :::
 
@@ -383,49 +383,49 @@ make ... KSU_REQUIRE_PREINIT=1
 
 如果提权工具支持选择已安装的管理器，应优先使用这种方式。工具会从所选管理器的原生库目录读取 `libksud.so`（本质上就是 `ksud`），而不是只认写死的 KernelSU 或分支包名。
 
-使用时选择 FinaSU 管理器即可。官方构建的包名通常是 `me.yuki.fina`，PR 构建是 `me.yuki.fina.pr`，自定义构建可能不同；以设备上实际安装的包名为准。工具应当读取这个包内的 `libksud.so`，而不是旧管理器留下的副本。
+使用时选择 YOJSU 管理器即可。官方构建的包名通常是 `yojyu.ovo`，PR 构建是 `yojyu.ovo.pr`，自定义构建可能不同；以设备上实际安装的包名为准。工具应当读取这个包内的 `libksud.so`，而不是旧管理器留下的副本。
 
 ::: tip 为什么优先用动态工具
 
-这样不需要手工替换 `ksud`，也不会因为工具的固定包名列表而误用旧管理器。只要工具每次运行都重新解析所选管理器，FinaSU 更新 APK 后也会使用新的 `ksud`；如果工具缓存了旧路径，需要重新选择管理器或清除它的缓存。
+这样不需要手工替换 `ksud`，也不会因为工具的固定包名列表而误用旧管理器。只要工具每次运行都重新解析所选管理器，YOJSU 更新 APK 后也会使用新的 `ksud`；如果工具缓存了旧路径，需要重新选择管理器或清除它的缓存。
 
 :::
 
 ::: steps
 
-1. **安装 FinaSU 管理器**
+1. **安装 YOJSU 管理器**
 
-   确认管理器已经安装，并记录它的实际包名。不要同时保留旧的 KernelSU 或分支管理器，除非工具允许明确指定 FinaSU。
+   确认管理器已经安装，并记录它的实际包名。不要同时保留旧的 KernelSU 或分支管理器，除非工具允许明确指定 YOJSU。
 
-2. **在工具中选择 FinaSU**
+2. **在工具中选择 YOJSU**
 
-   打开动态提权工具的管理器选择项，选中 FinaSU，确认它显示的 `ksud` 路径位于 FinaSU 的安装目录，而不是旧管理器目录。
+   打开动态提权工具的管理器选择项，选中 YOJSU，确认它显示的 `ksud` 路径位于 YOJSU 的安装目录，而不是旧管理器目录。
 
 3. **执行提权流程**
 
    运行对应设备内核的 CVE 流程。日志中应能看到所选管理器的 `libksud.so` 路径，以及 `late-load` 的 KMI 和退出状态。
 
-4. **验证 FinaSU**
+4. **验证 YOJSU**
 
-   打开 FinaSU，首页应显示 **Jailbreak mode** 且 Root 可用。若工具仍然使用旧路径，先清除它的缓存或卸载旧管理器，再重新选择。
+   打开 YOJSU，首页应显示 **Jailbreak mode** 且 Root 可用。若工具仍然使用旧路径，先清除它的缓存或卸载旧管理器，再重新选择。
 
 :::
 
 ::: warning 动态选择管理器不等于自动提权
 
-工具仍需对应的 CVE 或内核 profile 才能取得 uid 0。选择 FinaSU 只解决“用哪一份 `ksud`”的问题，不会绕过设备内核的漏洞匹配条件。
+工具仍需对应的 CVE 或内核 profile 才能取得 uid 0。选择 YOJSU 只解决“用哪一份 `ksud`”的问题，不会绕过设备内核的漏洞匹配条件。
 
 :::
 
 ### 情况 A：旧越狱工具仍能提供可用的 Root shell
 
-如果旧工具允许其他应用获得 Root，可以按路径一处理：安装 FinaSU 管理器，让旧管理器或旧工具给 FinaSU 授权，然后在 FinaSU 中直接安装 LKM。这样会把切换结果固化为 LKM，而不是继续依赖越狱。
+如果旧工具允许其他应用获得 Root，可以按路径一处理：安装 YOJSU 管理器，让旧管理器或旧工具给 YOJSU 授权，然后在 YOJSU 中直接安装 LKM。这样会把切换结果固化为 LKM，而不是继续依赖越狱。
 
-切换后仍需尽快重启，并在确认 FinaSU 正常后再移除旧工具。
+切换后仍需尽快重启，并在确认 YOJSU 正常后再移除旧工具。
 
 ### 情况 B：CVE 提权工具（当前主流）
 
-现在更常见的越狱方式是通过 CVE 漏洞从一个普通未授权应用提权到 uid 0，再执行 FinaSU 的 `ksud late-load`。例如 GhostLock 利用 CVE-2026-43499 在匹配的内核上取得 uid 0 并绕过 seccomp，然后调用：
+现在更常见的越狱方式是通过 CVE 漏洞从一个普通未授权应用提权到 uid 0，再执行 YOJSU 的 `ksud late-load`。例如 GhostLock 利用 CVE-2026-43499 在匹配的内核上取得 uid 0 并绕过 seccomp，然后调用：
 
 ```sh
 ksud late-load --kmi <KMI> --allow-shell
@@ -433,7 +433,7 @@ ksud late-load --kmi <KMI> --allow-shell
 
 公开实现见 [YuKongA/ghostlock-app](https://github.com/YuKongA/ghostlock-app)。它按设备 `uname -r` 精确匹配内核 profile；内核不匹配或漏洞已被修复时不能使用。
 
-::: warning GhostLock 默认不认识 FinaSU
+::: warning GhostLock 默认不认识 YOJSU
 
 GhostLock 查找 `ksud` 的顺序是：
 
@@ -442,15 +442,15 @@ GhostLock 查找 `ksud` 的顺序是：
 3. `/data/local/tmp/ksud`
 4. `/data/adb/ksu/bin/ksud`
 
-如果设备上还装着前面列出的管理器，GhostLock 可能优先使用它们的 `ksud`。要让它加载 FinaSU，可以卸载这些旧管理器，或直接替换 GhostLock 工作目录中的 `ksud`，或者在确认前两项不存在后把 FinaSU 的 `ksud` 放到 `/data/local/tmp/ksud`。
+如果设备上还装着前面列出的管理器，GhostLock 可能优先使用它们的 `ksud`。要让它加载 YOJSU，可以卸载这些旧管理器，或直接替换 GhostLock 工作目录中的 `ksud`，或者在确认前两项不存在后把 YOJSU 的 `ksud` 放到 `/data/local/tmp/ksud`。
 
 :::
 
 ::: steps
 
-1. **准备 FinaSU 的 ksud**
+1. **准备 YOJSU 的 ksud**
 
-   安装官方 FinaSU 管理器，或从 APK 中取出对应 ABI 的 `libksud.so`。它本质上就是可执行的 `ksud`，需要时改名为 `ksud`。
+   安装官方 YOJSU 管理器，或从 APK 中取出对应 ABI 的 `libksud.so`。它本质上就是可执行的 `ksud`，需要时改名为 `ksud`。
 
 2. **推送到设备**
 
@@ -464,9 +464,9 @@ GhostLock 查找 `ksud` 的顺序是：
 
    在 GhostLock 中运行对应内核的 profile。日志应出现 `ksud=...`、`late-load kmi=...` 和 `late-load exit=0`，随后能检测到 `kernelsu` 模块。
 
-5. **验证 FinaSU**
+5. **验证 YOJSU**
 
-   打开 FinaSU，首页应显示 **Jailbreak mode** 且 Root 可用。没有进入该状态时，先检查 GhostLock 实际使用的 `ksud` 路径和 KMI。
+   打开 YOJSU，首页应显示 **Jailbreak mode** 且 Root 可用。没有进入该状态时，先检查 GhostLock 实际使用的 `ksud` 路径和 KMI。
 
 6. **决定是否持久化**
 
@@ -480,7 +480,7 @@ GhostLock 查找 `ksud` 的顺序是：
 
 ```sh
 # 把 arm64-v8a 换成设备实际 ABI
-unzip -p FinaSU.apk lib/arm64-v8a/libksud.so > ksud
+unzip -p YOJSU.apk lib/arm64-v8a/libksud.so > ksud
 ```
 
 @tab 推送到临时目录
@@ -498,21 +498,21 @@ GhostLock 需要与设备内核精确匹配的 profile，不能只凭 Android �
 
 :::
 
-### 情况 C：FinaSU 首页 Jailbreak（兼容方案）
+### 情况 C：YOJSU 首页 Jailbreak（兼容方案）
 
-如果设备已经处于 Permissive SELinux 或具备 Magica 提权环境，也可以直接使用 FinaSU 首页的 **Jailbreak**。这条路径不要求 CVE profile，是更宽容的兼容方案，但不是当前主流。
+如果设备已经处于 Permissive SELinux 或具备 Magica 提权环境，也可以直接使用 YOJSU 首页的 **Jailbreak**。这条路径不要求 CVE profile，是更宽容的兼容方案，但不是当前主流。
 
 ::: steps
 
-1. **准备 FinaSU**
+1. **准备 YOJSU**
 
-   安装官方 FinaSU 管理器，确认其中包含对应架构和 KMI 的 `ksud` 与 `kernelsu.ko`。备份旧管理器和模块状态。
+   安装官方 YOJSU 管理器，确认其中包含对应架构和 KMI 的 `ksud` 与 `kernelsu.ko`。备份旧管理器和模块状态。
 
 2. **确认越狱条件**
 
-   设备需要可用的 Magica 提权环境和相应的 SELinux 状态，通常还要求允许 FinaSU 自启动。越狱不是通用提权漏洞，不满足条件时不要尝试。
+   设备需要可用的 Magica 提权环境和相应的 SELinux 状态，通常还要求允许 YOJSU 自启动。越狱不是通用提权漏洞，不满足条件时不要尝试。
 
-3. **使用 FinaSU 的越狱入口**
+3. **使用 YOJSU 的越狱入口**
 
    在首页点击 **Jailbreak**。流程会临时启用本机 ADB TCP 通道，通过 `adb shell` 执行 late-load，完成后恢复 ADB 属性。首页没有入口或条件不满足时，改用情况 B 的 CVE 工具。
 
@@ -528,7 +528,7 @@ GhostLock 需要与设备内核精确匹配的 profile，不能只凭 Android �
 
 ### 情况 D：继续使用固定工具，替换它执行的载荷
 
-如果设备只能通过某个固定工具触发越狱，可以尝试让它执行 FinaSU 的载荷。这类工具最终通常只是执行数据目录中的某个 `ksud`，再由这个 `ksud` 加载同目录或内嵌的 `kernelsu.ko`；因此==替换工具实际执行的 `ksud`，通常就能让它加载 FinaSU 驱动==。部分工具还会直接加载自己的 `kernelsu.ko`，这时需要同时替换对应的模块和配置。
+如果设备只能通过某个固定工具触发越狱，可以尝试让它执行 YOJSU 的载荷。这类工具最终通常只是执行数据目录中的某个 `ksud`，再由这个 `ksud` 加载同目录或内嵌的 `kernelsu.ko`；因此==替换工具实际执行的 `ksud`，通常就能让它加载 YOJSU 驱动==。部分工具还会直接加载自己的 `kernelsu.ko`，这时需要同时替换对应的模块和配置。
 
 ::: steps
 
@@ -536,21 +536,21 @@ GhostLock 需要与设备内核精确匹配的 profile，不能只凭 Android �
 
    不要只凭文件名猜。查看工具的数据目录、日志和启动脚本，确认它执行的是 `/data/adb/ksud`、自带目录中的 `ksud`，还是从 APK 解压出的二进制。先把原文件完整备份。
 
-2. **准备匹配的 FinaSU 载荷**
+2. **准备匹配的 YOJSU 载荷**
 
-   从官方 FinaSU APK 的 `lib/<ABI>/libksud.so`（本质上是可执行的 `ksud`）或发布包中的独立 `ksud` 取出对应版本。工具只执行 `ksud` 时，它会从内嵌资源加载匹配 KMI 的模块；工具直接加载模块时，还要准备与该 KMI 匹配的 `<KMI>_kernelsu.ko`。ABI、KMI 或架构不匹配时不要替换。
+   从官方 YOJSU APK 的 `lib/<ABI>/libksud.so`（本质上是可执行的 `ksud`）或发布包中的独立 `ksud` 取出对应版本。工具只执行 `ksud` 时，它会从内嵌资源加载匹配 KMI 的模块；工具直接加载模块时，还要准备与该 KMI 匹配的 `<KMI>_kernelsu.ko`。ABI、KMI 或架构不匹配时不要替换。
 
 3. **按原路径替换并保留权限**
 
-   用 FinaSU 的 `ksud` 覆盖工具实际执行的那个文件，保持原文件名、可执行权限和 SELinux 上下文。只替换载荷，不要用工具的状态文件覆盖 `/data/adb/ksu` 中的授权或 Profile。
+   用 YOJSU 的 `ksud` 覆盖工具实际执行的那个文件，保持原文件名、可执行权限和 SELinux 上下文。只替换载荷，不要用工具的状态文件覆盖 `/data/adb/ksu` 中的授权或 Profile。
 
 4. **处理固定包名**
 
-   如果工具还写死了旧管理器的包名或 Activity，优先把启动目标改成 FinaSU；改不了时，FinaSU 驱动仍可能已经加载，但工具会重启旧管理器。此时手动打开 FinaSU，检查首页是否进入 **Jailbreak mode**。
+   如果工具还写死了旧管理器的包名或 Activity，优先把启动目标改成 YOJSU；改不了时，YOJSU 驱动仍可能已经加载，但工具会重启旧管理器。此时手动打开 YOJSU，检查首页是否进入 **Jailbreak mode**。
 
 5. **运行并验证**
 
-   重新执行工具的越狱流程，查看日志中实际加载的模块和 `ksud` 版本。只有 FinaSU 首页显示 **Jailbreak mode**，并且 Root 可用，才算切换成功。
+   重新执行工具的越狱流程，查看日志中实际加载的模块和 `ksud` 版本。只有 YOJSU 首页显示 **Jailbreak mode**，并且 Root 可用，才算切换成功。
 
 6. **保留回退文件**
 
@@ -566,7 +566,7 @@ GhostLock 需要与设备内核精确匹配的 profile，不能只凭 Android �
 
 ::: tip 替换 `ksud` 和替换 `kernelsu.ko` 不是一回事
 
-如果工具自己执行 `insmod` 或直接加载固定的 `kernelsu.ko`，只替换 `ksud` 不会改变驱动。此时必须替换它实际加载的模块；如果工具执行的是 FinaSU 的 `ksud late-load`，则由 FinaSU 的 `ksud` 从自己的内嵌资源中加载对应模块。
+如果工具自己执行 `insmod` 或直接加载固定的 `kernelsu.ko`，只替换 `ksud` 不会改变驱动。此时必须替换它实际加载的模块；如果工具执行的是 YOJSU 的 `ksud late-load`，则由 YOJSU 的 `ksud` 从自己的内嵌资源中加载对应模块。
 
 :::
 
@@ -578,7 +578,7 @@ GhostLock 需要与设备内核精确匹配的 profile，不能只凭 Android �
 
 ::: info 为什么工具会写死管理器
 
-部分面向小白的越狱工具只适配某一个管理器的包名、Activity、APK 位置或签名。FinaSU 使用自己的包名、`ksud` 与驱动载荷，即使底层载荷格式相同，也需要工具把包名和载荷指向 FinaSU。写死管理器不等于完全不能用：如果工具执行的是可替换的 `ksud` 或模块，手动替换载荷仍可能让 FinaSU 接管；但这是手工适配，不是自动迁移。
+部分面向小白的越狱工具只适配某一个管理器的包名、Activity、APK 位置或签名。YOJSU 使用自己的包名、`ksud` 与驱动载荷，即使底层载荷格式相同，也需要工具把包名和载荷指向 YOJSU。写死管理器不等于完全不能用：如果工具执行的是可替换的 `ksud` 或模块，手动替换载荷仍可能让 YOJSU 接管；但这是手工适配，不是自动迁移。
 
 :::
 
@@ -594,12 +594,12 @@ GhostLock 需要与设备内核精确匹配的 profile，不能只凭 Android �
 └── modules/                  # 已安装模块
 ```
 
-KernelSU 与 FinaSU 可能使用相同路径，所以数据看起来“还在”不代表格式完全兼容。切换后应：
+KernelSU 与 YOJSU 可能使用相同路径，所以数据看起来“还在”不代表格式完全兼容。切换后应：
 
 - 重新检查授权应用和默认策略。
 - 先停用旧管理器专用模块，再逐个启用。
 - 不手工编辑 `.allowlist` 或 `.dynamic_manager`。
-- 不把旧管理器的 APK、`ksud` 或 `kernelsu.ko` 复制进 FinaSU 的目录。
+- 不把旧管理器的 APK、`ksud` 或 `kernelsu.ko` 复制进 YOJSU 的目录。
 
 ::: warning 模块兼容性
 
@@ -617,7 +617,7 @@ KernelSU 与 FinaSU 可能使用相同路径，所以数据看起来“还在”
 
 2. **确认管理器身份**
 
-   FinaSU 应能正常读取版本、授权应用和管理模块。若显示未安装或无法授权，先检查签名与 UAPI 是否匹配。
+   YOJSU 应能正常读取版本、授权应用和管理模块。若显示未安装或无法授权，先检查签名与 UAPI 是否匹配。
 
 3. **测试 Root**
 
@@ -643,7 +643,7 @@ KernelSU 与 FinaSU 可能使用相同路径，所以数据看起来“还在”
 
 - **切换后显示未安装**
 
-  先确认启动镜像确实已经刷入，且 KMI 与设备匹配。签名不一致时，内核不会把 FinaSU 识别为管理器。
+  先确认启动镜像确实已经刷入，且 KMI 与设备匹配。签名不一致时，内核不会把 YOJSU 识别为管理器。
 
 - **Root 可用但模块没有加载**
 
@@ -657,9 +657,9 @@ KernelSU 与 FinaSU 可能使用相同路径，所以数据看起来“还在”
 
   检查 Magica 环境、SELinux 状态、ADB 通道和管理器自启动权限。约 30 秒没有恢复时先看日志，不要连续触发。
 
-- **越狱工具提示成功但 FinaSU 没有 Root**
+- **越狱工具提示成功但 YOJSU 没有 Root**
 
-  工具很可能写死了旧管理器或旧载荷。改用 FinaSU 自己的越狱入口，或使用能指定 FinaSU 包名和载荷的 late-load 流程。
+  工具很可能写死了旧管理器或旧载荷。改用 YOJSU 自己的越狱入口，或使用能指定 YOJSU 包名和载荷的 late-load 流程。
 
 - **切换后无法开机**
 
@@ -674,19 +674,19 @@ KernelSU 与 FinaSU 可能使用相同路径，所以数据看起来“还在”
 旧管理器还能用，可以先保留吗？
 
 {.}
-可以暂时保留到 FinaSU 验证完成，但不要长期共存。FinaSU 内核只信任自己的管理器，旧管理器可能继续修改共享目录。
+可以暂时保留到 YOJSU 验证完成，但不要长期共存。YOJSU 内核只信任自己的管理器，旧管理器可能继续修改共享目录。
 
 {用户}
 为什么旧管理器 LKM 可以直接安装？
 
 {.}
-因为旧驱动仍然能提供 Root shell。FinaSU 借助这个 Root 重新修补启动镜像，把旧 LKM 替换成自己的模块，并在重启后接管。
+因为旧驱动仍然能提供 Root shell。YOJSU 借助这个 Root 重新修补启动镜像，把旧 LKM 替换成自己的模块，并在重启后接管。
 
 {用户}
 旧驱动是内置的，也能直接安装吗？
 
 {.}
-不能。直接安装只会把 FinaSU LKM 加进 ramdisk，旧内置驱动仍在内核里，两套驱动会冲突。必须先刷入不含旧驱动的内核。
+不能。直接安装只会把 YOJSU LKM 加进 ramdisk，旧内置驱动仍在内核里，两套驱动会冲突。必须先刷入不含旧驱动的内核。
 
 {用户}
 卸载旧管理器 APK 就能移除内置驱动吗？
@@ -695,10 +695,10 @@ KernelSU 与 FinaSU 可能使用相同路径，所以数据看起来“还在”
 不能。APK 只负责授权和管理，内置驱动在 Linux 内核镜像里，必须重新编译或刷入干净内核。
 
 {用户}
-越狱工具为什么认不出 FinaSU？
+越狱工具为什么认不出 YOJSU？
 
 {.}
-部分工具写死了旧管理器的包名、Activity、载荷路径或签名。FinaSU 需要把自己的包名和载荷交给 late-load 流程，安装 FinaSU 不会改变工具的硬编码。
+部分工具写死了旧管理器的包名、Activity、载荷路径或签名。YOJSU 需要把自己的包名和载荷交给 late-load 流程，安装 YOJSU 不会改变工具的硬编码。
 
 {用户}
 切换后旧模块会自动恢复吗？
@@ -710,7 +710,7 @@ KernelSU 与 FinaSU 可能使用相同路径，所以数据看起来“还在”
 ## 相关页面
 
 - [安装与刷写](/guide/install/)
-- [更新 FinaSU](/guide/update/)
+- [更新 YOJSU](/guide/update/)
 - [内核集成](/developer/builtin-integration/)
 - [救砖](/guide/rescue-bootloop/)
 - [常见问题与解答](/guide/faq/)

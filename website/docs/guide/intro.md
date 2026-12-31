@@ -1,6 +1,6 @@
 ---
-title: FinaSU 简介
-description: FinaSU 的定位、核心特性与项目入口
+title: YOJSU 简介
+description: YOJSU 的定位、核心特性与项目入口
 createTime: 2026/10/24 00:00:00
 permalink: /guide/intro/
 copyright:
@@ -10,11 +10,11 @@ copyright:
     name: LyraVoid
 ---
 
-**欢迎使用 FinaSU！**
+**欢迎使用 YOJSU！**
 
-==FinaSU== 是一款基于 [KernelSU](https://github.com/tiann/KernelSU) 的内核级 ROOT 管理器，保留内核授权、App Profile 和模块体系，并把常用引擎、主题与日常管理集中到同一套界面。
+==YOJSU== 是一款基于 [KernelSU](https://github.com/tiann/KernelSU) 的内核级 ROOT 管理器，保留内核授权、App Profile 和模块体系，并把常用引擎、主题与日常管理集中到同一套界面。
 
-FinaSU 不要求所有用户接受同一种界面。无论你喜欢简约布局、动态背景，还是需要 Zygisk、Sui、模块挂载和系统级管理，都可以在同一套管理器中完成配置。
+YOJSU 不要求所有用户接受同一种界面。无论你喜欢简约布局、动态背景，还是需要 Zygisk、Sui、模块挂载和系统级管理，都可以在同一套管理器中完成配置。
 
 ## 运行结构
 
@@ -22,7 +22,7 @@ FinaSU 不要求所有用户接受同一种界面。无论你喜欢简约布局�
 
 ```mermaid
 flowchart LR
-    A["FinaSU 管理器"] --> B["ksud"]
+    A["YOJSU 管理器"] --> B["ksud"]
     B --> C["内核驱动"]
     B --> D["Folk Mount / FolkZygisk / Sui / NoMount"]
     C --> E["Root 授权 / App Profile"]
@@ -39,8 +39,8 @@ flowchart LR
   </Card>
   <Card title="内置能力" icon="ri:apps-2-line">
     <ul>
-      <li>Folk Mount、FolkZygisk、Sui 和 NoMount 随 FinaSU 发布，由 <code>ksud</code> 管理。</li>
-      <li>Sui 依赖 Zygisk；外部兼容提供者也可使用，但 FinaSU 无法验证其注入结果。</li>
+      <li>Folk Mount、FolkZygisk、Sui 和 NoMount 随 YOJSU 发布，由 <code>ksud</code> 管理。</li>
+      <li>Sui 依赖 Zygisk；外部兼容提供者也可使用，但 YOJSU 无法验证其注入结果。</li>
     </ul>
   </Card>
   <Card title="高度自定义" icon="ri:palette-line">
@@ -59,11 +59,11 @@ flowchart LR
 
 如果能给我一个 star，那将是对我莫大的鼓励。
 
-<RepoCard repo="LyraVoid/FinaSU" />
+<RepoCard repo="yjnb-66/YOJSU" />
 
 ::: tip
-如果您想交流 FinaSU，请加入：
+如果您想交流 YOJSU，请加入：
 
-- Telegram: [FinaSU](https://t.me/FinaSU)
+- Telegram: [YOJSU](https://t.me/YOJSU)
 
 :::

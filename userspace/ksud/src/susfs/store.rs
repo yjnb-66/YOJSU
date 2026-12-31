@@ -12,13 +12,13 @@ use std::{
     path::Path,
 };
 
-const DIR: &str = "/data/adb/ksu/finasu-susfs";
-const CONFIG: &str = "/data/adb/ksu/finasu-susfs/config.json";
-const CONFIG_V1_BACKUP: &str = "/data/adb/ksu/finasu-susfs/config.v1.backup.json";
-const STATE: &str = "/data/adb/ksu/finasu-susfs/state.json";
-const OWNERSHIP: &str = "/data/adb/ksu/finasu-susfs/ownership.json";
-const SWITCH_BACKUP: &str = "/data/adb/ksu/finasu-susfs/config.switch.backups";
-const SOURCE_BACKUP: &str = "/data/adb/ksu/finasu-susfs/config.source.backups";
+const DIR: &str = "/data/adb/ksu/yojsu-susfs";
+const CONFIG: &str = "/data/adb/ksu/yojsu-susfs/config.json";
+const CONFIG_V1_BACKUP: &str = "/data/adb/ksu/yojsu-susfs/config.v1.backup.json";
+const STATE: &str = "/data/adb/ksu/yojsu-susfs/state.json";
+const OWNERSHIP: &str = "/data/adb/ksu/yojsu-susfs/ownership.json";
+const SWITCH_BACKUP: &str = "/data/adb/ksu/yojsu-susfs/config.switch.backups";
+const SOURCE_BACKUP: &str = "/data/adb/ksu/yojsu-susfs/config.source.backups";
 const LEGACY_DIR: &str = "/data/adb/ksu/folksu-susfs";
 
 #[derive(Clone, Default, Serialize, Deserialize)]

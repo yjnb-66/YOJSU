@@ -14,7 +14,7 @@ copyright:
 
 <Badge text=".fpt" type="tip" /> <Badge text="平铺 ZIP" type="warning" /> <Badge text="不是签名格式" type="danger" />
 
-`.fpt` 是 FinaSU 管理器的主题容器，包装一个 `theme.json` 和一组平铺资源文件。它只改变管理器的外观、布局、壁纸、字体和声音等体验，不修改 Root 授权、App Profile、模块列表或内核状态。
+`.fpt` 是 YOJSU 管理器的主题容器，包装一个 `theme.json` 和一组平铺资源文件。它只改变管理器的外观、布局、壁纸、字体和声音等体验，不修改 Root 授权、App Profile、模块列表或内核状态。
 
 :::: important 用管理器导出作为基准
 
@@ -81,7 +81,7 @@ AES 密钥由应用内固定字符串的 SHA-256 派生。它能阻止普通解�
   "meta_type": "phone",
   "meta_version": "1.0.0",
   "meta_author": "Example Author",
-  "meta_description": "A FinaSU manager theme."
+  "meta_description": "A YOJSU manager theme."
 }
 ```
 
@@ -107,7 +107,7 @@ AES 密钥由应用内固定字符串的 SHA-256 派生。它能阻止普通解�
 ```json
 {
   "customColor": "indigo",
-  "finasu_keyColor": -12345678,
+  "yojsu_keyColor": -12345678,
   "nightModeEnabled": true,
   "nightModeFollowSys": true,
   "useSystemDynamicColor": false,
@@ -124,10 +124,10 @@ AES 密钥由应用内固定字符串的 SHA-256 派生。它能阻止普通解�
 
 ::::: table 颜色与布局枚举
 
-| 字段 | 允许值 | FinaSU 内部映射 |
+| 字段 | 允许值 | YOJSU 内部映射 |
 | --- | --- | --- |
 | `customColor` | 20 个兼容颜色 token | 映射到预设 ARGB |
-| `finasu_keyColor` | 32 位 ARGB 整数 | 精确保留任意种子；优先于 `customColor` |
+| `yojsu_keyColor` | 32 位 ARGB 整数 | 精确保留任意种子；优先于 `customColor` |
 | `colorGenerationMode` | `classic` / `custom` | `classic` 优先使用 FolkPatch 色表；`custom` 使用 MaterialKolor |
 | `colorStandard` | `MD3_2021` / `M3E_2025` | 持久化为 `SPEC_2021` / `SPEC_2025` |
 | `colorStyle` | 9 个 UPPER_SNAKE 风格名 | 转为 `PaletteStyle` 名称 |
@@ -182,7 +182,7 @@ FRUIT_SALAD MONOCHROME FIDELITY CONTENT
   "titleImageDim": 0.1,
   "titleImageOffsetX": 0.0,
   "titleTextMode": "custom",
-  "titleCustomText": "FinaSU"
+  "titleCustomText": "YOJSU"
 }
 ```
 
@@ -264,7 +264,7 @@ FRUIT_SALAD MONOCHROME FIDELITY CONTENT
 
 ## Surface 字段
 
-FinaSU 的 surface 模型把每组可配置背景描述成注册表项。主键形式为：
+YOJSU 的 surface 模型把每组可配置背景描述成注册表项。主键形式为：
 
 ```text
 surface.<surface-id>.<field>
@@ -363,7 +363,7 @@ surface.<surface-id>.flag.<flag>
 
 ::::: field 数字
 @type `有限数值 + 范围`
-非有限数值删除；超出范围夹到边界并警告。`finasu_keyColor` 允许完整 32 位整数范围。
+非有限数值删除；超出范围夹到边界并警告。`yojsu_keyColor` 允许完整 32 位整数范围。
 :::::
 
 ::::: field 枚举
@@ -406,7 +406,7 @@ surface 图片不存在时，透明度与暗度没有可见对象。先确认图
 
 ::::: table 已实现与未承诺
 
-| 范围 | FinaSU 行为 |
+| 范围 | YOJSU 行为 |
 | --- | --- |
 | `.fpt` 容器 | 使用 FolkPatch 风格 IV + AES-CBC + 平铺 ZIP |
 | 历史布局 token | `default` / `sign` → CircleUI；其余四个直接对应 |
@@ -419,7 +419,7 @@ surface 图片不存在时，透明度与暗度没有可见对象。先确认图
 
 :::::
 
-兼容工作的目标是把可表达的显示配置带过去，而不是证明两个实现完全一致。跨端发布前应执行 FinaSU → 对方 → FinaSU 以及对方 → FinaSU → 对方的实际回导。
+兼容工作的目标是把可表达的显示配置带过去，而不是证明两个实现完全一致。跨端发布前应执行 YOJSU → 对方 → YOJSU 以及对方 → YOJSU → 对方的实际回导。
 
 ## 调试清单
 
@@ -434,7 +434,7 @@ surface 图片不存在时，透明度与暗度没有可见对象。先确认图
 | Stats 网格样式没有工作卡设置 | `homeLayoutStyle=stats` 且 `statsTopLayout=grid` |
 | Focus 四卡透明度不一致 | 四卡共享父级 `layout.focus`；子卡只应有图片开关 |
 | 音乐/音效字段存在但无声 | 文件名是否与 ZIP 条目完全一致，设备是否支持该编码 |
-| 回导少了 FinaSU 扩展 | 是否经过其他实现重新保存，是否保留 passthrough |
+| 回导少了 YOJSU 扩展 | 是否经过其他实现重新保存，是否保留 passthrough |
 
 :::::
 

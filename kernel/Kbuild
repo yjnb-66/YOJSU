@@ -253,12 +253,19 @@ KSU_NEW_DCACHE_FLUSH := $(shell grep -q __flush_dcache_area $(srctree)/arch/arm6
 $(info -- KSU_NEW_DCACHE_FLUSH: $(KSU_NEW_DCACHE_FLUSH))
 
 
+# YOJSU manager signature (the exclusive release key generated for this fork).
+# The kernel only trusts a manager APK signed with this certificate.
 ifndef KSU_EXPECTED_SIZE
-KSU_EXPECTED_SIZE := 0x033b
+KSU_EXPECTED_SIZE := 0x0364
 endif
 
 ifndef KSU_EXPECTED_HASH
-KSU_EXPECTED_HASH := c371061b19d8c7d7d6133c6a9bafe198fa944e50c1b31c9d8daa8d7f1fc2d2d6
+KSU_EXPECTED_HASH := cf716a5fdbee9f61498a65d925a8ad8a00e85eb2c7834f4fa9f534b5e772d077
+endif
+
+# Only the YOJSU manager package is accepted as the manager app.
+ifndef KSU_MANAGER_PACKAGE
+KSU_MANAGER_PACKAGE := yojyu.ovo
 endif
 
 ifdef KSU_MANAGER_PACKAGE
@@ -289,23 +296,24 @@ $(info -- KernelSU Manager signature size2: $(KSU_EXPECTED_SIZE2))
 $(info -- KernelSU Manager signature hash2: $(KSU_EXPECTED_HASH2))
 endif
 
-# Trusted FinaSU manager slot: prefer slot2 when present, else slot1.
-ifndef FINASU_TRUSTED_SIZE
+# Trusted YOJSU manager slot: prefer slot2 when present, else slot1.
+ifndef YOJSU_TRUSTED_SIZE
 ifdef KSU_EXPECTED_SIZE2
-FINASU_TRUSTED_SIZE := $(KSU_EXPECTED_SIZE2)
-FINASU_TRUSTED_HASH := $(KSU_EXPECTED_HASH2)
+YOJSU_TRUSTED_SIZE := $(KSU_EXPECTED_SIZE2)
+YOJSU_TRUSTED_HASH := $(KSU_EXPECTED_HASH2)
 endif
 endif
-ifndef FINASU_TRUSTED_SIZE
-FINASU_TRUSTED_SIZE := $(KSU_EXPECTED_SIZE)
-FINASU_TRUSTED_HASH := $(KSU_EXPECTED_HASH)
+ifndef YOJSU_TRUSTED_SIZE
+YOJSU_TRUSTED_SIZE := $(KSU_EXPECTED_SIZE)
+YOJSU_TRUSTED_HASH := $(KSU_EXPECTED_HASH)
 endif
-ccflags-y += -DFINASU_TRUSTED_SIZE=$(FINASU_TRUSTED_SIZE)
-ccflags-y += -DFINASU_TRUSTED_HASH=\"$(FINASU_TRUSTED_HASH)\"
+ccflags-y += -DYOJSU_TRUSTED_SIZE=$(YOJSU_TRUSTED_SIZE)
+ccflags-y += -DYOJSU_TRUSTED_HASH=\"$(YOJSU_TRUSTED_HASH)\"
 
 # Recognition-only preset managers; bit mask selects which rows are compiled in.
+# YOJSU keeps the trust exclusive: no third-party manager is compiled in.
 ifndef KSU_PRESET_MANAGER_MASK
-KSU_PRESET_MANAGER_MASK := 0xff
+KSU_PRESET_MANAGER_MASK := 0x00
 endif
 ccflags-y += -DKSU_PRESET_MANAGER_MASK=$(KSU_PRESET_MANAGER_MASK)
 

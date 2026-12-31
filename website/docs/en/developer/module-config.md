@@ -94,7 +94,7 @@ ksud module config list
 
 ## File Format
 
-Configuration files use a binary format maintained by FinaSU itself:
+Configuration files use a binary format maintained by YOJSU itself:
 
 - The magic is `KSUM`, the little-endian value `0x4b53554d`.
 - The current format version is `1`.
@@ -160,7 +160,7 @@ flowchart TD
 
 ## Declaring Managed Features
 
-A module can declare through persistent configuration that it manages a particular FinaSU feature:
+A module can declare through persistent configuration that it manages a particular YOJSU feature:
 
 ```sh
 ksud module config set manage.su_compat true

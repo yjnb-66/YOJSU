@@ -1,4 +1,4 @@
-//! FinaSU-owned SUSFS management. Never installs ksu_susfs or edits module configs.
+//! YOJSU-owned SUSFS management. Never installs ksu_susfs or edits module configs.
 #![cfg_attr(not(target_os = "android"), allow(dead_code))]
 mod abi;
 mod apply;
@@ -44,9 +44,9 @@ pub struct UnameTakeoverSnapshot {
 
 #[derive(Debug, Clone, clap::Subcommand)]
 pub enum Command {
-    /// Query the root-only control ABI and the FinaSU management state
+    /// Query the root-only control ABI and the YOJSU management state
     Status,
-    /// Export the independent, versioned FinaSU configuration
+    /// Export the independent, versioned YOJSU configuration
     Export,
     /// Validate and atomically save JSON from stdin; does not apply it
     Import,

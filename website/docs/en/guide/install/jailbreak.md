@@ -1,6 +1,6 @@
 ---
 title: Jailbreak Mode
-description: Load the FinaSU driver inside the current system session without modifying the boot partition
+description: Load the YOJSU driver inside the current system session without modifying the boot partition
 createTime: 2026/10/24 00:00:00
 permalink: /en/guide/install/jailbreak/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="Session only" type="warning" /> <Badge text="No boot partition changes" type="tip" />
 
-Jailbreak mode (late load) loads the FinaSU driver after the current system has booted, without modifying `boot` or `init_boot`. It suits devices that cannot or do not want to modify the boot partition, but root only lasts for the current boot session and disappears after an ordinary reboot.
+Jailbreak mode (late load) loads the YOJSU driver after the current system has booted, without modifying `boot` or `init_boot`. It suits devices that cannot or do not want to modify the boot partition, but root only lasts for the current boot session and disappears after an ordinary reboot.
 
 ::: tip Already Rooted?
 
@@ -37,7 +37,7 @@ This page covers the installation categories, entry points, lifecycle and troubl
 ```mermaid
 flowchart LR
     A["Existing escalation entry"] --> B["Obtain uid 0 / bypass seccomp"]
-    B --> C["Run FinaSU ksud late-load"]
+    B --> C["Run YOJSU ksud late-load"]
     C --> D["Load kernelsu.ko"]
     D --> E["Set up SELinux domain and authorization model"]
     E --> F["Manager detects Jailbreak mode"]
@@ -52,10 +52,10 @@ Jailbreak is not a different driver. It still loads the standard `<KMI>_kernelsu
 ::: field Escalation entry
 @type `Required`
 @default `CVE or Magica`
-The device needs a working CVE escalation tool, or must meet the Magica / Permissive SELinux conditions for the Jailbreak button on the FinaSU home screen.
+The device needs a working CVE escalation tool, or must meet the Magica / Permissive SELinux conditions for the Jailbreak button on the YOJSU home screen.
 :::
 
-::: field FinaSU payload
+::: field YOJSU payload
 @type `Required`
 @default `ksud + kernelsu.ko`
 Confirm the APK contains `ksud` for the matching ABI and `kernelsu.ko` for the matching KMI.
@@ -70,7 +70,7 @@ CVE tools usually match the kernel exactly by `uname -r`; do not keep retrying w
 ::: field Auto-start
 @type `Required for automatic jailbreak`
 @default `Allowed`
-When using automatic jailbreak from the FinaSU home screen, the Manager must be allowed to auto-start.
+When using automatic jailbreak from the YOJSU home screen, the Manager must be allowed to auto-start.
 :::
 
 ::: field Bootloop rescue plan
@@ -87,9 +87,9 @@ It depends on a CVE or Magica escalation environment the device already has. Do 
 
 :::
 
-## Entry One: Jailbreak on the FinaSU Home Screen
+## Entry One: Jailbreak on the YOJSU Home Screen
 
-The FinaSU Manager has a built-in compatible jailbreak path. It is triggered by `AppZygotePreload`, runs the bundled `ksud late-load --magica 5555 --package-name <current Manager package name>`, and after success force-stops and restarts the Manager.
+The YOJSU Manager has a built-in compatible jailbreak path. It is triggered by `AppZygotePreload`, runs the bundled `ksud late-load --magica 5555 --package-name <current Manager package name>`, and after success force-stops and restarts the Manager.
 
 ::: steps
 
@@ -123,7 +123,7 @@ It does not require a matching CVE kernel profile, but it depends on Permissive 
 
 ## Entry Two: CVE Escalation Tools
 
-A more common approach today is to escalate from an ordinary unauthorized app to uid 0 through a CVE vulnerability, then run FinaSU's `ksud late-load`. For example, GhostLock uses CVE-2026-43499 to obtain uid 0 on a matching kernel and bypass seccomp, then calls:
+A more common approach today is to escalate from an ordinary unauthorized app to uid 0 through a CVE vulnerability, then run YOJSU's `ksud late-load`. For example, GhostLock uses CVE-2026-43499 to obtain uid 0 on a matching kernel and bypass seccomp, then calls:
 
 ```sh
 ksud late-load --kmi <KMI> --allow-shell
@@ -131,7 +131,7 @@ ksud late-load --kmi <KMI> --allow-shell
 
 The public implementation is at [YuKongA/ghostlock-app](https://github.com/YuKongA/ghostlock-app). It matches the kernel profile exactly by the device's `uname -r`; it cannot be used when the kernel does not match or the vulnerability is already fixed.
 
-::: warning GhostLock Does Not Know FinaSU by Default
+::: warning GhostLock Does Not Know YOJSU by Default
 
 The order in which GhostLock looks for `ksud` is:
 
@@ -140,15 +140,15 @@ The order in which GhostLock looks for `ksud` is:
 3. `/data/local/tmp/ksud`
 4. `/data/adb/ksu/bin/ksud`
 
-FinaSU is not in GhostLock's default package name list. If an old manager is still installed on the device, GhostLock may use the old `ksud` first. To make it load FinaSU, uninstall the old manager, replace the `ksud` in GhostLock's working directory, or, after confirming the first two locations do not exist, place FinaSU's `ksud` at `/data/local/tmp/ksud`.
+YOJSU is not in GhostLock's default package name list. If an old manager is still installed on the device, GhostLock may use the old `ksud` first. To make it load YOJSU, uninstall the old manager, replace the `ksud` in GhostLock's working directory, or, after confirming the first two locations do not exist, place YOJSU's `ksud` at `/data/local/tmp/ksud`.
 
 :::
 
 ::: steps
 
-1. **Prepare the FinaSU ksud**
+1. **Prepare the YOJSU ksud**
 
-   Install the official FinaSU Manager, or take `libksud.so` for the matching ABI out of the APK. It is effectively the executable `ksud`; rename it to `ksud` when needed.
+   Install the official YOJSU Manager, or take `libksud.so` for the matching ABI out of the APK. It is effectively the executable `ksud`; rename it to `ksud` when needed.
 
 2. **Push it to the device**
 
@@ -162,9 +162,9 @@ FinaSU is not in GhostLock's default package name list. If an old manager is sti
 
    Run the profile for the matching kernel in GhostLock. The log should show `ksud=...`, `late-load kmi=...` and `late-load exit=0`, and the `kernelsu` module should then be detected.
 
-5. **Verify FinaSU**
+5. **Verify YOJSU**
 
-   Open FinaSU; the home screen should show **Jailbreak mode** and root should be available. If that state is not reached, check which `ksud` path GhostLock actually used and the KMI first.
+   Open YOJSU; the home screen should show **Jailbreak mode** and root should be available. If that state is not reached, check which `ksud` path GhostLock actually used and the KMI first.
 
 :::
 
@@ -174,7 +174,7 @@ FinaSU is not in GhostLock's default package name list. If an old manager is sti
 
 ```sh
 # replace arm64-v8a with the device's actual ABI
-unzip -p FinaSU.apk lib/arm64-v8a/libksud.so > ksud
+unzip -p YOJSU.apk lib/arm64-v8a/libksud.so > ksud
 ```
 
 @tab Push to a temporary directory
@@ -196,23 +196,23 @@ GhostLock needs a profile that exactly matches the device kernel; the Android ve
 
 If an escalation tool can select an installed Manager, prefer that approach. The tool reads `libksud.so` (effectively `ksud`) from the selected Manager's native library directory instead of recognizing only hardcoded KernelSU or fork package names.
 
-Select the FinaSU Manager when using it. The package name for official builds is usually `me.yuki.fina`, for PR builds `me.yuki.fina.pr`, and custom builds may differ; use the package name actually installed on the device. The tool should read `libksud.so` inside that package, not a copy left by an old manager.
+Select the YOJSU Manager when using it. The package name for official builds is usually `yojyu.ovo`, for PR builds `yojyu.ovo.pr`, and custom builds may differ; use the package name actually installed on the device. The tool should read `libksud.so` inside that package, not a copy left by an old manager.
 
 ::: tip Why Prefer a Dynamic Tool
 
-This avoids replacing `ksud` by hand and avoids falling back to an old manager because of a fixed package name list. As long as the tool resolves the selected Manager on every run, it will use the new `ksud` after FinaSU updates the APK; if the tool caches the old path, select the Manager again or clear its cache.
+This avoids replacing `ksud` by hand and avoids falling back to an old manager because of a fixed package name list. As long as the tool resolves the selected Manager on every run, it will use the new `ksud` after YOJSU updates the APK; if the tool caches the old path, select the Manager again or clear its cache.
 
 :::
 
 ::: warning Selecting a Manager Dynamically Is Not Automatic Escalation
 
-The tool still needs the matching CVE or kernel profile to obtain uid 0. Selecting FinaSU only settles which `ksud` is used; it does not bypass the kernel's vulnerability matching requirements.
+The tool still needs the matching CVE or kernel profile to obtain uid 0. Selecting YOJSU only settles which `ksud` is used; it does not bypass the kernel's vulnerability matching requirements.
 
 :::
 
 ## Entry Four: Replacing the Payload of a Fixed Tool
 
-If the only way to trigger a jailbreak on the device is a specific fixed tool, you can try to make it run the FinaSU payload. Such tools usually end up running some `ksud` in a data directory, and that `ksud` then loads a `kernelsu.ko` from the same directory or from its embedded resources; so ==replacing the `ksud` the tool actually runs usually makes it load the FinaSU driver==. Some tools also load their own `kernelsu.ko` directly, in which case the matching module and configuration must be replaced as well.
+If the only way to trigger a jailbreak on the device is a specific fixed tool, you can try to make it run the YOJSU payload. Such tools usually end up running some `ksud` in a data directory, and that `ksud` then loads a `kernelsu.ko` from the same directory or from its embedded resources; so ==replacing the `ksud` the tool actually runs usually makes it load the YOJSU driver==. Some tools also load their own `kernelsu.ko` directly, in which case the matching module and configuration must be replaced as well.
 
 ::: steps
 
@@ -220,21 +220,21 @@ If the only way to trigger a jailbreak on the device is a specific fixed tool, y
 
    Do not guess from file names. Inspect the tool's data directory, logs and start scripts to determine whether it runs `/data/adb/ksud`, a `ksud` in its own directory, or a binary extracted from an APK. Back up the original file completely first.
 
-2. **Prepare a matching FinaSU payload**
+2. **Prepare a matching YOJSU payload**
 
-   Take the matching version from `lib/<ABI>/libksud.so` in the official FinaSU APK (effectively the executable `ksud`) or from the standalone `ksud` in a release package. When the tool only runs `ksud`, it loads the module matching the KMI from embedded resources; when the tool loads the module directly, you also need the `<KMI>_kernelsu.ko` matching that KMI. Do not replace anything when the ABI, KMI or architecture does not match.
+   Take the matching version from `lib/<ABI>/libksud.so` in the official YOJSU APK (effectively the executable `ksud`) or from the standalone `ksud` in a release package. When the tool only runs `ksud`, it loads the module matching the KMI from embedded resources; when the tool loads the module directly, you also need the `<KMI>_kernelsu.ko` matching that KMI. Do not replace anything when the ABI, KMI or architecture does not match.
 
 3. **Replace at the original path and keep permissions**
 
-   Overwrite the file the tool actually runs with FinaSU's `ksud`, keeping the original file name, executable permission and SELinux context. Replace only the payload; do not let the tool's state files overwrite the authorization or profiles in `/data/adb/ksu`.
+   Overwrite the file the tool actually runs with YOJSU's `ksud`, keeping the original file name, executable permission and SELinux context. Replace only the payload; do not let the tool's state files overwrite the authorization or profiles in `/data/adb/ksu`.
 
 4. **Handle hardcoded package names**
 
-   If the tool also hardcodes the old manager's package name or Activity, change the launch target to FinaSU if you can; if you cannot, the FinaSU driver may still be loaded while the tool restarts the old manager. In that case, open FinaSU manually and check whether the home screen enters **Jailbreak mode**.
+   If the tool also hardcodes the old manager's package name or Activity, change the launch target to YOJSU if you can; if you cannot, the YOJSU driver may still be loaded while the tool restarts the old manager. In that case, open YOJSU manually and check whether the home screen enters **Jailbreak mode**.
 
 5. **Run and verify**
 
-   Run the tool's jailbreak flow again and check the module and `ksud` version actually loaded in the log. The switch only succeeded when the FinaSU home screen shows **Jailbreak mode** and root is available.
+   Run the tool's jailbreak flow again and check the module and `ksud` version actually loaded in the log. The switch only succeeded when the YOJSU home screen shows **Jailbreak mode** and root is available.
 
 6. **Keep files for rollback**
 
@@ -252,13 +252,13 @@ This is manual adaptation for a fixed tool; directory layouts, checks and launch
 
 ::: timeline A Jailbreak Session
 
-- The system boots normally with no FinaSU root
+- The system boots normally with no YOJSU root
   time=Boot type=tip
 
 - CVE or Magica obtains uid 0
   time=Escalation
 
-- `ksud late-load` loads the FinaSU driver
+- `ksud late-load` loads the YOJSU driver
   time=Load
 
 - The Manager restarts and detects Jailbreak mode
@@ -334,7 +334,7 @@ Only after confirming the device can modify the boot partition should you move t
 
 ```file-tree title="Jailbreak related locations"
 /data/adb
-├── ksud                      # FinaSU userspace command-line tool
+├── ksud                      # YOJSU userspace command-line tool
 ├── ksu/
 │   ├── .allowlist            # authorization state
 │   └── profile/              # App Profile
@@ -356,7 +356,7 @@ Do not let the old manager's state files overwrite the authorization or profiles
 
 - **The CVE tool reports that ksud is missing**
 
-  The tool did not find FinaSU's `ksud`. Put the `libksud.so` from the APK where it can read it, or switch to a dynamic escalation tool that can select FinaSU.
+  The tool did not find YOJSU's `ksud`. Put the `libksud.so` from the APK where it can read it, or switch to a dynamic escalation tool that can select YOJSU.
 
 - **The tool used the old manager's ksud**
 
@@ -366,7 +366,7 @@ Do not let the old manager's state files overwrite the authorization or profiles
 
   The kernel profile does not match or the vulnerability is already fixed. Do not keep retrying on an unsupported kernel.
 
-- **It reports jailbreak success but FinaSU has no root**
+- **It reports jailbreak success but YOJSU has no root**
 
   It may still be operating on the old manager or an old payload. Check the `ksud` path, the `late-load` exit status and the KMI in the log.
 
@@ -376,7 +376,7 @@ Do not let the old manager's state files overwrite the authorization or profiles
 
 - **Modules do not mount**
 
-  Confirm the module supports FinaSU's mounting method and check the Folk Mount provider. Jailbreak mode does not change module compatibility.
+  Confirm the module supports YOJSU's mounting method and check the Folk Mount provider. Jailbreak mode does not change module compatibility.
 
 - **The device will not boot**
 
@@ -397,7 +397,7 @@ No. It loads the driver after the system boots and does not write the boot parti
 How does the home screen Jailbreak relate to CVE tools?
 
 {.}
-The home screen button is a compatibility path built into FinaSU that depends on Permissive SELinux or Magica. A CVE tool first exploits a vulnerability to obtain uid 0 and then runs FinaSU's `ksud late-load`.
+The home screen button is a compatibility path built into YOJSU that depends on Permissive SELinux or Magica. A CVE tool first exploits a vulnerability to obtain uid 0 and then runs YOJSU's `ksud late-load`.
 
 {User}
 Why does a fixed tool pick the wrong manager?
@@ -409,7 +409,7 @@ Some tools hardcode the old manager's package name, payload path or signature. Y
 After replacing ksud, do I still need to replace kernelsu.ko?
 
 {.}
-If the tool only runs `ksud`, FinaSU's `ksud` loads the module from embedded resources; if the tool loads a fixed `kernelsu.ko` directly, the module must be replaced as well.
+If the tool only runs `ksud`, YOJSU's `ksud` loads the module from embedded resources; if the tool loads a fixed `kernelsu.ko` directly, the module must be replaced as well.
 
 {User}
 Can I use jailbreak long term?

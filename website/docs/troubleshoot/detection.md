@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="分层能力" type="warning" /> <Badge text="没有万能隐身" type="danger" /> <Badge text="先确认检测面" type="tip" />
 
-FinaSU 没有单个开关可以保证通过所有应用检测。不同开关处理的是不同可观测面：模块文件视图、`/proc` 挂载记录、SELinux 修改、AVC 审计、内核版本字段或外部 SUSFS 能力。先确认目标应用实际看到什么，再选择对应层。
+YOJSU 没有单个开关可以保证通过所有应用检测。不同开关处理的是不同可观测面：模块文件视图、`/proc` 挂载记录、SELinux 修改、AVC 审计、内核版本字段或外部 SUSFS 能力。先确认目标应用实际看到什么，再选择对应层。
 
 ## 隐藏能力怎样分层
 
@@ -101,8 +101,8 @@ NoMount 与 Mount View Filter 解决不同问题。前者减少传统挂载本�
 
 | 功能 | 处理对象 | 不应期待 |
 | --- | --- | --- |
-| **隐藏 SELinux 修改** | 减少应用对 FinaSU 引入的策略变化、上下文查询或权限计算差异的观察 | 隐藏挂载、文件、进程或 Root 授权 |
-| **AVC 日志伪装** | 调整 SELinux 审计中与 FinaSU 目标上下文有关的记录 | 阻止策略拒绝，或隐藏所有审计事件 |
+| **隐藏 SELinux 修改** | 减少应用对 YOJSU 引入的策略变化、上下文查询或权限计算差异的观察 | 隐藏挂载、文件、进程或 Root 授权 |
+| **AVC 日志伪装** | 调整 SELinux 审计中与 YOJSU 目标上下文有关的记录 | 阻止策略拒绝，或隐藏所有审计事件 |
 
 ::::
 
@@ -110,11 +110,11 @@ SELinux 设置错误还可能直接破坏应用功能。若开启后应用无法
 
 ## SUSFS、UTS View 与其他表面
 
-**SUSFS** 不由 FinaSU 内核本体提供。只有内核源码集成或加载匹配的 SUSFS-LKM 后，FinaSU 才能对接其配置。源码集成与 LKM 的功能范围可能不同，隐藏项应以当前实现和页面状态为准。见[SUSFS](/builtin/susfs/)。
+**SUSFS** 不由 YOJSU 内核本体提供。只有内核源码集成或加载匹配的 SUSFS-LKM 后，YOJSU 才能对接其配置。源码集成与 LKM 的功能范围可能不同，隐藏项应以当前实现和页面状态为准。见[SUSFS](/builtin/susfs/)。
 
 **UTS View** 只影响选定进程看到的 `uname` 字段。它不能改变硬件证明、系统属性、应用缓存或完整的设备指纹。见[UTS View](/builtin/uts-view/)。
 
-**系统属性**：开启 FinaSU Hide 后只覆盖 bootloader 状态相关属性，其余属性面不在覆盖范围。
+**系统属性**：开启 YOJSU Hide 后只覆盖 bootloader 状态相关属性，其余属性面不在覆盖范围。
 
 **FolkZygisk 与 Sui** 是功能提供者，不是隐藏开关。它们本身可能产生新的可观察面，不能因为启用了 Zygisk 或 Sui 就认为系统更隐蔽。
 
@@ -166,7 +166,7 @@ SELinux 设置错误还可能直接破坏应用功能。若开启后应用无法
 
 ### 外部 Zygisk 提供者已接管
 
-FinaSU 无法验证其注入结果。到外部提供者自己的管理页面检查，不要仅根据 FinaSU 的 Sui 或状态页判断完整注入链。
+YOJSU 无法验证其注入结果。到外部提供者自己的管理页面检查，不要仅根据 YOJSU 的 Sui 或状态页判断完整注入链。
 
 ::::
 
@@ -176,7 +176,7 @@ FinaSU 无法验证其注入结果。到外部提供者自己的管理页面检�
 - 同时叠加 NoMount、Mount View Filter、SUSFS 和所有 SELinux 隐藏项；
 - 为了通过检测长期把 SELinux 设为 Permissive；
 - 把 UTS View 当作完整设备指纹伪装；
-- 使用来源不明的隐藏模块，并让它与 FinaSU 修改同一内核接口；
+- 使用来源不明的隐藏模块，并让它与 YOJSU 修改同一内核接口；
 - 通过直接编辑 `/data/adb/ksu` 状态文件强制打开内核不支持的能力。
 
 ## 最小验证流程

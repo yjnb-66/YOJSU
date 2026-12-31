@@ -1,4 +1,4 @@
-# FinaSU Agent Guide
+# YOJSU Agent Guide
 
 ## Agent Quick Start
 
@@ -10,7 +10,7 @@
 
 ## Project Overview
 
-FinaSU is a KernelSU-based root solution for Android with a kernel module, Rust userspace daemons, a
+YOJSU is a KernelSU-based root solution for Android with a kernel module, Rust userspace daemons, a
 Kotlin Manager app, and docs/web assets. Unlike upstream KernelSU, three engines that upstream
 expects users to install as modules are vendored into this repository and driven by ksud: FolkZygisk
 (Zygisk), Sui (Shizuku API backend) and NoMount (VFS path redirection).
@@ -60,7 +60,7 @@ expects users to install as modules are vendored into this repository and driven
 - **allowlist**: Kernel-managed list of UIDs permitted for root, persisted at `/data/adb/ksu/.allowlist` with default root/non-root profiles. Core logic is in `kernel/policy/allowlist.c` (bitmap storage, persistence, default profile caching) and is initialized from `kernel/core/init.c`; the supercall handlers under `kernel/supercall/` expose getters, deny-list checks, and “should umount modules” decisions. Manager reads and edits it through the JNI calls in `manager/app/src/main/cpp/ksu.cc` and Kotlin `Natives` façade.
 - **built-in engines**: Code that upstream KernelSU expects users to install as modules, vendored here and driven by ksud. Their user-visible contracts are part of this repository's own API surface, and vendored sources must stay byte-identical to upstream unless the change is recorded in the matching `UPSTREAM.md`:
   - **FolkZygisk** (`userspace/folkzygisk/`, ReZygisk-derived) - controlled from `userspace/ksud/src/zygisk.rs` with assets staged by `userspace/ksud/src/zygisk_assets.rs`; it stands down when an external Zygisk provider is installed.
-  - **Sui** (`userspace/sui/`, Shizuku API backend) - payload embedded by ksud, lifecycle owned by `userspace/ksud/src/sui.rs` under the module id `finasu-sui`.
+  - **Sui** (`userspace/sui/`, Shizuku API backend) - payload embedded by ksud, lifecycle owned by `userspace/ksud/src/sui.rs` under the module id `yojsu-sui`.
   - **NoMount** (`userspace/nomount/kernel/src/`) - compiled per KMI into `<kmi>_nomount.ko` and embedded; the userspace rule path lives in `userspace/ksud/src/nomount.rs` and `nomount_plan.rs`.
   - **SUSFS** - `userspace/ksud/src/susfs/` configures an existing kernel-side SUSFS installation only; this repository neither patches nor implements SUSFS.
   - **Folk Mount** - built-in module mount engine and provider selection in `userspace/ksud/src/magic_mount.rs` (planner in `mount_plan.rs`).
@@ -173,8 +173,8 @@ to the SPA HTML and the patcher cannot find `ksuinit`. Restart `pnpm docs:dev` a
 - Do not skip the `cargo ndk` steps; plain `cargo check` will not validate Android targets.
 - Manager builds fail if `libksud.so` is missing; create it before any Gradle command.
 - For a release APK use `./build.sh all` (or at least `./build.sh ksud apk repack`) rather than shipping a hand-built `assembleRelease` output.
-- For manual Manager validation on a device with the signed app, build with `APP_BUILD_TYPE=debug ./build.sh apk repack`. Verify the APK's V2 signature and match its signing certificate to the installed `me.yuki.fina` before updating in place with `adb install -r`.
-- Run `./gradlew :app:connectedDebugAndroidTest` with `-PIS_PR_BUILD=true` on a phone holding the signed app: the default package replaces `me.yuki.fina`, losing its data, while the PR build installs `me.yuki.fina.pr` beside it.
+- For manual Manager validation on a device with the signed app, build with `APP_BUILD_TYPE=debug ./build.sh apk repack`. Verify the APK's V2 signature and match its signing certificate to the installed `yojyu.ovo` before updating in place with `adb install -r`.
+- Run `./gradlew :app:connectedDebugAndroidTest` with `-PIS_PR_BUILD=true` on a phone holding the signed app: the default package replaces `yojyu.ovo`, losing its data, while the PR build installs `yojyu.ovo.pr` beside it.
 - FolkZygisk is not unconditionally active: it stands down when another Zygisk provider is installed, so the built-in engine alone does not prove Zygisk is running.
 - SUSFS controls only work on kernels that already carry the kernel-side SUSFS patch; never describe the module as providing SUSFS.
 - NoMount is a second kernel module built per KMI. A single-KMI local build silently ships NoMount for one KMI only.

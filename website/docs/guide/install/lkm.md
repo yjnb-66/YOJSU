@@ -1,6 +1,6 @@
 ---
 title: LKM 安装
-description: 使用可加载内核模块安装 FinaSU 的完整流程、分区选择与排错
+description: 使用可加载内核模块安装 YOJSU 的完整流程、分区选择与排错
 createTime: 2026/10/24 00:00:00
 permalink: /guide/install/lkm/
 copyright:
@@ -18,7 +18,7 @@ LKM 不替换 Linux 内核。修补流程会解包启动镜像，把 `ksuinit` �
 
 ::: tip 已经有 Root？
 
-如果设备当前已经由 Magisk、KernelSU 或其分支、APatch/KernelPatch 提供 Root，不要直接在旧启动镜像上叠加 FinaSU。先看对应的切换文章：
+如果设备当前已经由 Magisk、KernelSU 或其分支、APatch/KernelPatch 提供 Root，不要直接在旧启动镜像上叠加 YOJSU。先看对应的切换文章：
 
 - [从 Magisk 切换](/guide/switch/magisk/)
 - [从 KernelSU 切换](/guide/switch/kernelsu/)
@@ -38,7 +38,7 @@ flowchart LR
     F --> G["管理器连接并授权"]
 ```
 
-这条链路里，Linux 内核没有变化。FinaSU 只修改 ramdisk，让设备在启动早期多加载一个模块。因此 LKM 的风险主要集中在启动镜像的分区、KMI 和槽位是否匹配。
+这条链路里，Linux 内核没有变化。YOJSU 只修改 ramdisk，让设备在启动早期多加载一个模块。因此 LKM 的风险主要集中在启动镜像的分区、KMI 和槽位是否匹配。
 
 ## 先确认分区
 
@@ -91,7 +91,7 @@ flowchart LR
 ::: field 旧 Root
 @type `必须移除`
 @default `无`
-Magisk、KernelSU 或其分支、APatch/KernelPatch 不能与 FinaSU 同时接管启动链。
+Magisk、KernelSU 或其分支、APatch/KernelPatch 不能与 YOJSU 同时接管启动链。
 :::
 
 ::: field 救砖方案
@@ -135,7 +135,7 @@ Magisk、KernelSU 或其分支、APatch/KernelPatch 不能与 FinaSU 同时接�
 
 2. **选择修补入口**
 
-   在 FinaSU 中进入 **安装与刷写 → 选择文件并修补**，选择这个镜像。
+   在 YOJSU 中进入 **安装与刷写 → 选择文件并修补**，选择这个镜像。
 
 3. **确认分区**
 
@@ -195,19 +195,19 @@ fastboot getvar current-slot
 
 ## 直接安装
 
-设备已经通过其他方式拥有 Root 时，可以直接修补并刷写当前设备的当前槽位。这是升级 FinaSU 最方便的方式，但仍会实际覆盖启动分区。
+设备已经通过其他方式拥有 Root 时，可以直接修补并刷写当前设备的当前槽位。这是升级 YOJSU 最方便的方式，但仍会实际覆盖启动分区。
 
 直接安装前建议开启“刷写前备份”，同时保留外部原厂镜像。管理器备份是便利措施，不是完整救砖方案。
 
 ::: warning 直接从其他管理器安装前先确认分区
 
-如果旧管理器的 LKM 在 `boot`，FinaSU 的分区也必须选 `boot`；旧 LKM 在 `init_boot`，就选 `init_boot`。不确定时先刷回原厂镜像，再用文件修补，不要盲目叠加。
+如果旧管理器的 LKM 在 `boot`，YOJSU 的分区也必须选 `boot`；旧 LKM 在 `init_boot`，就选 `init_boot`。不确定时先刷回原厂镜像，再用文件修补，不要盲目叠加。
 
 :::
 
 ::: danger Magisk 修补过的镜像不能直接安装
 
-FinaSU 的启动镜像修补会拒绝 Magisk 已修补的 ramdisk。使用 Magisk 的设备先按[从 Magisk 切换](/guide/switch/magisk/)还原原厂镜像。
+YOJSU 的启动镜像修补会拒绝 Magisk 已修补的 ramdisk。使用 Magisk 的设备先按[从 Magisk 切换](/guide/switch/magisk/)还原原厂镜像。
 
 :::
 
@@ -215,7 +215,7 @@ FinaSU 的启动镜像修补会拒绝 Magisk 已修补的 ramdisk。使用 Magis
 
 该方式只适用于 A/B 设备已经完成 OTA、但尚未重启的时刻。
 
-管理器会把修补结果写入另一个槽位，并在下次重启时尝试切换过去，让新系统与 FinaSU 一起生效。不要在普通重启、系统已经切换完成或无法确认两个槽位版本时使用。
+管理器会把修补结果写入另一个槽位，并在下次重启时尝试切换过去，让新系统与 YOJSU 一起生效。不要在普通重启、系统已经切换完成或无法确认两个槽位版本时使用。
 
 如果新槽位启动失败，可以按[救砖](/guide/rescue-bootloop/)检查当前槽位并切回仍可启动的旧槽位。旧槽位已经被改写、OTA 已合并，或者无法确认两个槽位的系统版本时，不要盲目切换。
 
@@ -265,7 +265,7 @@ LKM 日常安装使用“选择文件并修补”或“直接安装”，不需�
 
 2. **确认管理器身份**
 
-   FinaSU 应能读取版本、授权应用和管理模块。显示未安装时，检查分区、KMI 和签名。
+   YOJSU 应能读取版本、授权应用和管理模块。显示未安装时，检查分区、KMI 和签名。
 
 3. **测试 Root**
 
@@ -283,7 +283,7 @@ LKM 日常安装使用“选择文件并修补”或“直接安装”，不需�
 
 ## 更新与 OTA
 
-LKM 的驱动版本随 APK 内嵌载荷变化。更新管理器后，如果首页提示随包 LKM 有新版本，需要重新修补并刷写启动镜像；只更新 APK 不会替换已加载的驱动。详细流程见[更新 FinaSU](/guide/update/)。
+LKM 的驱动版本随 APK 内嵌载荷变化。更新管理器后，如果首页提示随包 LKM 有新版本，需要重新修补并刷写启动镜像；只更新 APK 不会替换已加载的驱动。详细流程见[更新 YOJSU](/guide/update/)。
 
 A/B 设备完成 OTA 后、尚未重启时，可选择“安装到未使用的槽位”。非 A/B 设备需要先恢复原厂镜像完成 OTA，再重新修补当前系统的启动镜像。
 
@@ -352,7 +352,7 @@ fastboot flash init_boot_a init_boot.img
 
 - **OTA 后 Root 消失**
 
-  系统更新替换了启动镜像。按[更新 FinaSU](/guide/update/)重新修补；A/B 设备注意在 OTA 尚未重启时使用未使用槽位。
+  系统更新替换了启动镜像。按[更新 YOJSU](/guide/update/)重新修补；A/B 设备注意在 OTA 尚未重启时使用未使用槽位。
 
 :::
 
@@ -375,7 +375,7 @@ LKM 会替换我的内核吗？
 可以直接在 Magisk 的镜像上安装吗？
 
 {.}
-不可以。FinaSU 会拒绝 Magisk 修补过的 ramdisk。先按[从 Magisk 切换](/guide/switch/magisk/)还原原厂镜像。
+不可以。YOJSU 会拒绝 Magisk 修补过的 ramdisk。先按[从 Magisk 切换](/guide/switch/magisk/)还原原厂镜像。
 
 {用户}
 直接安装需要什么条件？
@@ -393,7 +393,7 @@ LKM 会替换我的内核吗？
 更新管理器后 Root 还是旧版本？
 
 {.}
-APK 更新不会自动替换启动镜像中的 LKM。需要按[更新 FinaSU](/guide/update/)重新修补并刷写。
+APK 更新不会自动替换启动镜像中的 LKM。需要按[更新 YOJSU](/guide/update/)重新修补并刷写。
 :::
 
 ## 相关页面
@@ -404,7 +404,7 @@ APK 更新不会自动替换启动镜像中的 LKM。需要按[更新 FinaSU](/g
 - [从 Magisk 切换](/guide/switch/magisk/)
 - [从 KernelSU 切换](/guide/switch/kernelsu/)
 - [从 APatch 切换](/guide/switch/apatch/)
-- [更新 FinaSU](/guide/update/)
+- [更新 YOJSU](/guide/update/)
 - [救砖](/guide/rescue-bootloop/)
 
 *[LKM]: Loadable Kernel Module，可加载内核模块

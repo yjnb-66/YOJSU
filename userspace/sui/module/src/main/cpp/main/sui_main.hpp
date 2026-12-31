@@ -427,7 +427,7 @@ static int sui_main(int argc, char** argv) {
         for (const char* metadata_name : metadata_names) {
             char metadata_path[PATH_MAX];
             snprintf(metadata_path, PATH_MAX, "%s/%s", root_path, metadata_name);
-            // FinaSU manages Sui from its own app and installs no SystemUI/Settings metadata;
+            // YOJSU manages Sui from its own app and installs no SystemUI/Settings metadata;
             // the shell server only needs those files for the injected management UI.
             if (access(metadata_path, F_OK) != 0) {
                 continue;

@@ -1,6 +1,6 @@
 ---
 title: 指定路径隐藏
-description: FinaSU 内核独立路径隐藏的入口、生效前提、状态、SUSFS 优先级与使用边界
+description: YOJSU 内核独立路径隐藏的入口、生效前提、状态、SUSFS 优先级与使用边界
 createTime: 2026/12/25 00:00:00
 permalink: /builtin/path-hide/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="内核特性" type="info" /> <Badge text="最多 256 条规则" type="tip" /> <Badge text="SUSFS 优先" type="warning" />
 
-==指定路径隐藏由 FinaSU 内核后端直接让指定路径在目标应用看来不存在==。它不依赖 SUSFS，也不改变真实挂载或文件内容，与 SUSFS 路径隐藏、[自定义卸载挂载点](/setting/umount-paths/) 都不是同一机制。
+==指定路径隐藏由 YOJSU 内核后端直接让指定路径在目标应用看来不存在==。它不依赖 SUSFS，也不改变真实挂载或文件内容，与 SUSFS 路径隐藏、[自定义卸载挂载点](/setting/umount-paths/) 都不是同一机制。
 
 ## 入口与页面
 

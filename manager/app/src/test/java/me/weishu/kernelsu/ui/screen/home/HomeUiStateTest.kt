@@ -134,7 +134,7 @@ class HomeUiStateTest {
     }
 
     @Test
-    fun `manager update opens FinaSU releases without installing a kernel`() {
+    fun `manager update opens YOJSU releases without installing a kernel`() {
         var openedUrl = ""
         var installClicked = false
         val actions = HomeActions(
@@ -142,7 +142,7 @@ class HomeUiStateTest {
             onOpenUrl = { openedUrl = it },
         )
         actions.openManagerReleases()
-        assertEquals("https://github.com/LyraVoid/FinaSU/releases", openedUrl)
+        assertEquals("https://github.com/yjnb-66/YOJSU/releases", openedUrl)
         assertFalse(installClicked)
     }
 

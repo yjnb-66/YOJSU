@@ -1,7 +1,7 @@
 ---
 title: Haptics
 icon: material-symbols:vibration
-description: Switch, strength, scope and theme export boundaries of FinaSU Manager touch vibration
+description: Switch, strength, scope and theme export boundaries of YOJSU Manager touch vibration
 createTime: 2026/10/24 00:00:00
 permalink: /en/theme/global/haptic/
 copyright:
@@ -45,7 +45,7 @@ Dragging horizontally across the COUI navigation bar to switch entries triggers 
 
 ## Why It Is Not in the Theme Package
 
-The theme import interface states explicitly that the boot sound and vibration remain device settings. The FinaSU `.fpt` export mapping has no vibration fields and no vibration resource files, so:
+The theme import interface states explicitly that the boot sound and vibration remain device settings. The YOJSU `.fpt` export mapping has no vibration fields and no vibration resource files, so:
 
 - a theme cannot carry the vibration switch;
 - a theme cannot set the vibration strength;

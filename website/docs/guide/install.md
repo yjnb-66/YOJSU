@@ -1,6 +1,6 @@
 ---
 title: 安装与刷写
-description: FinaSU 的 LKM、Built-In 与越狱模式安装入口
+description: YOJSU 的 LKM、Built-In 与越狱模式安装入口
 createTime: 2026/10/24 00:00:00
 permalink: /guide/install/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="先选方案" type="warning" /> <Badge text="不要混用 Root" type="danger" />
 
-安装 FinaSU 管理器 APK 不等于安装驱动。持久 Root 必须写入启动链：LKM 修改 ramdisk，Built-In 修改内核，越狱模式则在系统启动后加载驱动。先选对方案，再准备镜像和刷写工具。
+安装 YOJSU 管理器 APK 不等于安装驱动。持久 Root 必须写入启动链：LKM 修改 ramdisk，Built-In 修改内核，越狱模式则在系统启动后加载驱动。先选对方案，再准备镜像和刷写工具。
 
 ::: danger 动手前先准备救砖
 
@@ -24,7 +24,7 @@ copyright:
 
 ::: tip 已经有 Root？
 
-如果设备当前已经由 Magisk、KernelSU 或其分支、APatch/KernelPatch 提供 Root，不要直接在旧启动镜像上叠加 FinaSU。先看对应的切换文章：
+如果设备当前已经由 Magisk、KernelSU 或其分支、APatch/KernelPatch 提供 Root，不要直接在旧启动镜像上叠加 YOJSU。先看对应的切换文章：
 
 - [从 Magisk 切换](/guide/switch/magisk/)
 - [从 KernelSU 切换](/guide/switch/kernelsu/)
@@ -61,11 +61,11 @@ copyright:
 
 ## 先认清启动分区
 
-Android 启动时，Bootloader 先加载启动镜像，再启动 Linux 内核和第一个用户态程序 `init`。FinaSU 必须在很早的阶段介入，因此持久安装会写入启动链中的一个镜像。
+Android 启动时，Bootloader 先加载启动镜像，再启动 Linux 内核和第一个用户态程序 `init`。YOJSU 必须在很早的阶段介入，因此持久安装会写入启动链中的一个镜像。
 
 ::: table 启动分区
 
-| 分区 | 主要内容 | 与 FinaSU 的关系 |
+| 分区 | 主要内容 | 与 YOJSU 的关系 |
 | --- | --- | --- |
 | `boot` | Linux 内核；部分设备也包含通用 ramdisk | Built-In 修改内核；没有 `init_boot` 时 LKM 修改这里的 ramdisk |
 | `init_boot` | 部分新设备的独立通用 ramdisk | 有它且 KMI 不是 `android12-*` 时，LKM 通常修改这里 |

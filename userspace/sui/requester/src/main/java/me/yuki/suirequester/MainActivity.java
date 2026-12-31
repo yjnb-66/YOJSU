@@ -6,7 +6,7 @@ import android.util.Log;
 
 import rikka.shizuku.Shizuku;
 
-/** Asks Sui for a Shizuku permission so the FinaSU manager host can be exercised for real. */
+/** Asks Sui for a Shizuku permission so the YOJSU manager host can be exercised for real. */
 public class MainActivity extends Activity {
     private static final String TAG = "SuiRequester";
 

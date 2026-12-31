@@ -34,7 +34,7 @@ When counts are unavailable, a placeholder is shown and no navigation happens. T
 
 ## System Info and Support Card
 
-The SUSFS row opens the management page; the support card opens the FinaSU website, Patreon, the KernelSU documentation or a custom HTTP(S) link depending on its mode.
+The SUSFS row opens the management page; the support card opens the YOJSU website, Patreon, the KernelSU documentation or a custom HTTP(S) link depending on its mode.
 
 Page transitions, back gestures and press feedback are decided by Material 3 Expressive and the system. Themes have no standalone animation scripts or duration fields.
 

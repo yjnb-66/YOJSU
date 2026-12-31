@@ -1,6 +1,6 @@
 ---
 title: Introduction
-description: What FinaSU is, its core features and where to start
+description: What YOJSU is, its core features and where to start
 createTime: 2026/10/24 00:00:00
 permalink: /en/guide/intro/
 copyright:
@@ -10,11 +10,11 @@ copyright:
     name: LyraVoid
 ---
 
-**Welcome to FinaSU!**
+**Welcome to YOJSU!**
 
-==FinaSU== is a kernel-level ROOT manager built on [KernelSU](https://github.com/tiann/KernelSU). It keeps kernel-side authorization, App Profile and the module system, and brings the common engines, themes and day-to-day management into one interface.
+==YOJSU== is a kernel-level ROOT manager built on [KernelSU](https://github.com/tiann/KernelSU). It keeps kernel-side authorization, App Profile and the module system, and brings the common engines, themes and day-to-day management into one interface.
 
-FinaSU does not require every user to accept the same interface. Whether you prefer a minimal layout or dynamic backgrounds, or need Zygisk, Sui, module mounting and system-level management, you can configure all of it in the same Manager.
+YOJSU does not require every user to accept the same interface. Whether you prefer a minimal layout or dynamic backgrounds, or need Zygisk, Sui, module mounting and system-level management, you can configure all of it in the same Manager.
 
 ## Runtime Structure
 
@@ -22,7 +22,7 @@ The Manager handles operation, `ksud` handles userspace execution, and the kerne
 
 ```mermaid
 flowchart LR
-    A["FinaSU Manager"] --> B["ksud"]
+    A["YOJSU Manager"] --> B["ksud"]
     B --> C["Kernel driver"]
     B --> D["Folk Mount / FolkZygisk / Sui / NoMount"]
     C --> E["Root authorization / App Profile"]
@@ -39,8 +39,8 @@ flowchart LR
   </Card>
   <Card title="Built-in Capabilities" icon="ri:apps-2-line">
     <ul>
-      <li>Folk Mount, FolkZygisk, Sui and NoMount ship with FinaSU and are managed by <code>ksud</code>.</li>
-      <li>Sui depends on Zygisk; compatible external providers also work, but FinaSU cannot verify their injection result.</li>
+      <li>Folk Mount, FolkZygisk, Sui and NoMount ship with YOJSU and are managed by <code>ksud</code>.</li>
+      <li>Sui depends on Zygisk; compatible external providers also work, but YOJSU cannot verify their injection result.</li>
     </ul>
   </Card>
   <Card title="Highly Customizable" icon="ri:palette-line">
@@ -59,11 +59,11 @@ flowchart LR
 
 If you could give the project a star, that would be a great encouragement.
 
-<RepoCard repo="LyraVoid/FinaSU" />
+<RepoCard repo="yjnb-66/YOJSU" />
 
 ::: tip
-If you want to talk about FinaSU, join:
+If you want to talk about YOJSU, join:
 
-- Telegram: [FinaSU](https://t.me/FinaSU)
+- Telegram: [YOJSU](https://t.me/YOJSU)
 
 :::

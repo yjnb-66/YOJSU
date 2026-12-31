@@ -21,7 +21,7 @@ copyright:
 ```mermaid
 sequenceDiagram
     participant App as 目标应用
-    participant Kernel as FinaSU 内核
+    participant Kernel as YOJSU 内核
     participant Policy as UID / Profile
     participant Ksud as /data/adb/ksud
     participant Manager as 管理器
@@ -30,7 +30,7 @@ sequenceDiagram
     App->>Kernel: 执行 /system/bin/su
     Kernel->>Policy: 检查调用 UID 与 Shell 来源
     alt UID 已允许
-        Kernel->>Ksud: 转入 FinaSU Root 路径
+        Kernel->>Ksud: 转入 YOJSU Root 路径
         Ksud->>Shell: 应用 Root Profile 并执行 shell
     else UID 未允许
         Kernel-->>App: 按原路径继续或不提供 Root
@@ -39,7 +39,7 @@ sequenceDiagram
     Kernel-->>Manager: 返回当前授权和事件
 ```
 
-管理器负责管理授权与策略，但传统 `su` 是否能进入 FinaSU 路径，首先由内核根据当前 UID、allowlist、Shell 来源和 Profile 判断。不要把“内核通知管理器弹窗”当作唯一工作模型。
+管理器负责管理授权与策略，但传统 `su` 是否能进入 YOJSU 路径，首先由内核根据当前 UID、allowlist、Shell 来源和 Profile 判断。不要把“内核通知管理器弹窗”当作唯一工作模型。
 
 ::: important 没有弹窗也可能是正常结果
 
@@ -164,12 +164,12 @@ Sui 是 Shizuku API 兼容后端，不是传统 `su` 授权弹窗的别名。应
 
 如果应用明确使用 Sui：
 
-1. 检查 FinaSU 驱动是否可用；
+1. 检查 YOJSU 驱动是否可用；
 2. 检查本次启动是否有实际可用的 Zygisk 提供者；
 3. 检查 Sui 服务状态和目标应用权限；
 4. 再检查传统 SU 日志。
 
-详细状态见[Sui](/builtin/sui/)。外部兼容 Zygisk 提供者可以运行 Sui，但 FinaSU 无法验证该外部提供者的注入结果。
+详细状态见[Sui](/builtin/sui/)。外部兼容 Zygisk 提供者可以运行 Sui，但 YOJSU 无法验证该外部提供者的注入结果。
 
 ## 推荐排查顺序
 

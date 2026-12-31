@@ -1,6 +1,6 @@
 ---
 title: Sui Service
-description: Complete usage, permission, lifecycle and troubleshooting guide for the built-in FinaSU Shizuku API backend
+description: Complete usage, permission, lifecycle and troubleshooting guide for the built-in YOJSU Shizuku API backend
 createTime: 2026/10/24 00:00:00
 permalink: /en/builtin/sui/
 copyright:
@@ -14,17 +14,17 @@ copyright:
 
 <Badge text="Major Feature" type="danger" /> <Badge text="Requires Zygisk" type="warning" />
 
-==Sui== is the Shizuku API backend built into FinaSU. It lets apps that already support the Shizuku API obtain a managed **root** or **shell** execution identity, so users no longer need to install the Shizuku manager separately.
+==Sui== is the Shizuku API backend built into YOJSU. It lets apps that already support the Shizuku API obtain a managed **root** or **shell** execution identity, so users no longer need to install the Shizuku manager separately.
 
 ::: tip No Need to Install Shizuku Itself
 
-FinaSU already packages the Sui server, daemons and permission management entry into the current release flow. Compatible apps connect to Sui and do not need the official Shizuku app running at the same time.
+YOJSU already packages the Sui server, daemons and permission management entry into the current release flow. Compatible apps connect to Sui and do not need the official Shizuku app running at the same time.
 
 :::
 
 ::: warning Sui Is Not Another Kind of Unconditional Root
 
-Sui only provides an interface to apps that explicitly request Shizuku permission. An app does not automatically gain Root because FinaSU is installed on the device; every access is still constrained by the app UID, permission mode, default policy and hiding rules.
+Sui only provides an interface to apps that explicitly request Shizuku permission. An app does not automatically gain Root because YOJSU is installed on the device; every access is still constrained by the app UID, permission mode, default policy and hiding rules.
 
 :::
 
@@ -39,27 +39,27 @@ Sui targets apps that follow the Shizuku API, rather than automatically elevatin
 | Apps compatible with the Shizuku API | Managed system API calls executed through Sui | Does not automatically modify app logic |
 | Root mode | Runs as the root identity recognized by the kernel after the request is approved | Not the same as permanently writing the app into the Root allowlist |
 | Shell mode | Runs as the Android shell identity, with lower privilege than root | Cannot access data that only root can reach |
-| Permission management | Allow, deny, hide or ask per app | Cannot replace FinaSU Superuser authorization |
+| Permission management | Allow, deny, hide or ask per app | Cannot replace YOJSU Superuser authorization |
 | Zygisk integration | Injects the Sui service through a Zygisk provider | Does not coexist with a second Sui instance |
 
 :::
 
 ## Runtime Requirements
 
-Sui depends on the FinaSU driver, a Zygisk provider, the built-in payload and the management channel at the same time. Missing any one of them may show only "disabled", "unavailable" or "state abnormal".
+Sui depends on the YOJSU driver, a Zygisk provider, the built-in payload and the management channel at the same time. Missing any one of them may show only "disabled", "unavailable" or "state abnormal".
 
 :::: field-group
 
-::: field FinaSU Driver
+::: field YOJSU Driver
 @type `required`
 @default `LKM or Built-In`
-The device must already have a working FinaSU Root, and `ksud` must be able to run Sui lifecycle commands.
+The device must already have a working YOJSU Root, and `ksud` must be able to run Sui lifecycle commands.
 :::
 
 ::: field Zygisk
 @type `required`
 @default `Built-in or external provider`
-Sui needs a working Zygisk backend. You can use the built-in [FolkZygisk](/en/builtin/folkzygisk/) or another compatible Zygisk provider, but only one active implementation may remain. With an external provider Sui runs normally; FinaSU simply cannot verify its injection result.
+Sui needs a working Zygisk backend. You can use the built-in [FolkZygisk](/en/builtin/folkzygisk/) or another compatible Zygisk provider, but only one active implementation may remain. With an external provider Sui runs normally; YOJSU simply cannot verify its injection result.
 :::
 
 ::: field Architecture
@@ -70,7 +70,7 @@ Official releases must ship the Sui payload for the corresponding ABI inside `ks
 ::: field Manager Identity
 @type `required`
 @default `Automatic registration`
-Only a trusted FinaSU Manager can read and modify Sui permissions. The Manager registers the package name, UID and signature information after the service starts.
+Only a trusted YOJSU Manager can read and modify Sui permissions. The Manager registers the package name, UID and signature information after the service starts.
 :::
 
 ::: field Notification Permission
@@ -121,12 +121,12 @@ Sui does not run persistently inside the Manager UI. It goes through payload pub
 - Publish the payload
   time=Step 1 type=info
 
-  `ksud sui enable` verifies the hash of the built-in payload files, publishes the contents to the `finasu-sui` module directory, and records that "Sui should be enabled on the next boot".
+  `ksud sui enable` verifies the hash of the built-in payload files, publishes the contents to the `yojsu-sui` module directory, and records that "Sui should be enabled on the next boot".
 
 - Zygisk injection
   time=Step 2 type=tip
 
-  On the next boot, the Zygisk provider injects the Sui code into system processes. With the built-in FolkZygisk, FinaSU can verify the injection state.
+  On the next boot, the Zygisk provider injects the Sui code into system processes. With the built-in FolkZygisk, YOJSU can verify the injection state.
 
 - Start the daemons
   time=Step 3 type=success
@@ -136,7 +136,7 @@ Sui does not run persistently inside the Manager UI. It goes through payload pub
 - Register the Manager
   time=Step 4 type=info
 
-  The root service reads the UID and certificate of the FinaSU Manager and establishes a verified management channel. The permission list and global settings are read and written through that channel.
+  The root service reads the UID and certificate of the YOJSU Manager and establishes a verified management channel. The permission list and global settings are read and written through that channel.
 
 - Accept app requests
   time=Step 5 type=tip
@@ -153,7 +153,7 @@ flowchart LR
     B --> C["Sui system service"]
     C --> D["Root service<br/>UID 0"]
     C --> E["Shell service<br/>UID 2000"]
-    F["FinaSU Manager"] -->|"ksud sui commands"| G["ksud"]
+    F["YOJSU Manager"] -->|"ksud sui commands"| G["ksud"]
     G --> H["Built-in Sui payload"]
     H --> I["Zygisk provider"]
     I --> C
@@ -164,7 +164,7 @@ The two service paths in the diagram are not two separate products. They both se
 
 ## Status Meanings
 
-The Manager's switch means "whether the user wants Sui enabled", while the runtime state is the result of FinaSU checking the payload, Zygisk, daemons and boot marker. When the two disagree, the runtime state wins.
+The Manager's switch means "whether the user wants Sui enabled", while the runtime state is the result of YOJSU checking the payload, Zygisk, daemons and boot marker. When the two disagree, the runtime state wins.
 
 ::: table Sui Status Meanings
 
@@ -173,7 +173,7 @@ The Manager's switch means "whether the user wants Sui enabled", while the runti
 | **Disabled** | Sui is currently not requested to start, or the payload is not installed yet | Turn on the switch and confirm |
 | **Enabled, waiting for reboot to take effect** | The payload is installed, but the current session has not finished injection or boot registration | Reboot the device and check again |
 | **Running** | Using the built-in FolkZygisk, and both injection and the two daemons are confirmed | App permissions can be managed |
-| **Third-party injection, cannot verify** | An external Zygisk provider is working; the Sui service process exists, but FinaSU cannot verify the injection chain | Test the connection in a compatible app; check the external provider's boot log on failure |
+| **Third-party injection, cannot verify** | An external Zygisk provider is working; the Sui service process exists, but YOJSU cannot verify the injection chain | Test the connection in a compatible app; check the external provider's boot log on failure |
 | **Unavailable** | Zygisk is not enabled, the engine is missing, or boot protection or the injection check failed | Check the dependencies and injection reason in the status card |
 | **State abnormal** | A conflicting Sui exists, the payload is damaged, the module is disabled or externally modified | Expand the diagnostics; repair the payload if necessary |
 
@@ -199,7 +199,7 @@ The Manager's switch means "whether the user wants Sui enabled", while the runti
 
 - **Another Sui detected**
 
-  A conflicting directory `/data/adb/modules/zygisk-sui` or its update directory exists on the system. Remove the old Sui, keep only FinaSU's `finasu-sui`, then reboot.
+  A conflicting directory `/data/adb/modules/zygisk-sui` or its update directory exists on the system. Remove the old Sui, keep only YOJSU's `yojsu-sui`, then reboot.
 
 - **Payload missing or too old**
 
@@ -254,7 +254,7 @@ When an app requests permission, the Manager offers four choices:
 
 Closing the authorization window directly only abandons the current request; it does not automatically write a "deny" rule. The next request may still ask again.
 
-If the app makes the request in the background, Android may prevent the Manager from showing the UI directly. After notification permission is granted, FinaSU sends a request notification; without it, the request may still wait inside the Manager, but without a background reminder.
+If the app makes the request in the background, Android may prevent the Manager from showing the UI directly. After notification permission is granted, YOJSU sends a request notification; without it, the request may still wait inside the Manager, but without a background reminder.
 
 ## Permission Management Page
 
@@ -268,7 +268,7 @@ After tapping **Manage Sui permissions** you can use:
 
 ::: warning Hide Sui Is Not General Anti-Detection
 
-Hiding only changes Sui's visibility and service behavior for that app. It does not automatically hide FinaSU Root, modules, mounts or other kernel traces, and it cannot replace a dedicated hiding configuration.
+Hiding only changes Sui's visibility and service behavior for that app. It does not automatically hide YOJSU Root, modules, mounts or other kernel traces, and it cannot replace a dedicated hiding configuration.
 
 :::
 
@@ -334,11 +334,11 @@ Regular users should prefer the Manager. These commands serve to understand Mana
 
 ### Payload Reported as Too Old After an Upgrade
 
-A FinaSU update may carry a new Sui version. When the status card reports "incomplete or too old":
+A YOJSU update may carry a new Sui version. When the status card reports "incomplete or too old":
 
 ::: steps
 
-1. Confirm the FinaSU update is fully installed.
+1. Confirm the YOJSU update is fully installed.
 2. Tap **Repair payload** in the Sui diagnostics area.
 3. Wait for the repair to finish and reboot the device.
 4. Return to the Sui page and confirm the payload version and runtime state.
@@ -351,7 +351,7 @@ Sui's module payload, runtime state, logs and Manager identity are stored separa
 
 ::: file-tree title="Main Sui directories"
 
-- /data/adb/modules/finasu-sui
+- /data/adb/modules/yojsu-sui
   - module.prop  # built-in module information
   - sui.dex
   - sui.apk
@@ -374,13 +374,13 @@ Sui's module payload, runtime state, logs and Manager identity are stored separa
 
 ::: info Why Not Edit `state.json` Directly
 
-`state.json`, `manager.json` and the boot marker are FinaSU internal control data. Manual changes can become inconsistent with the module disable marker, the Sui permission database or the current boot state; use the Manager or the `ksud sui` commands.
+`state.json`, `manager.json` and the boot marker are YOJSU internal control data. Manual changes can become inconsistent with the module disable marker, the Sui permission database or the current boot state; use the Manager or the `ksud sui` commands.
 
 :::
 
 ## Compatible Apps and Developers
 
-Apps that support the Shizuku API do not need to recognize FinaSU. An app only needs to:
+Apps that support the Shizuku API do not need to recognize YOJSU. An app only needs to:
 
 1. Connect to an available Shizuku API Binder.
 2. Check whether its own permission has been granted.
@@ -398,8 +398,8 @@ Every process that needs to access the Shizuku API must complete Sui initializat
 Developer documentation:
 
 - [Shizuku API usage guide](https://github.com/RikkaApps/Shizuku-API)
-- [FinaSU built-in capabilities overview](/en/builtin/)
-- [FinaSU logs and feedback](/en/troubleshoot/logs/)
+- [YOJSU built-in capabilities overview](/en/builtin/)
+- [YOJSU logs and feedback](/en/troubleshoot/logs/)
 
 ## FAQ
 
@@ -408,7 +408,7 @@ Developer documentation:
 Do I still need to install Shizuku?
 
 {.}
-No. FinaSU already includes the Sui server. As long as Sui shows "Running", apps that support the Shizuku API can request permission.
+No. YOJSU already includes the Sui server. As long as Sui shows "Running", apps that support the Shizuku API can request permission.
 
 {User}
 Why can't I use it right after turning on the switch?
@@ -438,14 +438,14 @@ Disabling stops the daemons immediately, but code already injected into the curr
 What should I do when "cannot verify" is shown under a third-party Zygisk provider?
 
 {.}
-It means Sui can see the service process, but FinaSU cannot check the external provider's injection chain. Verify in practice in a compatible app first; if it cannot connect, check the injection and boot logs according to the current Zygisk provider's documentation.
+It means Sui can see the service process, but YOJSU cannot check the external provider's injection chain. Verify in practice in a compatible app first; if it cannot connect, check the injection and boot logs according to the current Zygisk provider's documentation.
 :::
 
 ## Troubleshooting Order
 
 Check in the following order when a problem occurs, instead of modifying system files directly:
 
-1. Confirm the FinaSU driver shows `LKM` or `Built-In`.
+1. Confirm the YOJSU driver shows `LKM` or `Built-In`.
 2. Confirm there is only one Zygisk provider, and that the current backend is not blocked by boot protection.
 3. Check whether the Sui status and diagnostics area reports a missing payload, a conflict or a failed injection.
 4. Repair the payload and reboot.
@@ -455,7 +455,7 @@ Check in the following order when a problem occurs, instead of modifying system 
 
 ::: danger Do Not Install Two Sui at the Same Time
 
-Do not keep both `finasu-sui` and `/data/adb/modules/zygisk-sui`. Duplicate Sui services compete for Binder and permission state, and FinaSU blocks enabling and reports the conflict.
+Do not keep both `yojsu-sui` and `/data/adb/modules/zygisk-sui`. Duplicate Sui services compete for Binder and permission state, and YOJSU blocks enabling and reports the conflict.
 
 :::
 

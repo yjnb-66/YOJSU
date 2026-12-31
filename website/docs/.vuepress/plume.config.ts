@@ -10,8 +10,8 @@ export default defineThemeConfig({
   logo: '/icon.png',
 
   social: [
-    { icon: 'github', link: 'https://github.com/LyraVoid/FinaSU' },
-    { icon: 'telegram', link: 'https://t.me/FinaSU' },
+    { icon: 'github', link: 'https://github.com/yjnb-66/YOJSU' },
+    { icon: 'telegram', link: 'https://t.me/YOJSU' },
   ],
 
   appearance: true,
@@ -20,7 +20,7 @@ export default defineThemeConfig({
     '/': {
       profile: {
         avatar: '/icon.png',
-        name: 'FinaSU',
+        name: 'YOJSU',
         description: '基于内核的 Android Root 方案',
       },
 
@@ -44,7 +44,7 @@ export default defineThemeConfig({
     '/en/': {
       profile: {
         avatar: '/icon.png',
-        name: 'FinaSU',
+        name: 'YOJSU',
         description: 'A kernel-based Root solution for Android',
       },
 
@@ -68,7 +68,7 @@ export default defineThemeConfig({
 
   footer: {
     message: false,
-    copyright: 'Copyright © 2026-present LyraVoid/FinaSU',
+    copyright: 'Copyright © 2026-present yjnb-66/YOJSU',
   },
 
   transition: {

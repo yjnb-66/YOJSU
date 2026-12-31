@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="管理器身份" type="warning" /> <Badge text="高权限" type="danger" />
 
-内核默认只信任构建时指定的 FinaSU 管理器签名。动态管理器允许设备上的另一个管理器 APK 登记自己的签名，并在获得该 UID 的授权后管理同一个 Root 驱动。
+内核默认只信任构建时指定的 YOJSU 管理器签名。动态管理器允许设备上的另一个管理器 APK 登记自己的签名，并在获得该 UID 的授权后管理同一个 Root 驱动。
 
 ::: tip 入口在哪里
 
@@ -28,7 +28,7 @@ copyright:
 
 | 状态 | 含义 | 能否管理驱动 |
 | --- | --- | --- |
-| 默认 FinaSU 签名 | 构建时受信任的管理器身份。 | 可以 |
+| 默认 YOJSU 签名 | 构建时受信任的管理器身份。 | 可以 |
 | 预置管理器候选 | 内核识别该签名，但不会自动授权。超级用户列表显示 `KSU`。 | 切换前不可以 |
 | 已授予动态管理器 | 签名已登记，且当前 UID 在授权表中。列表显示 `DYNAMIC KSU`。 | 可以 |
 
@@ -161,5 +161,5 @@ flowchart TD
 
 - [App Profile](/manager/app-profile/)：Root、非 Root 与动态管理器开关。
 - [设置 → 功能](/setting/function/)：实验性动态管理器选项。
-- [切换到 FinaSU](/guide/switch/kernelsu/)：不同管理器方案之间的迁移。
+- [切换到 YOJSU](/guide/switch/kernelsu/)：不同管理器方案之间的迁移。
 - [`/data/adb` 存储结构](/manager/storage/)：动态管理器文件位置。

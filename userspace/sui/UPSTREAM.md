@@ -1,11 +1,11 @@
 # Sui upstream provenance
 
-This directory is FinaSU's built-in copy of Sui, the Shizuku API implementation
+This directory is YOJSU's built-in copy of Sui, the Shizuku API implementation
 that runs as a Zygisk module. Upstream source, copyright headers and license
 texts are retained.
 
 The backend is Sui upstream; the frontend and the wiring are independently
-maintained by FinaSU.
+maintained by YOJSU.
 
 ## Pinned sources
 
@@ -19,12 +19,12 @@ maintained by FinaSU.
 Thanks to the Sui Contributors and RikkaW for Sui and Shizuku-API. Original
 authors are the Sui Contributors and RikkaW (Shizuku-API). Individual source
 headers carry the upstream notices; no copyright notice has been replaced with
-FinaSU attribution.
+YOJSU attribution.
 
 ## Retained license terms
 
 Sui is GPL-3.0; Shizuku-API is MIT. Both `LICENSE` files are preserved verbatim.
-FinaSU is GPL-3.0, so the combined work is redistributable.
+YOJSU is GPL-3.0, so the combined work is redistributable.
 
 ## Local integration changes
 

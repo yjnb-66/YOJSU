@@ -1,6 +1,6 @@
 ---
 title: 关于
-description: FinaSU 管理器的版本信息与项目入口
+description: YOJSU 管理器的版本信息与项目入口
 createTime: 2026/10/24 00:00:00
 permalink: /setting/about/
 copyright:
@@ -43,5 +43,5 @@ copyright:
 
 ## 项目入口
 
-- [GitHub](https://github.com/LyraVoid/FinaSU)
-- [Telegram](https://t.me/FinaSU)
+- [GitHub](https://github.com/yjnb-66/YOJSU)
+- [Telegram](https://t.me/YOJSU)

@@ -33,7 +33,7 @@ The SUSFS row opens the management page when detected. Other rows only show fact
 
 ## Animation Boundaries
 
-Dashboard uses Material 3 Expressive press, shape and page transitions, plus system predictive back. FinaSU has no Dashboard-specific animation engine, duration or easing fields.
+Dashboard uses Material 3 Expressive press, shape and page transitions, plus system predictive back. YOJSU has no Dashboard-specific animation engine, duration or easing fields.
 
 ## Related Pages
 

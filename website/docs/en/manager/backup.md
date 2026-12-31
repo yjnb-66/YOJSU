@@ -36,7 +36,7 @@ Local backups are saved through the public Android Download directory:
 
 ```file-tree title="Local backup layout"
 Download/
-└── FinaSU/
+└── YOJSU/
     ├── modules/
     │   └── <module-id>/
     │       ├── <module>-installer-...zip
@@ -179,7 +179,7 @@ flowchart TD
 
 Deleting removes the selected backup files and their metadata sidecars:
 
-- local files are deleted from `Download/FinaSU/`;
+- local files are deleted from `Download/YOJSU/`;
 - WebDAV files are deleted from the remote directory;
 - deletion usually cannot be undone;
 - do not delete remote files you do not recognize, especially in a shared directory.

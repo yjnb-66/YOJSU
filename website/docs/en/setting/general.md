@@ -1,6 +1,6 @@
 ---
 title: General Settings
-description: Updates, automatic safe mode, App Profile templates and language in FinaSU Settings
+description: Updates, automatic safe mode, App Profile templates and language in YOJSU Settings
 createTime: 2026/10/24 00:00:00
 permalink: /en/setting/general/
 copyright:
@@ -24,7 +24,7 @@ Open the Manager → Settings → tap **General** in the first row.
 
 ## Check for Updates
 
-**Check for updates** controls whether the Manager checks for a new FinaSU version automatically after startup.
+**Check for updates** controls whether the Manager checks for a new YOJSU version automatically after startup.
 
 - When on: the Manager requests release information while refreshing the home screen, and shows an available update entry when a newer version exists.
 - When an update exists, tapping the update card opens a dialog with the release notes and offers **Update in app** and **Open in browser**.
@@ -36,7 +36,7 @@ Open the Manager → Settings → tap **General** in the first row.
 
 The Manager APK only replaces the interface and the bundled resources. LKM, Built-In and Jailbreak mode update the driver in different ways; updating only the APK never replaces a driver that is already loaded or already built into the kernel.
 
-See [Updating FinaSU](/en/guide/update/) for the complete steps.
+See [Updating YOJSU](/en/guide/update/) for the complete steps.
 
 :::
 
@@ -54,7 +54,7 @@ Updating the LKM needs a reboot before Root runs on the new driver.
 
 **Check for module updates** decides whether the Manager checks enabled modules for new versions using module repository metadata.
 
-- It checks regular modules, not the FinaSU Manager itself; disabled modules are not part of this check.
+- It checks regular modules, not the YOJSU Manager itself; disabled modules are not part of this check.
 - No update notice may appear when the module author did not provide a reliable version number, the repository information is incomplete, or the module is not in a known repository.
 - After seeing an update, read the module release notes and compatibility range before installing it.
 
@@ -210,7 +210,7 @@ For how app-level Root authorization relates to templates, see [App Profile](/en
 
 ## Language
 
-**Language** only changes the language used by the FinaSU Manager interface.
+**Language** only changes the language used by the YOJSU Manager interface.
 
 ::: tip Takes effect immediately after switching
 
@@ -279,7 +279,7 @@ Module script output, kernel logs and `ksud` text are normally in English. Switc
 
 ## Related Pages
 
-- [Updating FinaSU](/en/guide/update/)
+- [Updating YOJSU](/en/guide/update/)
 - [App Profile](/en/manager/app-profile/)
 - [Module Repository](/en/manager/module-store/)
 - [Device Storage Layout](/en/manager/storage/)

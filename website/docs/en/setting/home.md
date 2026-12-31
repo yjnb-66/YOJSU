@@ -1,6 +1,6 @@
 ---
 title: Home & Layout
-description: FinaSU home layouts, bottom card, top bar title and information visibility
+description: YOJSU home layouts, bottom card, top bar title and information visibility
 createTime: 2026/10/24 00:00:00
 permalink: /en/setting/home/
 copyright:
@@ -77,19 +77,19 @@ The bottom card sits after the home screen content and is a tappable shortcut in
 
 | Mode | Actual content | What a tap does |
 | --- | --- | --- |
-| **Learn about FinaSU** (default) | The "Learn about FinaSU" title and the "Learn about FinaSU features and modules" description | Opens the FinaSU website in an external browser |
+| **Learn about YOJSU** (default) | The "Learn about YOJSU" title and the "Learn about YOJSU features and modules" description | Opens the YOJSU website in an external browser |
 | **Support development and KernelSU** | First line "Support development", second line "Learn about KernelSU" | Opens the donation page and the KernelSU guide respectively |
 | **Hidden** | No card is drawn at all | None |
 | **Custom** | The title, subtitle and link you fill in yourself | Opens the HTTP(S) link you entered |
 
 :::
 
-### Learn about FinaSU
+### Learn about YOJSU
 
 This is the default mode and has only one line:
 
-- Title: Learn about FinaSU.
-- Subtitle: Learn about FinaSU features and modules.
+- Title: Learn about YOJSU.
+- Subtitle: Learn about YOJSU features and modules.
 - Tap: opens `https://fina.mysqil.com/`.
 
 Keep this mode when you are not sure what to choose.
@@ -120,7 +120,7 @@ This opens external web pages. Without a browser, without network access, or whe
 
 After you select "Hidden", the home screen draws no bottom card and shows no blank placeholder either.
 
-Hiding only affects the current display. If you switch back to "Learn about FinaSU" or "Custom" later, custom content saved earlier is still kept.
+Hiding only affects the current display. If you switch back to "Learn about YOJSU" or "Custom" later, custom content saved earlier is still kept.
 
 ### Custom
 
@@ -232,7 +232,7 @@ The "Wallpaper gallery" on the settings home screen can:
 
 - Filter by phone, tablet or foldable device.
 - Switch between masonry or stacked presentation.
-- Preview and download wallpapers; on Android 10 and above they are saved to `Pictures/FinaSU`.
+- Preview and download wallpapers; on Android 10 and above they are saved to `Pictures/YOJSU`.
 
 ::: warning Downloading is not applying
 

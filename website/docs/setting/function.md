@@ -26,7 +26,7 @@ copyright:
 
 ```mermaid
 flowchart TD
-    A["FinaSU 内核驱动"] --> B["Root / App Profile"]
+    A["YOJSU 内核驱动"] --> B["Root / App Profile"]
     A --> C["Folk Mount 选择挂载后端"]
     C --> D["Built-in Magic Mount"]
     C --> E["Metamodule"]
@@ -127,7 +127,7 @@ flowchart TD
 
 ## FolkZygisk
 
-FolkZygisk 是 FinaSU 驱动的 Zygisk 后端，用于向 Android 应用进程注入 Zygisk 模块。
+FolkZygisk 是 YOJSU 驱动的 Zygisk 后端，用于向 Android 应用进程注入 Zygisk 模块。
 
 状态行可能显示：
 
@@ -151,9 +151,9 @@ FolkZygisk 是 FinaSU 驱动的 Zygisk 后端，用于向 Android 应用进程�
 
 <Badge text="依赖 Zygisk 后端" type="warning" />
 
-Sui 是 FinaSU 内置的 Shizuku API 后端。Sui 本身不是 Zygisk 提供者，==它必须依赖可用的 Zygisk 后端才能运行==。可以使用内置 FolkZygisk，也可以使用外部兼容的 Zygisk 提供者；两者都能作为 Sui 的后端。
+Sui 是 YOJSU 内置的 Shizuku API 后端。Sui 本身不是 Zygisk 提供者，==它必须依赖可用的 Zygisk 后端才能运行==。可以使用内置 FolkZygisk，也可以使用外部兼容的 Zygisk 提供者；两者都能作为 Sui 的后端。
 
-外部提供者与内置提供者的实际差异是：==Sui 可以运行，但 FinaSU 无法验证该外部提供者的注入结果==。因此状态可能显示为“外部提供者已启用，但注入未验证”，这不等于 Sui 一定不可用。
+外部提供者与内置提供者的实际差异是：==Sui 可以运行，但 YOJSU 无法验证该外部提供者的注入结果==。因此状态可能显示为“外部提供者已启用，但注入未验证”，这不等于 Sui 一定不可用。
 
 功能页负责：
 
@@ -349,7 +349,7 @@ FolkZygisk 显示已开启，为什么 Sui 还不能用？
 外部 Zygisk 提供者能用 Sui 吗？
 
 {.}
-可以。Sui 依赖可用的 Zygisk 后端，内置 FolkZygisk 和外部兼容提供者都可以。区别只是 FinaSU 无法验证外部提供者的注入结果。
+可以。Sui 依赖可用的 Zygisk 后端，内置 FolkZygisk 和外部兼容提供者都可以。区别只是 YOJSU 无法验证外部提供者的注入结果。
 
 {用户}
 切换到 NoMount 后为什么应用都能看到模块？

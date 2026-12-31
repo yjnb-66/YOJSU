@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="Separate extension" type="tip" /> <Badge text="Inherits Root identity" type="danger" />
 
-FinaSU Lua plugins run on a built-in Lua interpreter and live in `/data/adb/plugins/<id>/`. A plugin can react to boot stages, provide manual actions, declare configuration, or run repeatedly as a resident callback.
+YOJSU Lua plugins run on a built-in Lua interpreter and live in `/data/adb/plugins/<id>/`. A plugin can react to boot stages, provide manual actions, declare configuration, or run repeatedly as a resident callback.
 
 ::: tip How to get there
 

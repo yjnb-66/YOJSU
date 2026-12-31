@@ -1,7 +1,7 @@
 ---
 title: 自定义字体
 icon: material-symbols:font-download-outline
-description: FinaSU 字体模式、文件格式、字体主题资源与缺字回退
+description: YOJSU 字体模式、文件格式、字体主题资源与缺字回退
 createTime: 2026/10/24 00:00:00
 permalink: /theme/global/font/
 copyright:
@@ -15,7 +15,7 @@ copyright:
 
 <Badge text="只改管理器" type="tip" /> <Badge text="TTF / OTF" type="info" /> <Badge text="缺字会回退" type="warning" />
 
-FinaSU 支持软件默认、系统默认和自定义字体三种模式。字体只影响管理模式器的 Compose 界面，不替换 Android 系统字体，也不影响其他应用或 Root 命令的输出。
+YOJSU 支持软件默认、系统默认和自定义字体三种模式。字体只影响管理模式器的 Compose 界面，不替换 Android 系统字体，也不影响其他应用或 Root 命令的输出。
 
 ## 三种模式
 
@@ -60,7 +60,7 @@ font.otf
 - 主题自定义标题中的文字；
 - 目标语言需要的扩展字形。
 
-如果字体没有完整 CJK 覆盖，FinaSU 不会生成缺失字形，也不会把其他字体合并进去。
+如果字体没有完整 CJK 覆盖，YOJSU 不会生成缺失字形，也不会把其他字体合并进去。
 
 ## 主题字段
 
@@ -95,7 +95,7 @@ font.otf
 ::::
 
 :::: collapse 导入字体后文件管理器中的原文件消失
-FinaSU 复制的是独立私有副本，删除原文件不应影响已保存字体。若原文件被其他工具删除，恢复原文件或重新选择。
+YOJSU 复制的是独立私有副本，删除原文件不应影响已保存字体。若原文件被其他工具删除，恢复原文件或重新选择。
 ::::
 
 :::: collapse 主题字体没有加载

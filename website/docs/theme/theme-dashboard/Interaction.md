@@ -33,7 +33,7 @@ SUSFS 行检测到时可打开管理页。其他行只显示事实，点击背�
 
 ## 动画边界
 
-Dashboard 使用 Material 3 Expressive 的按压、形状与页面过渡，以及系统预测性返回。FinaSU 没有 Dashboard 专属动画引擎、时长或缓动字段。
+Dashboard 使用 Material 3 Expressive 的按压、形状与页面过渡，以及系统预测性返回。YOJSU 没有 Dashboard 专属动画引擎、时长或缓动字段。
 
 ## 相关页面
 

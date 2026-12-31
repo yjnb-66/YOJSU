@@ -88,7 +88,7 @@ public class SuiService extends Service<SuiUserServiceManager, SuiClientManager,
         @Override
         public void run() {
             if (shellMode) return;
-            if (!java.util.Arrays.equals(managerIdentity, FinasuManagerGate.snapshot())) {
+            if (!java.util.Arrays.equals(managerIdentity, YojsuManagerGate.snapshot())) {
                 syncUidsToSystemServer();
             }
             mainHandler.postDelayed(this, 2000);
@@ -783,9 +783,9 @@ public class SuiService extends Service<SuiUserServiceManager, SuiClientManager,
     private boolean syncUidsToSystemServer() {
         if (shellMode) return false;
         synchronized (uidSyncLock) {
-            String[] identity = FinasuManagerGate.snapshot();
+            String[] identity = YojsuManagerGate.snapshot();
             int oldUid = Integer.parseInt(managerIdentity[1]);
-            if (oldUid < 0) oldUid = FinasuManagerGate.previousUid();
+            if (oldUid < 0) oldUid = YojsuManagerGate.previousUid();
             if (oldUid >= 0 && !managerIdentity[1].equals(identity[1])) {
                 SuiConfig.PackageEntry entry = configManager.findExplicit(oldUid);
                 if (entry != null && (entry.flags & SuiConfig.FLAG_ALLOWED) != 0) {
@@ -1115,7 +1115,7 @@ public class SuiService extends Service<SuiUserServiceManager, SuiClientManager,
     public boolean checkCallerManagerPermission(String func, int callingUid, int callingPid) {
         return callingUid == settingsUid
                 || callingUid == systemUiUid
-                || FinasuManagerGate.accepts(callingUid);
+                || YojsuManagerGate.accepts(callingUid);
     }
 
     @Override
@@ -1164,7 +1164,7 @@ public class SuiService extends Service<SuiUserServiceManager, SuiClientManager,
         }
 
         isManager = systemUiPackageName.equals(requestPackageName)
-                || FinasuManagerGate.isManagerPackage(requestPackageName);
+                || YojsuManagerGate.isManagerPackage(requestPackageName);
         isSettings = settingsPackageName.equals(requestPackageName);
 
         if (isManager) {
@@ -1293,7 +1293,7 @@ public class SuiService extends Service<SuiUserServiceManager, SuiClientManager,
     @Override
     public void dispatchPermissionConfirmationResult(int requestUid, int requestPid, int requestCode, Bundle data) {
         int callingUid = Binder.getCallingUid();
-        if (callingUid != systemUiUid && !FinasuManagerGate.accepts(callingUid)) {
+        if (callingUid != systemUiUid && !YojsuManagerGate.accepts(callingUid)) {
             LOGGER.w(
                     "dispatchPermissionConfirmationResult is allowed to be called only from the manager (callingUid=%d, systemUiUid=%d)",
                     callingUid, systemUiUid);
@@ -1325,7 +1325,7 @@ public class SuiService extends Service<SuiUserServiceManager, SuiClientManager,
                 && callingUid != systemUiUid
                 && callingUid != settingsUid
                 && callingUid != 1000
-                && !FinasuManagerGate.accepts(callingUid)) {
+                && !YojsuManagerGate.accepts(callingUid)) {
             return 0;
         }
         SuiConfig.PackageEntry entry = configManager.find(uid);
@@ -1722,7 +1722,7 @@ public class SuiService extends Service<SuiUserServiceManager, SuiClientManager,
 
     @Override
     public int[] getHiddenUids() {
-        if (Binder.getCallingUid() != 1000 && !FinasuManagerGate.accepts(Binder.getCallingUid())) {
+        if (Binder.getCallingUid() != 1000 && !YojsuManagerGate.accepts(Binder.getCallingUid())) {
             throw new SecurityException();
         }
         return configManager.getHiddenUids();

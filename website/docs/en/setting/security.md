@@ -28,7 +28,7 @@ Open Manager → Settings → tap the second entry in the second row, **Security
 
 | Feature | What it does | Risk |
 | --- | --- | --- |
-| **Hide SELinux modifications** | Reduces the chance that apps detect FinaSU's changes to SELinux policy | May need a reboot; not universal hiding |
+| **Hide SELinux modifications** | Reduces the chance that apps detect YOJSU's changes to SELinux policy | May need a reboot; not universal hiding |
 | **SELinux mode** | Shows the current mode and switches between Enforcing and Permissive | Permissive lowers whole-device protection |
 | **ADB Root** | Runs `adbd` as Root so an ADB Shell gets high privileges directly | Exposes the debug entry |
 | **Restrict Shell Root to ADB only** | Stops an ordinary app from becoming shell and then gaining Root | May affect Shell workflows that do not use ADB |
@@ -37,7 +37,7 @@ Open Manager → Settings → tap the second entry in the second row, **Security
 
 ## Hide SELinux Modifications
 
-SELinux is Android's mandatory access control mechanism. FinaSU can load additional policy for root and module features. This switch reduces how much of those changes apps can observe.
+SELinux is Android's mandatory access control mechanism. YOJSU can load additional policy for root and module features. This switch reduces how much of those changes apps can observe.
 
 How to use it:
 
@@ -56,7 +56,7 @@ This feature targets SELinux modification detection only. Apps may still detect 
 
 :::
 
-If the switch shows **Unsupported**, the current FinaSU kernel does not provide the feature. Detecting SUSFS alone does not make this switch available. A **Forced** or **Managed** switch is controlled by the boot configuration or a module.
+If the switch shows **Unsupported**, the current YOJSU kernel does not provide the feature. Detecting SUSFS alone does not make this switch available. A **Forced** or **Managed** switch is controlled by the boot configuration or a module.
 
 ## SELinux Mode
 
@@ -109,9 +109,9 @@ Once on, anyone who can connect over ADB gets stronger capabilities. Do not leav
 
 If the computer still shows an ordinary Shell, replug the USB cable, restart the ADB service, or disconnect and reconnect. Vendors differ in their restrictions on `adbd` and debug authorization.
 
-## FinaSU Hide
+## YOJSU Hide
 
-FinaSU Hide changes selected bootloader-state properties to locked values during `post-fs-data`, so checks that read system properties directly see a locked state. Turning it on applies the change immediately and keeps it across later boots.
+YOJSU Hide changes selected bootloader-state properties to locked values during `post-fs-data`, so checks that read system properties directly see a locked state. Turning it on applies the change immediately and keeps it across later boots.
 
 Only properties that already exist are covered: `ro.boot.vbmeta.device_state`, `ro.boot.verifiedbootstate`, `ro.boot.flash.locked`, `ro.boot.veritymode`, `vendor.boot.vbmeta.device_state`, `vendor.boot.verifiedbootstate`, `ro.boot.warranty_bit`, `ro.warranty_bit`, `ro.vendor.boot.warranty_bit`, `ro.vendor.warranty_bit`, `ro.secureboot.lockstate`, `ro.boot.realmebootstate`, `ro.boot.realme.lockstate`, `ro.debuggable`, `ro.adb.secure` and `ro.secure`. `service.adb.root` is deleted only when present; missing properties are never created.
 
@@ -119,7 +119,7 @@ Turning the switch off only stops future overrides; properties changed during th
 
 ::: warning Capability boundaries
 
-FinaSU Hide does not solve Play Integrity, keybox or hardware integrity attestation. It does not modify `/proc/bootconfig` or `/proc/cmdline`; use SUSFS cmdline/bootconfig spoofing when those detection surfaces also need to be consistent. It also does not hide USB debugging, wireless debugging or the root identity of `adbd` while ADB Root is active.
+YOJSU Hide does not solve Play Integrity, keybox or hardware integrity attestation. It does not modify `/proc/bootconfig` or `/proc/cmdline`; use SUSFS cmdline/bootconfig spoofing when those detection surfaces also need to be consistent. It also does not hide USB debugging, wireless debugging or the root identity of `adbd` while ADB Root is active.
 
 :::
 

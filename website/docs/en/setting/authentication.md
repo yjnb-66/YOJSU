@@ -1,6 +1,6 @@
 ---
 title: Verification
-description: FinaSU Manager app lock, PIN, pattern and protection for sensitive operations
+description: YOJSU Manager app lock, PIN, pattern and protection for sensitive operations
 createTime: 2026/10/24 00:00:00
 permalink: /en/setting/authentication/
 copyright:
@@ -24,7 +24,7 @@ Open Manager → Settings → tap the third entry in the second row, **Verificat
 
 ## What It Protects
 
-Verification protects only sensitive entries and operations inside FinaSU Manager. It does not:
+Verification protects only sensitive entries and operations inside YOJSU Manager. It does not:
 
 - Replace the device lock screen.
 - Stop other Root apps from running commands.

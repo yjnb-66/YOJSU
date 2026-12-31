@@ -81,7 +81,7 @@ Appears only when the Manager detects more than one Android user. When enabled, 
 
 ::: warning System apps are not ordinary apps
 
-System and special UIDs have more complex permission boundaries. Grant Root only when you know exactly who the caller is and what it is for. FinaSU also rejects ordinary Root grants for certain system UIDs.
+System and special UIDs have more complex permission boundaries. Grant Root only when you know exactly who the caller is and what it is for. YOJSU also rejects ordinary Root grants for certain system UIDs.
 
 :::
 

@@ -1,6 +1,6 @@
 ---
 title: Become a Theme Developer
-description: Creating, fields, resources, compatibility and verification workflow for FinaSU .fpt themes
+description: Creating, fields, resources, compatibility and verification workflow for YOJSU .fpt themes
 createTime: 2026/10/24 00:00:00
 permalink: /en/theme/theme-dev/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="Start from an export" type="tip" /> <Badge text="Flat resource package" type="warning" /> <Badge text="No signature protection" type="danger" />
 
-The most reliable way to develop a FinaSU theme is not to guess fields from an empty JSON file, but to configure a working appearance in the Manager first, export the `.fpt`, and then modify the known fields and resources. The Manager export flow writes the structure, resource extensions and compatibility keys that the current version actually supports.
+The most reliable way to develop a YOJSU theme is not to guess fields from an empty JSON file, but to configure a working appearance in the Manager first, export the `.fpt`, and then modify the known fields and resources. The Manager export flow writes the structure, resource extensions and compatibility keys that the current version actually supports.
 
 ==The subject of theme development is display resources and preference fields, not an executable module.== Do not put scripts, path traversal, arbitrary web content or root configuration into a theme package.
 
@@ -79,7 +79,7 @@ An entry name cannot contain `/`, `\` or NUL; cannot be empty; cannot repeat; an
   "meta_type": "phone",
   "meta_version": "1.0.0",
   "meta_author": "Example Author",
-  "meta_description": "A FinaSU manager theme."
+  "meta_description": "A YOJSU manager theme."
 }
 ```
 
@@ -95,7 +95,7 @@ An entry name cannot contain `/`, `\` or NUL; cannot be empty; cannot repeat; an
 
 ::::
 
-The export dialog requires a non-empty name and lets you choose phone or tablet. The file name has characters unsuitable for a file name removed and is written to `Download/FinaSU/Themes/<name>.fpt`.
+The export dialog requires a non-empty name and lets you choose phone or tablet. The file name has characters unsuitable for a file name removed and is written to `Download/YOJSU/Themes/<name>.fpt`.
 
 ## Common Fields
 
@@ -106,7 +106,7 @@ The export dialog requires a non-empty name and lets you choose phone or tablet.
 ```json
 {
   "customColor": "indigo",
-  "finasu_keyColor": -12345678,
+  "yojsu_keyColor": -12345678,
   "nightModeEnabled": true,
   "nightModeFollowSys": true,
   "useSystemDynamicColor": false,
@@ -149,7 +149,7 @@ The export dialog requires a non-empty name and lets you choose phone or tablet.
   "titleImageDim": 0.1,
   "titleImageOffsetX": 0.0,
   "titleTextMode": "custom",
-  "titleCustomText": "FinaSU",
+  "titleCustomText": "YOJSU",
   "fontMode": "custom",
   "isFontEnabled": true
 }
@@ -272,14 +272,14 @@ The importer handles the following errors and lists recoverable issues as warnin
 
 ## Starting from a FolkPatch Theme
 
-FinaSU accepts the container and historical fields commonly used in the FolkPatch ecosystem, but compatibility is not item-by-item equivalence:
+YOJSU accepts the container and historical fields commonly used in the FolkPatch ecosystem, but compatibility is not item-by-item equivalence:
 
-- import into each of the five FinaSU layouts first and check whether historical surface keys still point at the correct card;
+- import into each of the five YOJSU layouts first and check whether historical surface keys still point at the correct card;
 - check whether `default`/`sign` layouts should be interpreted as CircleUI;
-- check whether color tokens map to the 20 compatible color values in FinaSU;
+- check whether color tokens map to the 20 compatible color values in YOJSU;
 - check whether disabled states, image-presence flags and feature-enable flags agree;
-- check whether FinaSU extension fields still exist after another implementation saves the theme;
-- export the theme from FinaSU and import it again to confirm no resources were lost.
+- check whether YOJSU extension fields still exist after another implementation saves the theme;
+- export the theme from YOJSU and import it again to confirm no resources were lost.
 
 Passing a theme through another platform may change or lose extension semantics, so do not claim "fully lossless interoperability between the two sides" when publishing.
 
@@ -320,7 +320,7 @@ The repository documentation does not define automatic submission, manual store 
 When sharing, providing the following together is recommended:
 
 - theme name, author, version and the supported phone or tablet type;
-- the supported FinaSU version range;
+- the supported YOJSU version range;
 - which layouts, fonts and media resources are used;
 - a preview image and the original `.fpt`;
 - known limits, such as Focus only, no tablet adaptation, or a dependency on large fonts.

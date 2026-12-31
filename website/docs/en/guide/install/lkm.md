@@ -1,6 +1,6 @@
 ---
 title: LKM
-description: Full flow for installing FinaSU with a loadable kernel module, including partition choice and troubleshooting
+description: Full flow for installing YOJSU with a loadable kernel module, including partition choice and troubleshooting
 createTime: 2026/10/24 00:00:00
 permalink: /en/guide/install/lkm/
 copyright:
@@ -18,7 +18,7 @@ LKM does not replace the Linux kernel. The patch process unpacks the boot image,
 
 ::: tip Already Rooted?
 
-If the device is already rooted by Magisk, KernelSU or one of its forks, or by APatch/KernelPatch, do not stack FinaSU on top of the old boot image. Read the matching switching guide first:
+If the device is already rooted by Magisk, KernelSU or one of its forks, or by APatch/KernelPatch, do not stack YOJSU on top of the old boot image. Read the matching switching guide first:
 
 - [Switching from Magisk](/en/guide/switch/magisk/)
 - [Switching from KernelSU](/en/guide/switch/kernelsu/)
@@ -38,7 +38,7 @@ flowchart LR
     F --> G["Manager connects and authorizes"]
 ```
 
-The Linux kernel does not change in this chain. FinaSU only modifies the ramdisk so the device loads one extra module early in boot. LKM risk therefore centers on whether the boot image partition, KMI and slot match.
+The Linux kernel does not change in this chain. YOJSU only modifies the ramdisk so the device loads one extra module early in boot. LKM risk therefore centers on whether the boot image partition, KMI and slot match.
 
 ## Confirm the Partition First
 
@@ -91,7 +91,7 @@ The Manager detects the KMI from the device. When you specify it by hand, it mus
 ::: field Old root
 @type `Must be removed`
 @default `None`
-Magisk, KernelSU or its forks, and APatch/KernelPatch cannot share the boot chain with FinaSU.
+Magisk, KernelSU or its forks, and APatch/KernelPatch cannot share the boot chain with YOJSU.
 :::
 
 ::: field Bootloop rescue plan
@@ -135,7 +135,7 @@ For a first install, or for handling a boot image extracted from a complete firm
 
 2. **Choose the patch entry**
 
-   In FinaSU, open **Install & Flash → Select a file and patch** and pick this image.
+   In YOJSU, open **Install & Flash → Select a file and patch** and pick this image.
 
 3. **Confirm the partition**
 
@@ -195,19 +195,19 @@ Use only official firmware or a trusted complete OTA source. After the image dow
 
 ## Direct Install
 
-When the device already has root through another method, you can patch and flash the current slot of the current device directly. This is the most convenient way to upgrade FinaSU, but it still overwrites the boot partition.
+When the device already has root through another method, you can patch and flash the current slot of the current device directly. This is the most convenient way to upgrade YOJSU, but it still overwrites the boot partition.
 
 Before a direct install, turn on "Back up before flashing" and keep an external stock image as well. A Manager backup is a convenience, not a complete bootloop rescue plan.
 
 ::: warning Confirm the Partition Before Installing Over Another Manager
 
-If the old manager's LKM is in `boot`, choose `boot` for FinaSU as well; if the old LKM is in `init_boot`, choose `init_boot`. When unsure, flash back the stock image and patch a file instead of stacking blindly.
+If the old manager's LKM is in `boot`, choose `boot` for YOJSU as well; if the old LKM is in `init_boot`, choose `init_boot`. When unsure, flash back the stock image and patch a file instead of stacking blindly.
 
 :::
 
 ::: danger A Magisk-patched Image Cannot Be Used for Direct Install
 
-FinaSU boot image patching rejects a ramdisk already patched by Magisk. On a device using Magisk, first restore the stock image as described in [Switching from Magisk](/en/guide/switch/magisk/).
+YOJSU boot image patching rejects a ramdisk already patched by Magisk. On a device using Magisk, first restore the stock image as described in [Switching from Magisk](/en/guide/switch/magisk/).
 
 :::
 
@@ -215,7 +215,7 @@ FinaSU boot image patching rejects a ramdisk already patched by Magisk. On a dev
 
 This method only applies at the moment an A/B device has finished an OTA but has not rebooted.
 
-The Manager writes the patch result to the other slot and tries to switch to it on the next reboot, so the new system and FinaSU take effect together. Do not use it for an ordinary reboot, after the system has already switched, or when you cannot confirm the versions in both slots.
+The Manager writes the patch result to the other slot and tries to switch to it on the next reboot, so the new system and YOJSU take effect together. Do not use it for an ordinary reboot, after the system has already switched, or when you cannot confirm the versions in both slots.
 
 If the new slot fails to boot, follow [Bootloop Rescue](/en/guide/rescue-bootloop/) to check the current slot and switch back to the old slot that still boots. Do not switch blindly when the old slot has been overwritten, the OTA has already merged, or you cannot confirm the system version in both slots.
 
@@ -265,7 +265,7 @@ Without a clear reason, use the LKM shipped with the Manager. Before swapping in
 
 2. **Confirm the Manager identity**
 
-   FinaSU should be able to read the version, authorized apps and managed modules. If it shows as not installed, check the partition, KMI and signature.
+   YOJSU should be able to read the version, authorized apps and managed modules. If it shows as not installed, check the partition, KMI and signature.
 
 3. **Test root**
 
@@ -283,7 +283,7 @@ Without a clear reason, use the LKM shipped with the Manager. Before swapping in
 
 ## Updates and OTA
 
-The LKM driver version follows the payload embedded in the APK. After updating the Manager, if the home screen reports a newer bundled LKM, you need to patch and flash the boot image again; updating only the APK does not replace the loaded driver. See [Updating FinaSU](/en/guide/update/) for the full flow.
+The LKM driver version follows the payload embedded in the APK. After updating the Manager, if the home screen reports a newer bundled LKM, you need to patch and flash the boot image again; updating only the APK does not replace the loaded driver. See [Updating YOJSU](/en/guide/update/) for the full flow.
 
 On an A/B device that has finished an OTA but not rebooted, you can choose "Install to the inactive slot". Non-A/B devices must restore the stock image to complete the OTA, then patch the current system's boot image again.
 
@@ -352,7 +352,7 @@ Run only the command for the partition of your current deployment. If you flash 
 
 - **Root disappears after an OTA**
 
-  The system update replaced the boot image. Patch again as described in [Updating FinaSU](/en/guide/update/); on A/B devices, use the inactive slot while the OTA has not yet rebooted.
+  The system update replaced the boot image. Patch again as described in [Updating YOJSU](/en/guide/update/); on A/B devices, use the inactive slot while the OTA has not yet rebooted.
 
 :::
 
@@ -375,7 +375,7 @@ The Manager decides automatically. When the device has `init_boot` and the KMI i
 Can I install directly on a Magisk-patched image?
 
 {.}
-No. FinaSU rejects a ramdisk patched by Magisk. First restore the stock image as described in [Switching from Magisk](/en/guide/switch/magisk/).
+No. YOJSU rejects a ramdisk patched by Magisk. First restore the stock image as described in [Switching from Magisk](/en/guide/switch/magisk/).
 
 {User}
 What does direct install require?
@@ -393,7 +393,7 @@ No. It must match the architecture, KMI, kernel configuration and signature trus
 Why is root still the old version after updating the Manager?
 
 {.}
-Updating the APK does not automatically replace the LKM in the boot image. Patch and flash again as described in [Updating FinaSU](/en/guide/update/).
+Updating the APK does not automatically replace the LKM in the boot image. Patch and flash again as described in [Updating YOJSU](/en/guide/update/).
 :::
 
 ## Related Pages
@@ -404,7 +404,7 @@ Updating the APK does not automatically replace the LKM in the boot image. Patch
 - [Switching from Magisk](/en/guide/switch/magisk/)
 - [Switching from KernelSU](/en/guide/switch/kernelsu/)
 - [Switching from APatch](/en/guide/switch/apatch/)
-- [Updating FinaSU](/en/guide/update/)
+- [Updating YOJSU](/en/guide/update/)
 - [Bootloop Rescue](/en/guide/rescue-bootloop/)
 
 *[LKM]: Loadable Kernel Module

@@ -1,6 +1,6 @@
 ---
 title: 验证
-description: FinaSU 管理器应用锁、PIN、图案与敏感操作保护
+description: YOJSU 管理器应用锁、PIN、图案与敏感操作保护
 createTime: 2026/10/24 00:00:00
 permalink: /setting/authentication/
 copyright:
@@ -24,7 +24,7 @@ copyright:
 
 ## 它保护什么
 
-验证只保护 FinaSU 管理器中的敏感入口和操作。它不会：
+验证只保护 YOJSU 管理器中的敏感入口和操作。它不会：
 
 - 替代设备锁屏。
 - 阻止其他 Root 应用执行命令。

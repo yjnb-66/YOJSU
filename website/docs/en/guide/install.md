@@ -1,6 +1,6 @@
 ---
 title: Installation Options
-description: Entry points for the FinaSU LKM, Built-In and Jailbreak mode installation methods
+description: Entry points for the YOJSU LKM, Built-In and Jailbreak mode installation methods
 createTime: 2026/10/24 00:00:00
 permalink: /en/guide/install/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="Choose a method first" type="warning" /> <Badge text="Do not mix root solutions" type="danger" />
 
-Installing the FinaSU Manager APK is not the same as installing the driver. Persistent root must be written into the boot chain: LKM modifies the ramdisk, Built-In modifies the kernel, and Jailbreak mode loads the driver after the system boots. Pick the right method first, then prepare images and flashing tools.
+Installing the YOJSU Manager APK is not the same as installing the driver. Persistent root must be written into the boot chain: LKM modifies the ramdisk, Built-In modifies the kernel, and Jailbreak mode loads the driver after the system boots. Pick the right method first, then prepare images and flashing tools.
 
 ::: danger Prepare Bootloop Rescue Before You Start
 
@@ -24,7 +24,7 @@ Before you begin, read [Bootloop Rescue](/en/guide/rescue-bootloop/) in full. Ke
 
 ::: tip Already Rooted?
 
-If the device is already rooted by Magisk, KernelSU or one of its forks, or by APatch/KernelPatch, do not stack FinaSU on top of the old boot image. Read the matching switching guide first:
+If the device is already rooted by Magisk, KernelSU or one of its forks, or by APatch/KernelPatch, do not stack YOJSU on top of the old boot image. Read the matching switching guide first:
 
 - [Switching from Magisk](/en/guide/switch/magisk/)
 - [Switching from KernelSU](/en/guide/switch/kernelsu/)
@@ -61,11 +61,11 @@ This page uses "flash back" for restoring a **stock image** to a partition and "
 
 ## Know the Boot Partitions First
 
-At boot, the bootloader loads the boot image first, then starts the Linux kernel and the first userspace program, `init`. FinaSU must step in at a very early stage, so a persistent install writes one image in the boot chain.
+At boot, the bootloader loads the boot image first, then starts the Linux kernel and the first userspace program, `init`. YOJSU must step in at a very early stage, so a persistent install writes one image in the boot chain.
 
 ::: table Boot Partitions
 
-| Partition | Main contents | Relation to FinaSU |
+| Partition | Main contents | Relation to YOJSU |
 | --- | --- | --- |
 | `boot` | Linux kernel; on some devices the generic ramdisk as well | Built-In modifies the kernel; without `init_boot`, LKM modifies the ramdisk here |
 | `init_boot` | A separate generic ramdisk on some newer devices | When it exists and the KMI is not `android12-*`, LKM usually modifies it |

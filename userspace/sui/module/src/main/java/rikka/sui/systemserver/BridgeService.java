@@ -29,7 +29,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import moe.shizuku.server.IShizukuService;
 import rikka.sui.server.SuiConfig;
-import rikka.sui.server.FinasuManagerGate;
+import rikka.sui.server.YojsuManagerGate;
 import rikka.sui.util.BridgeConstants;
 
 public class BridgeService {
@@ -113,8 +113,8 @@ public class BridgeService {
     }
 
     @Nullable public static IBinder getBinderForUid(int uid) {
-        // The FinaSU manager keeps management access whatever the default permission is.
-        if (FinasuManagerGate.accepts(uid)) {
+        // The YOJSU manager keeps management access whatever the default permission is.
+        if (YojsuManagerGate.accepts(uid)) {
             return rootServiceBinder;
         }
         int permissionFlags = Bridge.getPermissionFlags(uid);
@@ -183,7 +183,7 @@ public class BridgeService {
                 int permissionFlags = Bridge.getPermissionFlags(targetUid);
 
                 if (requestedServerUid == null && (permissionFlags & SuiConfig.FLAG_HIDDEN) != 0
-                        && !FinasuManagerGate.accepts(targetUid)) {
+                        && !YojsuManagerGate.accepts(targetUid)) {
                     return false;
                 }
 

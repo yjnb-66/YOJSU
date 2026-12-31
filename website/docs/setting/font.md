@@ -1,6 +1,6 @@
 ---
 title: 字体
-description: FinaSU 管理器字体模式、导入与恢复
+description: YOJSU 管理器字体模式、导入与恢复
 createTime: 2026/10/24 00:00:00
 permalink: /setting/font/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="只改管理器" type="tip" /> <Badge text="失败可恢复" type="warning" />
 
-字体设置只改变 FinaSU 管理器界面的文字，不替换 Android 系统字体，也不改变模块、Root 授权或其他应用。
+字体设置只改变 YOJSU 管理器界面的文字，不替换 Android 系统字体，也不改变模块、Root 授权或其他应用。
 
 ## 三种字体模式
 
@@ -22,7 +22,7 @@ copyright:
 
 | 模式 | 使用什么字体 | 适合 |
 | --- | --- | --- |
-| **软件默认** | 使用 FinaSU 随包字体 | 想要管理器自己的统一外观 |
+| **软件默认** | 使用 YOJSU 随包字体 | 想要管理器自己的统一外观 |
 | **系统默认** | 跟随设备当前系统字体 | 希望与其他应用保持一致 |
 | **自定义** | 使用用户导入的字体文件 | 明确知道自己要使用哪种字体 |
 

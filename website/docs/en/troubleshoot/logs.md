@@ -1,6 +1,6 @@
 ---
 title: Logs & Feedback
-description: Export a FinaSU diagnostic bundle, capture minimal system logs and identify sensitive data
+description: Export a YOJSU diagnostic bundle, capture minimal system logs and identify sensitive data
 createTime: 2026/10/24 00:00:00
 permalink: /en/troubleshoot/logs/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="Reproduce before exporting" type="tip" /> <Badge text="The archive contains sensitive data" type="danger" /> <Badge text="Keep the timeline" type="warning" />
 
-Useful feedback is not "all the logs are here"; it lets someone read the timeline and see what was done, what was expected, what actually happened, and which layer was running at the time. FinaSU's "Send logs" exports a full environment snapshot, not just a few lines of the Manager's own records.
+Useful feedback is not "all the logs are here"; it lets someone read the timeline and see what was done, what was expected, what actually happened, and which layer was running at the time. YOJSU's "Send logs" exports a full environment snapshot, not just a few lines of the Manager's own records.
 
 :::: steps
 
@@ -137,7 +137,7 @@ adb shell dmesg -r > dmesg.txt
 adb shell logcat -b all -v uid -d > logcat.txt
 ```
 
-@tab FinaSU state
+@tab YOJSU state
 
 ```sh
 adb shell /data/adb/ksud boot-info current-kmi > current-kmi.txt
@@ -197,7 +197,7 @@ A process command line may contain script paths, mount points, accounts, tokens,
 
 ### Manager and Backup Credentials
 
-Do not publish the Manager password, WebDAV user name/password, app lock PIN, private keys or backup keys. An ordinary FinaSU log bundle should not be treated as an attachment that can be published directly.
+Do not publish the Manager password, WebDAV user name/password, app lock PIN, private keys or backup keys. An ordinary YOJSU log bundle should not be treated as an attachment that can be published directly.
 
 ### Kernel Symbols and Memory Addresses
 

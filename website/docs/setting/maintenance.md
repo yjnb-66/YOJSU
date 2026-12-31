@@ -76,5 +76,5 @@ copyright:
 ## 相关页面
 
 - [救砖](/guide/rescue-bootloop/)
-- [更新 FinaSU](/guide/update/)
+- [更新 YOJSU](/guide/update/)
 - [备份](/setting/backup/)

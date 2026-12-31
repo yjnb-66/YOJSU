@@ -14,11 +14,11 @@ copyright:
 
 <Badge text="需要内核支持" type="warning" /> <Badge text="进阶" type="danger" />
 
-==SUSFS 是一组在内核层隐藏路径、挂载和文件元数据等痕迹的能力==。FinaSU 不包含 SUSFS 实现，只负责检测、配置和调用已经存在的 SUSFS 接口。
+==SUSFS 是一组在内核层隐藏路径、挂载和文件元数据等痕迹的能力==。YOJSU 不包含 SUSFS 实现，只负责检测、配置和调用已经存在的 SUSFS 接口。
 
-::: important SUSFS-LKM 与 FinaSU 的 LKM 安装方式不是一回事
+::: important SUSFS-LKM 与 YOJSU 的 LKM 安装方式不是一回事
 
-FinaSU 本身可以通过 LKM 方式安装，这不代表设备自动拥有 SUSFS。SUSFS 仍需要单独的源码集成版本或 SUSFS-LKM。
+YOJSU 本身可以通过 LKM 方式安装，这不代表设备自动拥有 SUSFS。SUSFS 仍需要单独的源码集成版本或 SUSFS-LKM。
 
 :::
 
@@ -31,7 +31,7 @@ FinaSU 本身可以通过 LKM 方式安装，这不代表设备自动拥有 SUSF
 3. 启用 `CONFIG_KSU_SUSFS` 及相关子选项。
 4. 重新编译内核并刷写完整的 `boot` 镜像。
 
-当前集成通常还要求 FinaSU 以 `CONFIG_KSU=y` 一起编入内核，因为补丁会引用驱动符号。具体配置见 [内核集成](/developer/builtin-integration/#susfs)。
+当前集成通常还要求 YOJSU 以 `CONFIG_KSU=y` 一起编入内核，因为补丁会引用驱动符号。具体配置见 [内核集成](/developer/builtin-integration/#susfs)。
 
 源码集成可以提供较完整的钩子和能力集，但构建、升级以及系统 OTA 后重新适配都更麻烦。它适合能够维护内核源码、并且明确需要完整 SUSFS 能力的用户。
 
@@ -42,7 +42,7 @@ FinaSU 本身可以通过 LKM 方式安装，这不代表设备自动拥有 SUSF
 | Hook 类型 | 配置 | 边界 |
 | --- | --- | --- |
 | Tracepoint | 默认的 `CONFIG_KSU_HOOK_TRACEPOINT` | 支持 LKM 或 Built-In；保留通用 tracepoint、dispatcher 与 kprobe |
-| SUSFS Inline | `CONFIG_KSU_HOOK_SUSFS_INLINE=y` | 仅 ARM64 Built-In；由匹配的 SUSFS 补丁直接调用 FinaSU 入口 |
+| SUSFS Inline | `CONFIG_KSU_HOOK_SUSFS_INLINE=y` | 仅 ARM64 Built-In；由匹配的 SUSFS 补丁直接调用 YOJSU 入口 |
 
 `CONFIG_KSU_SUSFS=y` 表示启用 SUSFS 功能层，不等于选择 Inline。合法的 **Tracepoint + SUSFS** 和 **SUSFS Inline** 是两个不同构建；后者还要求 `CONFIG_KSU=y`，不能做成 LKM。
 
@@ -72,20 +72,20 @@ SUSFS-LKM 是替代方案，不是源码集成版的等价替代。实际能力�
 | 能力范围 | 由内核补丁和编译选项决定，覆盖通常更完整 | 受模块实现、导出符号和 proc 节点限制，可能只有部分能力 |
 | 启动时机 | 可在内核启动早期接入 | 通常在系统启动后的模块加载阶段接入 |
 | 动态 kstat | 可以完整配合挂载前后采样 | 加载过晚时可能留到下次重启再应用 |
-| 文件重定向 UID 方案 | 可使用源码版支持的完整范围 | 部分 UID 方案与源码版不等价，FinaSU 会拒绝不安全用法 |
+| 文件重定向 UID 方案 | 可使用源码版支持的完整范围 | 部分 UID 方案与源码版不等价，YOJSU 会拒绝不安全用法 |
 | 更新方式 | 重新编译并刷写内核 | 替换模块后重启，但需要重新确认 KMI 兼容性 |
 | 兼容风险 | 补丁与内核版本不匹配会导致构建或启动问题 | 厂商内核 ABI、符号和模块加载限制可能直接导致加载失败 |
 
 因此，SUSFS-LKM 适合无法编译内核、但能接受功能较少和兼容性风险的用户。需要完整能力或长期稳定维护时，仍应优先考虑源码集成。
 
-## FinaSU 中显示什么
+## YOJSU 中显示什么
 
-打开 **设置 → 功能 → SUSFS** 后，FinaSU 会检测当前内核是否提供兼容的 SUSFS 控制接口，并只开放对方实际报告的能力。
+打开 **设置 → 功能 → SUSFS** 后，YOJSU 会检测当前内核是否提供兼容的 SUSFS 控制接口，并只开放对方实际报告的能力。
 
 ```mermaid
 flowchart LR
     A["内核源码集成或 SUSFS-LKM"] --> B["SUSFS 控制接口"]
-    B --> C["FinaSU 检测能力"]
+    B --> C["YOJSU 检测能力"]
     C --> D["保存与应用规则"]
 ```
 
@@ -96,7 +96,7 @@ flowchart LR
 
 首页信息卡的“钩子类型”显示当前驱动来自 `GET_INFO` 的 ABI 状态：`Tracepoint` 或 `SUSFS Inline`。旧内核没有对应能力位时显示“旧版 / 未知”；后端已选定但入口未就绪时显示“异常”。SUSFS-LKM 的检测成功不会把 Hook 类型自动改写成 Inline。
 
-FinaSU 不会替你给内核打补丁、安装 `.ko` 或加载 LKM。LKM 的加载与开机自启由你所选择的模块或加载器负责。
+YOJSU 不会替你给内核打补丁、安装 `.ko` 或加载 LKM。LKM 的加载与开机自启由你所选择的模块或加载器负责。
 
 ## 应用 UID 检测阻断
 
@@ -113,20 +113,20 @@ SUSFS 页里的 **应用 UID 检测阻断**（受保护应用）把选中的应�
 - 选择器只列出普通应用（UID 10000–19999），共享同一 UID 的应用会一起受影响。
 - 在选择器里保存名单至少需要一个应用；应用后立即替换内核名单，无需重启。内核是否接受以回执为准。
 - 要保存空名单，请在基础设置中选择 **清空过滤名单**。保存空名单并应用后恢复默认行为：对所有应用隐藏 SUS 路径。选择器内也会提示该入口的位置。
-- 该命令需要内核提供 `CONFIG_KSU_SUSFS_SUS_PATH`；FinaSU 在能力未确认时按内核回执判断是否成功，失败不会记为已应用。
+- 该命令需要内核提供 `CONFIG_KSU_SUSFS_SUS_PATH`；YOJSU 在能力未确认时按内核回执判断是否成功，失败不会记为已应用。
 - **停止管理**只停止继续下发这项设置，不会清除已经生效的过滤名单。
 
 ## 规则与配置注意事项
 
 - **添加应用路径**：为所选应用添加 `/sdcard/Android/data/<包名>` 和 `/data/media/0/Android/data/<包名>` 两条路径，并附带该应用首个存在的 UID cgroup 目录（位于 `/sys/fs/cgroup/` 下）。不会切换挂载路径或修改其他应用的路径规则。
 - **循环路径限制**：路径规则开启“对新应用进程重复生效”时，不能以 `/storage/` 或 `/sdcard/` 开头。这类路径请改用一次性规则（仅解析一次路径），页面会直接拒绝保存并提示。
-- **重置已保存的配置**：概览页的 **重置已保存的配置** 只清空 FinaSU 保存的 SUSFS 配置并关闭“开机自动应用”，不会清理内核已有规则或第三方配置。修改或移除已应用的规则仍需重启。
+- **重置已保存的配置**：概览页的 **重置已保存的配置** 只清空 YOJSU 保存的 SUSFS 配置并关闭“开机自动应用”，不会清理内核已有规则或第三方配置。修改或移除已应用的规则仍需重启。
 - **挂载后 kstat 重试**：挂载后阶段的 kstat 更新失败时会自动重试一次；仍失败则记录在回执中，不会无限重试。
-- **与独立路径隐藏的关系**：以 `CONFIG_KSU_SUSFS_SUS_PATH=y` 构建内核时，独立路径隐藏后端不会编译，路径隐藏统一由 SUSFS 处理。其他内核在 SUSFS 运行期间由 SUSFS 优先处理路径隐藏，FinaSU 的[指定路径隐藏](/builtin/path-hide/)不能开启或重新应用，保存的规则也不会在开机时应用。
+- **与独立路径隐藏的关系**：以 `CONFIG_KSU_SUSFS_SUS_PATH=y` 构建内核时，独立路径隐藏后端不会编译，路径隐藏统一由 SUSFS 处理。其他内核在 SUSFS 运行期间由 SUSFS 优先处理路径隐藏，YOJSU 的[指定路径隐藏](/builtin/path-hide/)不能开启或重新应用，保存的规则也不会在开机时应用。
 
 ## 使用边界
 
 - 不要从未知来源加载内核模块。LKM 运行在内核态，错误模块可能导致无法开机。
-- 不要把“模块加载成功”当成“所有 SUSFS 功能可用”，应以 FinaSU 的能力检测和实际效果为准。
+- 不要把“模块加载成功”当成“所有 SUSFS 功能可用”，应以 YOJSU 的能力检测和实际效果为准。
 - SUSFS 不保证通过所有完整性检测，仍需结合系统属性、文件内容和行为差异判断。
 - 修改前准备可恢复的启动镜像或模块禁用手段。

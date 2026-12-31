@@ -30,7 +30,7 @@ Local backups are written to the public downloads directory:
 
 ```file-tree title="Local backup location"
 Download/
-└── FinaSU/
+└── YOJSU/
     ├── modules/
     ├── allowlist/
     └── boot/
@@ -205,7 +205,7 @@ Deleting a remote file may not be recoverable from a recycle bin. Do not clean u
 
 :::: collapse accordion
 
-- **Why is the default backup location Download/FinaSU?**
+- **Why is the default backup location Download/YOJSU?**
 
   That directory is visible to the user, easy to copy out, and does not disappear when Manager is uninstalled. Partition images are large, so remember to clean them up regularly.
 
@@ -229,7 +229,7 @@ Deleting a remote file may not be recoverable from a recycle bin. Do not clean u
 
 ## Related Pages
 
-- [Updating FinaSU](/en/guide/update/)
+- [Updating YOJSU](/en/guide/update/)
 - [Install & Flash](/en/guide/install/)
 - [Bootloop Rescue](/en/guide/rescue-bootloop/)
 - [App Profile](/en/manager/app-profile/)

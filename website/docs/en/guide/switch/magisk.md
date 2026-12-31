@@ -1,6 +1,6 @@
 ---
 title: Magisk
-description: Migrate from Magisk permanent root to FinaSU LKM, Built-In kernel or Jailbreak mode
+description: Migrate from Magisk permanent root to YOJSU LKM, Built-In kernel or Jailbreak mode
 createTime: 2026/10/24 00:00:00
 permalink: /en/guide/switch/magisk/
 copyright:
@@ -14,17 +14,17 @@ copyright:
 
 <Badge text="Permanent root" type="tip" /> <Badge text="Restore the stock image first" type="danger" />
 
-Magisk and FinaSU both take over the boot chain and module injection, so they cannot coexist. Magisk users usually already have permanent root, so the most common route is switching to **FinaSU LKM**; the Built-In kernel suits users willing to compile their own kernel; consider Jailbreak only when the boot partition cannot or should not be modified permanently.
+Magisk and YOJSU both take over the boot chain and module injection, so they cannot coexist. Magisk users usually already have permanent root, so the most common route is switching to **YOJSU LKM**; the Built-In kernel suits users willing to compile their own kernel; consider Jailbreak only when the boot partition cannot or should not be modified permanently.
 
-::: danger FinaSU does not take over a Magisk-patched image directly
+::: danger YOJSU does not take over a Magisk-patched image directly
 
-FinaSU boot image patching rejects a ramdisk that Magisk has already patched and reports `Cannot work with Magisk patched image`. When switching, you must first restore the stock boot image that matches the current system; FinaSU cannot be stacked directly on top of the Magisk patch.
+YOJSU boot image patching rejects a ramdisk that Magisk has already patched and reports `Cannot work with Magisk patched image`. When switching, you must first restore the stock boot image that matches the current system; YOJSU cannot be stacked directly on top of the Magisk patch.
 
 :::
 
 ::: tip Shortest route
 
-Back up → restore the stock image in Magisk → reboot and confirm there is no root → install FinaSU → patch with the stock `boot` or `init_boot` → flash the same partition → reboot and verify **LKM**.
+Back up → restore the stock image in Magisk → reboot and confirm there is no root → install YOJSU → patch with the stock `boot` or `init_boot` → flash the same partition → reboot and verify **LKM**.
 
 :::
 
@@ -46,13 +46,13 @@ Magisk provides root by patching the ramdisk of the boot image. When the device 
 
 ::: warning Do not flash the wrong partition
 
-`boot.img` cannot be flashed into `init_boot`, and the reverse is also true. Flashing only the other partition does not remove Magisk changes and may leave the device unable to boot. Use the partition layout shown by Magisk or the FinaSU install page.
+`boot.img` cannot be flashed into `init_boot`, and the reverse is also true. Flashing only the other partition does not remove Magisk changes and may leave the device unable to boot. Use the partition layout shown by Magisk or the YOJSU install page.
 
 :::
 
 ### Restore the stock partition
 
-Prefer the Magisk restore stock image action, and keep the Magisk app until FinaSU verification is complete. If restoring is no longer possible, flash back manually with a stock image that exactly matches the current system. On A/B devices, handle only the current slot and keep the other bootable slot intact.
+Prefer the Magisk restore stock image action, and keep the Magisk app until YOJSU verification is complete. If restoring is no longer possible, flash back manually with a stock image that exactly matches the current system. On A/B devices, handle only the current slot and keep the other bootable slot intact.
 
 ::: code-tabs
 
@@ -83,7 +83,7 @@ fastboot flash init_boot_a init_boot.img
 1. Open the uninstall/restore page in Magisk and check which partition it is about to restore.
 2. Run `adb shell getprop ro.boot.slot_suffix` to confirm the current slot; an empty output means the device is not an A/B device.
 3. If you are still unsure, flash back the stock `boot` matching the current system; if the device has `init_boot`, flash the stock `init_boot` as well.
-4. After flashing, reboot and confirm Magisk can no longer provide root before continuing with the FinaSU installation.
+4. After flashing, reboot and confirm Magisk can no longer provide root before continuing with the YOJSU installation.
 
 :::
 
@@ -92,14 +92,14 @@ fastboot flash init_boot_a init_boot.img
 ```mermaid
 flowchart TD
     A["Magisk permanent root"] --> B{"Target deployment"}
-    B -->|"LKM (recommended)"| C["Restore stock boot/init_boot<br/>patch with FinaSU and flash"]
+    B -->|"LKM (recommended)"| C["Restore stock boot/init_boot<br/>patch with YOJSU and flash"]
     B -->|"Built-In (advanced)"| D["Restore stock boot<br/>rebuild and flash the full kernel"]
     B -->|"Jailbreak (rare)"| E["Do not modify the boot partition<br/>see the Jailbreak guide"]
 ```
 
-## Path one: Magisk to FinaSU LKM (recommended)
+## Path one: Magisk to YOJSU LKM (recommended)
 
-LKM does not replace the Linux kernel; it only puts FinaSU's `kernelsu.ko` into the ramdisk of the boot image. It suits the vast majority of Magisk users and is also the permanent root option with the lowest migration cost.
+LKM does not replace the Linux kernel; it only puts YOJSU's `kernelsu.ko` into the ramdisk of the boot image. It suits the vast majority of Magisk users and is also the permanent root option with the lowest migration cost.
 
 ::: steps
 
@@ -115,13 +115,13 @@ LKM does not replace the Linux kernel; it only puts FinaSU's `kernelsu.ko` into 
 
    After rebooting, confirm Magisk can no longer grant root. If root still exists, the restored partition or slot is wrong; resolve that before continuing.
 
-4. **Install the FinaSU Manager**
+4. **Install the YOJSU Manager**
 
-   Install the official FinaSU APK. The device has no root at this point, which is a normal intermediate state.
+   Install the official YOJSU APK. The device has no root at this point, which is a normal intermediate state.
 
 5. **Patch the stock image**
 
-   In FinaSU, choose **Install & Flash → Select a file and patch** and use the stock `boot` or `init_boot`. The Manager selects the LKM target partition automatically based on the device:
+   In YOJSU, choose **Install & Flash → Select a file and patch** and use the stock `boot` or `init_boot`. The Manager selects the LKM target partition automatically based on the device:
 
    - Device has `init_boot` and the KMI is not `android12-*`: usually patch `init_boot`.
    - No `init_boot`, or the KMI is `android12-*`: patch `boot`.
@@ -137,7 +137,7 @@ LKM does not replace the Linux kernel; it only puts FinaSU's `kernelsu.ko` into 
 
 :::
 
-::: timeline Magisk to FinaSU LKM
+::: timeline Magisk to YOJSU LKM
 
 - Back up boot/init_boot and modules
   time=Prepare type=tip
@@ -145,7 +145,7 @@ LKM does not replace the Linux kernel; it only puts FinaSU's `kernelsu.ko` into 
 - Uninstall Magisk and flash back the stock image
   time=Restore
 
-- Install FinaSU and patch the stock image
+- Install YOJSU and patch the stock image
   time=Replace
 
 - Flash the matching partition and reboot
@@ -156,15 +156,15 @@ LKM does not replace the Linux kernel; it only puts FinaSU's `kernelsu.ko` into 
 
 :::
 
-::: tip Why you cannot flash FinaSU using Magisk root
+::: tip Why you cannot flash YOJSU using Magisk root
 
-FinaSU boot image patching checks whether the ramdisk has already been patched by Magisk and rejects it outright when detected. Even if Magisk can grant root, that check cannot be bypassed. A stock boot image is required.
+YOJSU boot image patching checks whether the ramdisk has already been patched by Magisk and rejects it outright when detected. Even if Magisk can grant root, that check cannot be bypassed. A stock boot image is required.
 
 :::
 
-## Path two: Magisk to FinaSU Built-In (advanced)
+## Path two: Magisk to YOJSU Built-In (advanced)
 
-A Built-In build compiles the driver into the Linux kernel and suits users who need a built-in driver or maintain the kernel themselves. It is not about putting the FinaSU module into Magisk's ramdisk.
+A Built-In build compiles the driver into the Linux kernel and suits users who need a built-in driver or maintain the kernel themselves. It is not about putting the YOJSU module into Magisk's ramdisk.
 
 ::: steps
 
@@ -176,9 +176,9 @@ A Built-In build compiles the driver into the Linux kernel and suits users who n
 
    Use kernel sources matching the device system version, and first remove boot modifications made by Magisk or another root solution.
 
-3. **Integrate FinaSU and build**
+3. **Integrate YOJSU and build**
 
-   Enable `CONFIG_KSU=y` as described in [Kernel Integration](/en/developer/builtin-integration/), and compile in the certificate matching the FinaSU Manager.
+   Enable `CONFIG_KSU=y` as described in [Kernel Integration](/en/developer/builtin-integration/), and compile in the certificate matching the YOJSU Manager.
 
 4. **Flash the full kernel**
 
@@ -192,7 +192,7 @@ A Built-In build compiles the driver into the Linux kernel and suits users who n
 
 ::: danger Do not stack a Built-In kernel on top of Magisk
 
-When Magisk ramdisk modifications, the FinaSU built-in driver and other root solutions exist at the same time, they compete for the boot flow. Restore the stock `boot` before flashing the FinaSU kernel.
+When Magisk ramdisk modifications, the YOJSU built-in driver and other root solutions exist at the same time, they compete for the boot flow. Restore the stock `boot` before flashing the YOJSU kernel.
 
 :::
 
@@ -204,22 +204,22 @@ Jailbreak is only valid for the current boot session; root is lost after a norma
 
 ## Modules, Zygisk and data
 
-::: table How FinaSU handles Magisk content
+::: table How YOJSU handles Magisk content
 
 | Content | Kept | Recommendation |
 | --- | --- | --- |
 | `/data/adb/modules` | files are usually kept | disable first, then enable compatible modules one by one |
 | Magisk module scripts | compatibility not guaranteed | scripts that depend on interfaces such as `magisk` and `magiskpolicy` may fail |
 | Zygisk modules | a Zygisk provider is required | use the built-in [FolkZygisk](/en/builtin/folkzygisk/) or another compatible provider, and keep only one |
-| Magisk DenyList / Shamiko | cannot be used the same way | switch to the FinaSU hiding and App Profile configuration |
-| `/data/adb/magisk` | no longer needed | clean it up after FinaSU is confirmed working |
-| Magisk root grants | not migrated | grant again in FinaSU |
+| Magisk DenyList / Shamiko | cannot be used the same way | switch to the YOJSU hiding and App Profile configuration |
+| `/data/adb/magisk` | no longer needed | clean it up after YOJSU is confirmed working |
+| Magisk root grants | not migrated | grant again in YOJSU |
 
 :::
 
 ::: warning Do not copy Magisk state files directly
 
-`magisk.db`, the DenyList configuration and Magisk's module database are not in FinaSU's format. Copying them does not restore root grants and may cause conflicts instead. Migrate module files only, and reconfigure them in the new Manager.
+`magisk.db`, the DenyList configuration and Magisk's module database are not in YOJSU's format. Copying them does not restore root grants and may cause conflicts instead. Migrate module files only, and reconfigure them in the new Manager.
 
 :::
 
@@ -233,7 +233,7 @@ Jailbreak is only valid for the current boot session; root is lost after a norma
 
 2. **Confirm the Manager identity**
 
-   FinaSU should be able to read the version, granted apps and managed modules. If it shows not installed or cannot grant, check whether the signature and UAPI match.
+   YOJSU should be able to read the version, granted apps and managed modules. If it shows not installed or cannot grant, check whether the signature and UAPI match.
 
 3. **Test root**
 
@@ -259,7 +259,7 @@ Jailbreak is only valid for the current boot session; root is lost after a norma
 
 - **Root still exists after flashing back**
 
-  Check whether the wrong partition or slot was flashed, or whether the device still has another root solution. Do not continue installing FinaSU while two root solutions coexist.
+  Check whether the wrong partition or slot was flashed, or whether the device still has another root solution. Do not continue installing YOJSU while two root solutions coexist.
 
 - **The device does not boot after an update**
 
@@ -267,13 +267,13 @@ Jailbreak is only valid for the current boot session; root is lost after a norma
 
 - **Modules are not mounted**
 
-  Confirm the module supports FinaSU's mount method and check the provider used by Folk Mount. Modules that depend on Magisk-specific interfaces may not work.
+  Confirm the module supports YOJSU's mount method and check the provider used by Folk Mount. Modules that depend on Magisk-specific interfaces may not work.
 
 - **Zygisk modules do not work**
 
   Confirm FolkZygisk is enabled, or keep only one compatible external Zygisk provider; switching providers usually requires a reboot.
 
-- **FinaSU shows not installed**
+- **YOJSU shows not installed**
 
   Check whether the boot image was flashed to the current slot, whether the KMI matches, and whether the Manager signature is trusted by the kernel.
 
@@ -283,16 +283,16 @@ Jailbreak is only valid for the current boot session; root is lost after a norma
 
 ::: chat title="Switching from Magisk Q&A"
 {User}
-Can I keep Magisk and then install FinaSU?
+Can I keep Magisk and then install YOJSU?
 
 {.}
 No. The two boot chain modifications and root management would conflict. Restore the Magisk-patched boot image before switching.
 
 {User}
-Can I grant FinaSU root from Magisk and then install directly?
+Can I grant YOJSU root from Magisk and then install directly?
 
 {.}
-FinaSU cannot patch an image that Magisk has already patched; the tool rejects it. Restore the stock `boot` or `init_boot` first, then patch with FinaSU.
+YOJSU cannot patch an image that Magisk has already patched; the tool rejects it. Restore the stock `boot` or `init_boot` first, then patch with YOJSU.
 
 {User}
 Do Magisk modules still work?
@@ -304,13 +304,13 @@ The module files may still be there, but compatibility is not guaranteed. Module
 What about Zygisk modules?
 
 {.}
-Use the FolkZygisk built into FinaSU, or one compatible external Zygisk provider; only one active implementation may exist.
+Use the FolkZygisk built into YOJSU, or one compatible external Zygisk provider; only one active implementation may exist.
 
 {User}
 Should I uninstall the Magisk app first?
 
 {.}
-Restore the stock boot image first and confirm root is removed. After FinaSU verifies normally, uninstall the Magisk app and clean up `/data/adb/magisk`.
+Restore the stock boot image first and confirm root is removed. After YOJSU verifies normally, uninstall the Magisk app and clean up `/data/adb/magisk`.
 
 {User}
 Do Magisk users need Jailbreak?

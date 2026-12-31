@@ -1,5 +1,5 @@
 ---
-title: Updating FinaSU
+title: Updating YOJSU
 description: Update paths for built-in kernels, LKM and Jailbreak mode, with compatibility checks and OTA handling
 createTime: 2026/10/24 00:00:00
 permalink: /en/guide/update/
@@ -10,11 +10,11 @@ copyright:
     name: LyraVoid
 ---
 
-# Updating FinaSU
+# Updating YOJSU
 
 <Badge text="Three deployment methods" type="warning" /> <Badge text="Confirm before you start" type="danger" />
 
-FinaSU consists of the Manager APK, the kernel driver `kernelsu.ko`, the userspace command-line tool `ksud` and the embedded engines. They may come from the same release, but **the install location and the moment they take effect are not the same**: updating the Manager APK does not replace the running kernel driver, and a built-in kernel build does not change just because a new APK is installed.
+YOJSU consists of the Manager APK, the kernel driver `kernelsu.ko`, the userspace command-line tool `ksud` and the embedded engines. They may come from the same release, but **the install location and the moment they take effect are not the same**: updating the Manager APK does not replace the running kernel driver, and a built-in kernel build does not change just because a new APK is installed.
 
 So before updating, confirm which deployment the device uses: a **built-in kernel build**, **LKM**, or **Jailbreak mode**. All three may use the same driver file, but the load method and the update path are completely different.
 
@@ -91,7 +91,7 @@ Any write to the boot partition can cause a failure to boot because of an image,
 
 ## Update the Manager APK
 
-The Manager checks for updates after boot by default. With **Settings → General → Check for updates** enabled, it requests the latest stable release from the FinaSU repository and parses the version information from the release assets.
+The Manager checks for updates after boot by default. With **Settings → General → Check for updates** enabled, it requests the latest stable release from the YOJSU repository and parses the version information from the release assets.
 
 ::: steps
 
@@ -110,7 +110,7 @@ The Manager checks for updates after boot by default. With **Settings → Genera
    - **Update in app**: the Manager downloads the official APK, using GitHub download acceleration when enabled, and verifies the package name, version code, signature and device ABI before installing. When Root is available it installs directly; otherwise it submits to the system installer for your confirmation.
    - **Open in browser**: hands the official release download URL to the system browser so you can install it manually. This path bypasses the Manager and is not affected by GitHub download acceleration.
 
-   Use only the APK from the official FinaSU release page; do not mix in Managers from unknown sources or so-called "enhanced" builds.
+   Use only the APK from the official YOJSU release page; do not mix in Managers from unknown sources or so-called "enhanced" builds.
 
 4. **Finish installing**
 
@@ -137,13 +137,13 @@ The Manager parses the version number from the asset file name, so official rele
 @tab Stable release example
 
 ```text
-FinaSU_v1.0.10_33034-release.apk
+YOJSU_v1.0.10_33034-release.apk
 ```
 
 @tab Pre-release example
 
 ```text
-FinaSU_v1.1.0-beta1_33102-release.apk
+YOJSU_v1.1.0-beta1_33102-release.apk
 ```
 
 :::
@@ -162,7 +162,7 @@ In LKM mode the driver sits in the ramdisk of the boot image as `kernelsu.ko` an
 
 ### Bundled LKM
 
-Without the **Custom** badge, the current driver comes from the payload embedded in the official FinaSU APK. When the kernel version code differs from the Manager version code and the UAPI is compatible, the home screen reports that a newer bundled LKM is available.
+Without the **Custom** badge, the current driver comes from the payload embedded in the official YOJSU APK. When the kernel version code differs from the Manager version code and the UAPI is compatible, the home screen reports that a newer bundled LKM is available.
 
 ::: steps
 
@@ -241,10 +241,10 @@ To update, recompile against the target kernel source and keep using the certifi
 
 ::: code-tabs
 
-@tab Integrate FinaSU
+@tab Integrate YOJSU
 
 ```sh
-./kernel/setup.sh --dir /path/to/FinaSU
+./kernel/setup.sh --dir /path/to/YOJSU
 scripts/config --enable KSU
 scripts/config --enable KPROBES
 scripts/config --enable KALLSYMS_ALL
@@ -266,7 +266,7 @@ For the full option reference and certificate requirements, see [Built-In Kernel
 
 1. **Sync the source**
 
-   Fetch the FinaSU source for the target version and rerun the integration script against the current kernel version. Do not replace only single files inside the old kernel source.
+   Fetch the YOJSU source for the target version and rerun the integration script against the current kernel version. Do not replace only single files inside the old kernel source.
 
 2. **Confirm the configuration**
 
@@ -343,7 +343,7 @@ A soft reboot keeps the loaded kernel modules and only restarts the Android user
 
 ## Android System OTA
 
-A system OTA replaces the boot chain and the kernel, so every deployment must re-confirm the FinaSU state after an OTA. Modules and most settings live in `/data` and are usually not deleted by an OTA, but old modules may stop working because of system changes.
+A system OTA replaces the boot chain and the kernel, so every deployment must re-confirm the YOJSU state after an OTA. Modules and most settings live in `/data` and are usually not deleted by an OTA, but old modules may stop working because of system changes.
 
 ::: table Handling after an OTA
 
@@ -371,11 +371,11 @@ On A/B devices, "Install to inactive slot" can only be done after the OTA has be
 - **FolkZygisk** and **Sui** need a reboot to inject into Zygote again.
 - If **Sui** is in an abnormal state, you can run "Repair payload" on its page to republish the files from the current `ksud`.
 - The **NoMount** kernel module is compiled per KMI; after changing the system kernel you must use the version matching the new KMI.
-- Installed modules are checked separately by "Check module updates", which is not the same thing as FinaSU's own version update.
+- Installed modules are checked separately by "Check module updates", which is not the same thing as YOJSU's own version update.
 
 ::: warning Module updates are not system updates
 
-If a module author does not provide reliable version information, the Manager may not report an update. Do not read "latest" in the module list as meaning the whole FinaSU installation is up to date.
+If a module author does not provide reliable version information, the Manager may not report an update. Do not read "latest" in the module list as meaning the whole YOJSU installation is up to date.
 
 :::
 
@@ -473,7 +473,7 @@ Do not manually delete the whole `/data/adb/ksu` or `/data/adb/modules` director
 
 ## FAQ
 
-::: chat title="Updating FinaSU Q&A"
+::: chat title="Updating YOJSU Q&A"
 {User}
 If I only update the Manager APK, is the kernel driver updated as well?
 
@@ -502,7 +502,7 @@ Jailbreak mode has no boot partition patch that can be re-flashed, and the devic
 Can I just reboot after an OTA?
 
 {.}
-On A/B devices, if you want to install FinaSU into the new slot, you must act after the OTA finishes but before the reboot. Other deployments should also confirm the kernel or jailbreak conditions for the new system before rebooting.
+On A/B devices, if you want to install YOJSU into the new slot, you must act after the OTA finishes but before the reboot. Other deployments should also confirm the kernel or jailbreak conditions for the new system before rebooting.
 
 {User}
 What should I check first after a failed update?

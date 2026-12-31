@@ -1,6 +1,6 @@
 ---
 title: 成为主题开发者
-description: FinaSU .fpt 主题的制作、字段、资源、兼容性与验证流程
+description: YOJSU .fpt 主题的制作、字段、资源、兼容性与验证流程
 createTime: 2026/10/24 00:00:00
 permalink: /theme/theme-dev/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="从导出开始" type="tip" /> <Badge text="平铺资源包" type="warning" /> <Badge text="没有签名保护" type="danger" />
 
-开发 FinaSU 主题最可靠的方式不是从空 JSON 猜字段，而是先在管理器中配置一套可用的外观，导出 `.fpt`，再修改已知字段和资源。管理器的导出流程会自动写入当前版本实际支持的结构、资源扩展名和兼容键。
+开发 YOJSU 主题最可靠的方式不是从空 JSON 猜字段，而是先在管理器中配置一套可用的外观，导出 `.fpt`，再修改已知字段和资源。管理器的导出流程会自动写入当前版本实际支持的结构、资源扩展名和兼容键。
 
 ==主题开发的对象是显示资源与偏好字段，不是可执行模块。==不要把脚本、路径穿越、任意 Web 内容或 Root 配置写进主题包。
 
@@ -79,7 +79,7 @@ theme.fpt（加密容器）
   "meta_type": "phone",
   "meta_version": "1.0.0",
   "meta_author": "Example Author",
-  "meta_description": "A FinaSU manager theme."
+  "meta_description": "A YOJSU manager theme."
 }
 ```
 
@@ -95,7 +95,7 @@ theme.fpt（加密容器）
 
 ::::
 
-导出对话框要求名称非空，并允许选择手机或平板。文件名会删除不适合作为文件名的字符，写出到 `Download/FinaSU/Themes/<名称>.fpt`。
+导出对话框要求名称非空，并允许选择手机或平板。文件名会删除不适合作为文件名的字符，写出到 `Download/YOJSU/Themes/<名称>.fpt`。
 
 ## 常用字段
 
@@ -106,7 +106,7 @@ theme.fpt（加密容器）
 ```json
 {
   "customColor": "indigo",
-  "finasu_keyColor": -12345678,
+  "yojsu_keyColor": -12345678,
   "nightModeEnabled": true,
   "nightModeFollowSys": true,
   "useSystemDynamicColor": false,
@@ -149,7 +149,7 @@ theme.fpt（加密容器）
   "titleImageDim": 0.1,
   "titleImageOffsetX": 0.0,
   "titleTextMode": "custom",
-  "titleCustomText": "FinaSU",
+  "titleCustomText": "YOJSU",
   "fontMode": "custom",
   "isFontEnabled": true
 }
@@ -272,14 +272,14 @@ flowchart TD
 
 ## 从 FolkPatch 主题开始
 
-FinaSU 接受 FolkPatch 生态常用的容器与历史字段，但兼容不是逐项等价：
+YOJSU 接受 FolkPatch 生态常用的容器与历史字段，但兼容不是逐项等价：
 
-- 先在 FinaSU 的五个布局中逐一导入，检查历史 surface 键是否仍对应正确卡片；
+- 先在 YOJSU 的五个布局中逐一导入，检查历史 surface 键是否仍对应正确卡片；
 - 检查 `default`/`sign` 布局是否应按 CircleUI 解释；
-- 检查颜色 token 是否映射到 FinaSU 的 20 个兼容色值；
+- 检查颜色 token 是否映射到 YOJSU 的 20 个兼容色值；
 - 检查关闭状态、图片存在标志和功能启用标志是否一致；
-- 检查 FinaSU 扩展字段经其他实现保存后是否仍存在；
-- 把主题从 FinaSU 导出后再次导入，确认资源没有丢失。
+- 检查 YOJSU 扩展字段经其他实现保存后是否仍存在；
+- 把主题从 YOJSU 导出后再次导入，确认资源没有丢失。
 
 跨端中转可能改变或丢失扩展语义，发布时不要宣称“两边完全无损互通”。
 
@@ -320,7 +320,7 @@ FinaSU 接受 FolkPatch 生态常用的容器与历史字段，但兼容不是�
 分享时建议同时提供：
 
 - 主题名称、作者、版本和适用手机/平板类型；
-- 支持的 FinaSU 版本范围；
+- 支持的 YOJSU 版本范围；
 - 使用了哪些布局、字体和媒体资源；
 - 预览图与原始 `.fpt`；
 - 已知限制，例如只支持 Focus、没有平板适配或依赖大字体。

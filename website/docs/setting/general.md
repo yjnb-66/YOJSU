@@ -1,6 +1,6 @@
 ---
 title: 通用
-description: FinaSU 设置中的更新、自动安全模式、App Profile 模板与语言
+description: YOJSU 设置中的更新、自动安全模式、App Profile 模板与语言
 createTime: 2026/10/24 00:00:00
 permalink: /setting/general/
 copyright:
@@ -24,7 +24,7 @@ copyright:
 
 ## 检查更新
 
-**检查更新**控制管理器在启动后是否自动检查 FinaSU 的新版本。
+**检查更新**控制管理器在启动后是否自动检查 YOJSU 的新版本。
 
 - 开启时：管理器刷新首页时会请求正式发布信息；有新版时显示可用的更新入口。
 - 有新版时，点击更新卡会打开更新对话框，显示发布说明，并提供 **应用内更新** 与 **浏览器下载** 两种方式。
@@ -36,7 +36,7 @@ copyright:
 
 管理器 APK 只替换界面和随包资源。LKM、Built-In 与越狱模式的驱动更新方式不同；只更新 APK，不会自动替换已经加载或已经编入内核的驱动。
 
-完整步骤见 [更新 FinaSU](/guide/update/)。
+完整步骤见 [更新 YOJSU](/guide/update/)。
 
 :::
 
@@ -54,7 +54,7 @@ copyright:
 
 **检查模块更新**决定管理器是否根据模块仓库元数据检查已启用模块的新版本。
 
-- 它检查的是普通模块，不是 FinaSU 管理器本身；停用的模块不会进入这项检查。
+- 它检查的是普通模块，不是 YOJSU 管理器本身；停用的模块不会进入这项检查。
 - 模块作者没有提供可靠版本号、仓库信息不完整或模块不在已知仓库时，可能不会出现更新提示。
 - 看到更新后，先读模块发布说明和兼容范围，再决定是否安装。
 
@@ -210,7 +210,7 @@ copyright:
 
 ## 语言
 
-**语言**只改变 FinaSU 管理器界面使用的语言。
+**语言**只改变 YOJSU 管理器界面使用的语言。
 
 ::: tip 切换后立即生效
 
@@ -279,7 +279,7 @@ copyright:
 
 ## 相关页面
 
-- [更新 FinaSU](/guide/update/)
+- [更新 YOJSU](/guide/update/)
 - [App Profile](/manager/app-profile/)
 - [模块仓库](/manager/module-store/)
 - [设备存储结构](/manager/storage/)

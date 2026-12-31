@@ -130,7 +130,7 @@ flowchart LR
 
 Keep in mind:
 
-- being listed in a repository is not FinaSU review;
+- being listed in a repository is not YOJSU review;
 - download verification proves the file matches its metadata, not that the author is trustworthy;
 - a module ZIP can run install scripts, boot scripts, and a WebUI;
 - a newer version may change mount targets or script behavior, so do not judge by the version number alone;
@@ -166,5 +166,5 @@ Keep in mind:
 
 - [Module Management](/en/manager/module/): installation, enabling, WebUI, and updates.
 - [Backup & WebDAV](/en/manager/backup/): save module installers before flashing.
-- [Updating FinaSU](/en/guide/update/): update paths for the Manager and the driver.
+- [Updating YOJSU](/en/guide/update/): update paths for the Manager and the driver.
 - [Module Cards & Banners](/en/setting/module-cards/): display settings for the module list.

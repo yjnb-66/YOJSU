@@ -8,13 +8,13 @@ import org.json.JSONObject
 const val BACKUP_FORMAT_VERSION = 1
 
 /** Schema identifier of a module backup sidecar. */
-const val MODULE_BACKUP_SCHEMA = "finasu.module.backup"
+const val MODULE_BACKUP_SCHEMA = "yojsu.module.backup"
 
 /** Schema identifier of a boot image backup sidecar. */
-const val BOOT_BACKUP_SCHEMA = "finasu.boot.backup"
+const val BOOT_BACKUP_SCHEMA = "yojsu.boot.backup"
 
 /** Schema identifier of the optional remote index document. */
-const val BACKUP_MANIFEST_SCHEMA = "finasu.backup.manifest"
+const val BACKUP_MANIFEST_SCHEMA = "yojsu.backup.manifest"
 
 internal const val LEGACY_MODULE_BACKUP_SCHEMA = "folksu.module.backup"
 internal const val LEGACY_BOOT_BACKUP_SCHEMA = "folksu.boot.backup"

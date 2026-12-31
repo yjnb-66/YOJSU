@@ -1,5 +1,5 @@
 ---
-title: 构建 FinaSU
+title: 构建 YOJSU
 description: 工具链、build.sh 分步流程、KMI/ABI 矩阵、签名与正式发布产物
 createTime: 2026/10/24 00:00:00
 permalink: /developer/build/
@@ -10,7 +10,7 @@ copyright:
     name: LyraVoid
 ---
 
-# 构建 FinaSU
+# 构建 YOJSU
 
 <Badge text="使用 build.sh" type="tip" /> <Badge text="本地默认单 KMI" type="warning" /> <Badge text="签名必须匹配" type="danger" />
 

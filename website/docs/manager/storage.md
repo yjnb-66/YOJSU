@@ -1,6 +1,6 @@
 ---
 title: /data/adb 存储结构
-description: FinaSU、普通模块、Lua 插件、内核模块、Sui、日志与运行状态的真实路径
+description: YOJSU、普通模块、Lua 插件、内核模块、Sui、日志与运行状态的真实路径
 createTime: 2026/10/24 00:00:00
 permalink: /manager/storage/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="诊断参考" type="tip" /> <Badge text="不要随手删除" type="danger" />
 
-FinaSU 与其他 Root 组件共享 `/data/adb`。这里的目录包含授权、模块、插件、日志和运行状态；删除一个看起来无关的标记文件，可能改变下一次启动行为。
+YOJSU 与其他 Root 组件共享 `/data/adb`。这里的目录包含授权、模块、插件、日志和运行状态；删除一个看起来无关的标记文件，可能改变下一次启动行为。
 
 ::: warning 本页用于定位，不是手工编辑指南
 
@@ -65,7 +65,7 @@ FinaSU 与其他 Root 组件共享 `/data/adb`。这里的目录包含授权、�
 
 ## 核心文件
 
-:::: table FinaSU 自身
+:::: table YOJSU 自身
 
 | 路径 | 作用 | 注意事项 |
 | --- | --- | --- |
@@ -164,13 +164,13 @@ FinaSU 与其他 Root 组件共享 `/data/adb`。这里的目录包含授权、�
 | --- | --- |
 | `/data/adb/ksu/profile/templates/` | App Profile 模板。 |
 | `/data/adb/ksu/profile/selinux/` | 应用 Root Profile 使用的 SELinux 规则。 |
-| `/data/adb/modules/finasu-sui/` | Sui 载荷模块目录。 |
+| `/data/adb/modules/yojsu-sui/` | Sui 载荷模块目录。 |
 | `/data/adb/ksu/sui/` | Sui 状态、启动标记、管理器身份与守护进程日志。 |
 | `/data/adb/ksu/sui.lock` | Sui 生命周期操作锁。 |
 
 ::::
 
-不要手工删除 `finasu-sui` 目录来“关闭 Sui”；Sui 有独立启停、卸载和载荷管理流程，见 [Sui 使用指南](/builtin/sui/)。
+不要手工删除 `yojsu-sui` 目录来“关闭 Sui”；Sui 有独立启停、卸载和载荷管理流程，见 [Sui 使用指南](/builtin/sui/)。
 
 ## 日志
 

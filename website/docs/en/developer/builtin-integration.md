@@ -1,6 +1,6 @@
 ---
 title: Built-In Kernel Integration
-description: Combine the FinaSU driver, preinit and trust certificates into a target kernel image
+description: Combine the YOJSU driver, preinit and trust certificates into a target kernel image
 createTime: 2026/10/25 00:00:00
 permalink: /en/developer/builtin-integration/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="CONFIG_KSU=y" type="tip" /> <Badge text="Signature must match" type="warning" /> <Badge text="Back up the boot image" type="danger" />
 
-Built-In compiles the FinaSU driver directly into the target kernel image instead of loading it via `kernelsu.ko` after boot. It shares the same driver source and Manager interfaces with LKM; ==a Built-In kernel can also select the Tracepoint or SUSFS Inline syscall backend at build time==, and it differs in the boot image location and failure recovery path.
+Built-In compiles the YOJSU driver directly into the target kernel image instead of loading it via `kernelsu.ko` after boot. It shares the same driver source and Manager interfaces with LKM; ==a Built-In kernel can also select the Tracepoint or SUSFS Inline syscall backend at build time==, and it differs in the boot image location and failure recovery path.
 
 :::: table Built-In vs LKM
 
@@ -28,7 +28,7 @@ Built-In compiles the FinaSU driver directly into the target kernel image instea
 
 ::::
 
-The switch procedure for a device that already has root is not repeated here. First follow [Switching to FinaSU](/en/guide/switch/kernelsu/) to find out where the old driver lives, then choose LKM or Built-In.
+The switch procedure for a device that already has root is not repeated here. First follow [Switching to YOJSU](/en/guide/switch/kernelsu/) to find out where the old driver lives, then choose LKM or Built-In.
 
 ## Prerequisites
 
@@ -49,7 +49,7 @@ The hard Kconfig dependencies are:
 | Option | Reason |
 | --- | --- |
 | `CONFIG_KSU=y` | compile the driver into the kernel |
-| `CONFIG_KPROBES=y` | hard dependency for FinaSU; required by the Tracepoint backend and retained kprobe features |
+| `CONFIG_KPROBES=y` | hard dependency for YOJSU; required by the Tracepoint backend and retained kprobe features |
 | `CONFIG_EXT4_FS=y` | the driver depends on `ext4_unregister_sysfs` |
 | `CONFIG_HEADERS_INSTALL=y` | install the target UAPI headers, needed to build the preinit runner |
 
@@ -87,17 +87,17 @@ Run `kernel/setup.sh` from the repository, with the kernel source root as the wo
 ```sh
 cd /path/to/kernel-source
 
-# use the current FinaSU checkout
-/path/to/FinaSU/kernel/setup.sh --dir /path/to/FinaSU
+# use the current YOJSU checkout
+/path/to/YOJSU/kernel/setup.sh --dir /path/to/YOJSU
 
 # or let the script clone/update on its own
-/path/to/FinaSU/kernel/setup.sh
+/path/to/YOJSU/kernel/setup.sh
 ```
 
 Remove the integration changes the script made to the kernel tree:
 
 ```sh
-/path/to/FinaSU/kernel/setup.sh --cleanup
+/path/to/YOJSU/kernel/setup.sh --cleanup
 ```
 
 ::: warning Cleanup Does Not Restore Arbitrary Vendor Changes
@@ -118,7 +118,7 @@ scripts/config --enable EXT4_FS
 scripts/config --enable HEADERS_INSTALL
 ```
 
-Then use the kernel's original build command with the FinaSU arguments appended:
+Then use the kernel's original build command with the YOJSU arguments appended:
 
 ```sh
 make ... \
@@ -145,7 +145,7 @@ make ... \
 
 4. **Produce a flashable image**
 
-   Use the device's original image packaging method. FinaSU does not require a specific flasher; `AnyKernel3`, `magiskboot` or vendor tools only wrap the kernel image.
+   Use the device's original image packaging method. YOJSU does not require a specific flasher; `AnyKernel3`, `magiskboot` or vendor tools only wrap the kernel image.
 
 5. **Verify on a recoverable device first**
 
@@ -207,13 +207,13 @@ The current `KERNEL_SU_UAPI_VERSION` is `7`. Changing only the kernel structs wi
 
 ## Version String
 
-The kernel build attempts to generate a full version string from the Git information of the FinaSU checkout and expose it to the Manager over the UAPI. If the build tree has no Git metadata for `kernel/`, the version degrades to an unknown value.
+The kernel build attempts to generate a full version string from the Git information of the YOJSU checkout and expose it to the Manager over the UAPI. If the build tree has no Git metadata for `kernel/`, the version degrades to an unknown value.
 
 The version string only identifies the driver source; it does not indicate Built-In/LKM, preinit, late-load, SUSFS state or hook type. Those are reported separately through the capability flags of `GET_INFO`.
 
 ## SUSFS Integration
 
-The FinaSU repository does not contain a kernel-side SUSFS implementation. To enable kernel-integrated SUSFS you must apply a SUSFS patch that strictly matches the version to the target kernel, and enable this in the FinaSU build:
+The YOJSU repository does not contain a kernel-side SUSFS implementation. To enable kernel-integrated SUSFS you must apply a SUSFS patch that strictly matches the version to the target kernel, and enable this in the YOJSU build:
 
 ```text
 CONFIG_KSU=y
@@ -227,7 +227,7 @@ This configuration still uses the default Tracepoint backend. To select Inline a
 CONFIG_KSU_HOOK_SUSFS_INLINE=y
 ```
 
-The matching kernel patch must then call FinaSU directly. The build runs `kernel/tools/check_susfs_inline.sh` against the kernel source that is actually being compiled; missing `ksu_handle_*` calls, old hook names or a conflicting `CONFIG_KSU_MANUAL_HOOK` reference fail the build.
+The matching kernel patch must then call YOJSU directly. The build runs `kernel/tools/check_susfs_inline.sh` against the kernel source that is actually being compiled; missing `ksu_handle_*` calls, old hook names or a conflicting `CONFIG_KSU_MANUAL_HOOK` reference fail the build.
 
 | Path | Direct entry |
 | --- | --- |
@@ -240,9 +240,9 @@ The matching kernel patch must then call FinaSU directly. The build runs `kernel
 | reboot / supercall | `ksu_handle_sys_reboot` |
 | setresuid | `ksu_handle_setresuid` |
 
-This repository provides the SUSFS integration points, the SELinux helper symbols and the configuration layer; `fs/susfs.c`, `include/linux/susfs.h` and the path hooks for each kernel version come from an external SUSFS project. A patch for one kernel version cannot be used directly on another version, and the driver-side interface in FinaSU is not a complete SUSFS implementation.
+This repository provides the SUSFS integration points, the SELinux helper symbols and the configuration layer; `fs/susfs.c`, `include/linux/susfs.h` and the path hooks for each kernel version come from an external SUSFS project. A patch for one kernel version cannot be used directly on another version, and the driver-side interface in YOJSU is not a complete SUSFS implementation.
 
-There is also an external `susfs-lkm` approach: it implements the SUSFS side as a loadable kernel module, which the kernel module loader can manage or which can be delivered as a Magisk/FinaSU module. It may differ from source-integrated versions in visible features, hook coverage and compatibility; the capabilities still depend on the specific `susfs-lkm` version and the kernel. Do not describe it as fully equivalent to the kernel patch version.
+There is also an external `susfs-lkm` approach: it implements the SUSFS side as a loadable kernel module, which the kernel module loader can manage or which can be delivered as a Magisk/YOJSU module. It may differ from source-integrated versions in visible features, hook coverage and compatibility; the capabilities still depend on the specific `susfs-lkm` version and the kernel. Do not describe it as fully equivalent to the kernel patch version.
 
 ::: warning SUSFS Is Not an Ordinary Built-In Capability
 
@@ -291,4 +291,4 @@ No. KMI, kernel configuration, partition layout, AVB and vendor patches may all 
 - [Built-In installation](/en/guide/install/built-in/): partitions, flashing and recovery flow for installers.
 - [SuperCall & UAPI](/en/developer/supercall/): driver FD, ioctl permissions and ABI synchronization.
 - [SUSFS](/en/builtin/susfs/): source integration, hook types and SUSFS-LKM boundaries.
-- [Build FinaSU](/en/developer/build/): LKM, payloads, APK and the final release flow.
+- [Build YOJSU](/en/developer/build/): LKM, payloads, APK and the final release flow.

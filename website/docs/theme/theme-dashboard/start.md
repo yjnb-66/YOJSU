@@ -29,7 +29,7 @@ flowchart TD
     F --> G["首页底部卡片"]
 ```
 
-Dashboard 当前没有根据宽度变成双列。即使平板宽度满足 600dp，Hero、计数和系统信息仍按纵向排列；这与 FolkPatch 某些参考布局的实现差异应以 FinaSU 当前源码为准。
+Dashboard 当前没有根据宽度变成双列。即使平板宽度满足 600dp，Hero、计数和系统信息仍按纵向排列；这与 FolkPatch 某些参考布局的实现差异应以 YOJSU 当前源码为准。
 
 ## Hero
 

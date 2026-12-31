@@ -1,7 +1,7 @@
 ---
 title: Dark Mode, Colors & Titles
 icon: material-symbols:palette-outline
-description: FinaSU light and dark mode, accent color, color standard, color style, wallpaper extraction and top bar title
+description: YOJSU light and dark mode, accent color, color standard, color style, wallpaper extraction and top bar title
 createTime: 2026/10/24 00:00:00
 permalink: /en/theme/global/theme-style/
 copyright:
@@ -49,7 +49,7 @@ The theme protocol additionally accepts 5 FolkPatch color tokens:
 light_blue light_green lime deep_orange ink_wash
 ```
 
-A FinaSU export writes both `customColor` and the exact `finasu_keyColor`. The first gives compatible implementations a recognizable catalog entry; the second lets FinaSU keep arbitrary ARGB precision when the theme is imported back.
+A YOJSU export writes both `customColor` and the exact `yojsu_keyColor`. The first gives compatible implementations a recognizable catalog entry; the second lets YOJSU keep arbitrary ARGB precision when the theme is imported back.
 
 :::: warning Wallpaper extraction takes priority over the accent color
 
@@ -63,7 +63,7 @@ When the wallpaper master switch is on, the current page has a usable image back
 
 :::: field MD3 2021
 @type `colorStandard=MD3_2021`
-Uses the Material Design 3 2021 color standard. The FinaSU `classic` generation mode also prefers the built-in FolkPatch color table.
+Uses the Material Design 3 2021 color standard. The YOJSU `classic` generation mode also prefers the built-in FolkPatch color table.
 ::::
 
 :::: field M3E 2025

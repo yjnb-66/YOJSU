@@ -548,7 +548,7 @@ enum Feature {
         id: String,
     },
 
-    /// Show shared feature values changed outside FinaSU since boot
+    /// Show shared feature values changed outside YOJSU since boot
     Changes,
 
     /// Load configuration from file and apply to kernel

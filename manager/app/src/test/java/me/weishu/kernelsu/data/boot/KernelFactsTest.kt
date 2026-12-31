@@ -12,7 +12,7 @@ class KernelFactsTest {
             """
             {
               "schema": 1,
-              "parser": "finasu-boot-facts/1",
+              "parser": "yojsu-boot-facts/1",
               "read_at": "2026-10-29T00:00:00Z",
               "current_slot": "a",
               "slot_evidence": [

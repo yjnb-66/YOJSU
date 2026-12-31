@@ -99,10 +99,10 @@ class HomeViewModel(
                 if (status == RootShellStatus.Ready) {
                     refreshSusfs()
                     refreshMount()
-                    // Verification hook: `settings put global fina_sui_fake_request 1` replays a prompt.
+                    // Verification hook: `settings put global yojsu_sui_fake_request 1` replays a prompt.
                     val fake = android.provider.Settings.Global.getInt(
                         ksuApp.contentResolver,
-                        "fina_sui_fake_request",
+                        "yojsu_sui_fake_request",
                         0,
                     ) == 1
                     if (fake) {

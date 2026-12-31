@@ -5,7 +5,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** Schema identifier of an allow-list export document. */
-const val ALLOWLIST_SCHEMA = "finasu.allowlist"
+const val ALLOWLIST_SCHEMA = "yojsu.allowlist"
 
 internal const val LEGACY_ALLOWLIST_SCHEMA = "folksu.allowlist"
 

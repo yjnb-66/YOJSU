@@ -55,7 +55,7 @@ The bottom card has four modes:
 
 | Mode | What is actually shown |
 | --- | --- |
-| Learn about FinaSU | One info card that opens the FinaSU website |
+| Learn about YOJSU | One info card that opens the YOJSU website |
 | Support development and KernelSU | A donation entry and a KernelSU documentation entry |
 | Custom | A title, subtitle and HTTP(S) link filled in by the user |
 | Hidden | Not drawn, and no empty placeholder is kept |

@@ -13,7 +13,7 @@ class WebDavMultiStatusTest {
         <?xml version="1.0" encoding="utf-8"?>
         <D:multistatus xmlns:D="DAV:">
           <D:response>
-            <D:href>/dav/FinaSU/boot/</D:href>
+            <D:href>/dav/YOJSU/boot/</D:href>
             <D:propstat>
               <D:prop>
                 <D:resourcetype><D:collection/></D:resourcetype>
@@ -22,7 +22,7 @@ class WebDavMultiStatusTest {
             </D:propstat>
           </D:response>
           <D:response>
-            <D:href>/dav/FinaSU/boot/boot-stock-abc.img</D:href>
+            <D:href>/dav/YOJSU/boot/boot-stock-abc.img</D:href>
             <D:propstat>
               <D:prop>
                 <D:resourcetype/>
@@ -41,7 +41,7 @@ class WebDavMultiStatusTest {
 
         assertEquals(2, resources.size)
         assertTrue(resources[0].isCollection)
-        assertEquals("/dav/FinaSU/boot/", resources[0].href)
+        assertEquals("/dav/YOJSU/boot/", resources[0].href)
         assertFalse(resources[1].isCollection)
         assertEquals(67_108_864L, resources[1].contentLength)
         assertNotNull(resources[1].lastModifiedEpochMs)
@@ -76,22 +76,22 @@ class WebDavHrefTest {
 
     @Test
     fun `keeps a plain path`() {
-        assertEquals("/dav/FinaSU/boot/x.img", WebDavHref.toPath("/dav/FinaSU/boot/x.img"))
+        assertEquals("/dav/YOJSU/boot/x.img", WebDavHref.toPath("/dav/YOJSU/boot/x.img"))
     }
 
     @Test
     fun `relativize strips the base path`() {
-        assertEquals("boot/x.img", WebDavHref.relativize("/dav/FinaSU", "/dav/FinaSU/boot/x.img"))
+        assertEquals("boot/x.img", WebDavHref.relativize("/dav/YOJSU", "/dav/YOJSU/boot/x.img"))
     }
 
     @Test
     fun `relativize treats the base itself as empty`() {
-        assertEquals("", WebDavHref.relativize("/dav/FinaSU/", "/dav/FinaSU"))
+        assertEquals("", WebDavHref.relativize("/dav/YOJSU/", "/dav/YOJSU"))
     }
 
     @Test
     fun `relativize rejects siblings outside the base`() {
-        assertNull(WebDavHref.relativize("/dav/FinaSU", "/dav/FinaSUOther/x.img"))
+        assertNull(WebDavHref.relativize("/dav/YOJSU", "/dav/YOJSUOther/x.img"))
     }
 
     @Test

@@ -1,6 +1,6 @@
 ---
 title: FAQ
-description: Common questions about FinaSU installation, root, modules, updates and troubleshooting
+description: Common questions about YOJSU installation, root, modules, updates and troubleshooting
 createTime: 2026/10/24 00:00:00
 permalink: /en/guide/faq/
 copyright:
@@ -32,7 +32,7 @@ If the device currently gets root from Magisk, KernelSU or one of its forks, or 
 
 | Stage | Common questions | Read first |
 | --- | --- | --- |
-| Learning about FinaSU | What it is, how it relates to KernelSU/Magisk | [Basic Questions](#basic-questions) |
+| Learning about YOJSU | What it is, how it relates to KernelSU/Magisk | [Basic Questions](#basic-questions) |
 | Before installing | Device support, bootloader, which option to pick | [Install and Boot](#install-and-boot) |
 | After installing | Will not boot, root does not work, authorization prompt | [Root and Permissions](#root-and-permissions) |
 | Modules | Module does not work, boot loop, Zygisk/Sui/SUSFS | [Modules and Engines](#modules-and-engines) |
@@ -43,9 +43,9 @@ If the device currently gets root from Magisk, KernelSU or one of its forks, or 
 
 ## Basic Questions
 
-### What is FinaSU?
+### What is YOJSU?
 
-FinaSU is a downstream fork of the KernelSU family in which the core root decision happens in the kernel. It provides a kernel-level `su` with an allowlist, Folk Mount, App Profile, FolkZygisk, Sui, SUSFS capability interfaces, NoMount, `.fpt` themes and a module repository.
+YOJSU is a downstream fork of the KernelSU family in which the core root decision happens in the kernel. It provides a kernel-level `su` with an allowlist, Folk Mount, App Profile, FolkZygisk, Sui, SUSFS capability interfaces, NoMount, `.fpt` themes and a module repository.
 
 ::: important It is not just a Manager
 
@@ -53,17 +53,17 @@ The Manager APK only handles the interface, authorization and payload publishing
 
 :::
 
-### How do FinaSU, KernelSU and Magisk relate?
+### How do YOJSU, KernelSU and Magisk relate?
 
-Like the KernelSU family, FinaSU has the kernel make the final authorization decision; Magisk provides root by patching the boot image and running a daemon in userspace. The Managers, module mounting and boot chain modifications of the three must not be mixed at will.
+Like the KernelSU family, YOJSU has the kernel make the final authorization decision; Magisk provides root by patching the boot image and running a daemon in userspace. The Managers, module mounting and boot chain modifications of the three must not be mixed at will.
 
 ::: warning Do not keep two root solutions at once
 
-When FinaSU, Magisk, KernelSU or its forks, and APatch/KernelPatch take over the boot chain at the same time, you can get authorization errors, module conflicts or a failure to boot. Remove the old solution before switching.
+When YOJSU, Magisk, KernelSU or its forks, and APatch/KernelPatch take over the boot chain at the same time, you can get authorization errors, module conflicts or a failure to boot. Remove the old solution before switching.
 
 :::
 
-### Which devices does FinaSU support?
+### Which devices does YOJSU support?
 
 The official prebuilt LKM currently covers these KMIs:
 
@@ -133,11 +133,11 @@ Flashing different boot images one after another widens the damage. If you have 
 
 :::
 
-### Can I keep an existing root and install FinaSU alongside it?
+### Can I keep an existing root and install YOJSU alongside it?
 
 Not recommended. LKM, Built-In and an older root may modify the boot chain or the kernel entry at the same time. A device that already has root should first restore the old driver as described in the switching article, then install using the target option.
 
-The only transitional exception: if the old LKM still provides a working root shell and the target partition matches the old LKM, you can replace it with FinaSU's "direct install"; reboot and remove the old Manager as soon as it finishes. See [Switching from KernelSU](/en/guide/switch/kernelsu/) for the exact conditions.
+The only transitional exception: if the old LKM still provides a working root shell and the target partition matches the old LKM, you can replace it with YOJSU's "direct install"; reboot and remove the old Manager as soon as it finishes. See [Switching from KernelSU](/en/guide/switch/kernelsu/) for the exact conditions.
 
 ## Root and Permissions
 
@@ -192,17 +192,17 @@ Check:
 - Whether Folk Mount is set to "mount disabled".
 - Whether the module needs a reboot before it works.
 - Whether the Zygisk, Sui or configuration app the module depends on is ready.
-- Whether the module supports FinaSU's mount method.
+- Whether the module supports YOJSU's mount method.
 
 ### The device will not boot after installing a module
 
-When the device starts booting and the screen has just lit up, quickly press and release the volume down key 3 times to try to enter FinaSU safe mode.
+When the device starts booting and the screen has just lit up, quickly press and release the volume down key 3 times to try to enter YOJSU safe mode.
 
 **If that still fails**, restore the stock boot partition and give the boot-stage logs to the module author. If the failure comes from a wrong LKM or KMI, the volume key safe mode may never get a chance to run.
 
 ### What is a Metamodule and do I need one?
 
-A Metamodule takes over the mount or installation flow for regular modules, and only one can be enabled at a time. The built-in Folk Mount in FinaSU already handles regular modules; install a Metamodule only when you need a specific mount implementation.
+A Metamodule takes over the mount or installation flow for regular modules, and only one can be enabled at a time. The built-in Folk Mount in YOJSU already handles regular modules; install a Metamodule only when you need a specific mount implementation.
 
 ### What is the difference between Folk Mount and NoMount?
 
@@ -210,19 +210,19 @@ Folk Mount is the engine that selects a mount provider and injects modules; NoMo
 
 ### What is FolkZygisk and do I need another Zygisk provider?
 
-FolkZygisk is the built-in Zygisk engine. Enable it and reboot to run Zygisk modules; when an external provider is detected, the built-in engine steps aside. FinaSU keeps only one active Zygisk implementation.
+FolkZygisk is the built-in Zygisk engine. Enable it and reboot to run Zygisk modules; when an external provider is detected, the built-in engine steps aside. YOJSU keeps only one active Zygisk implementation.
 
-### Does FinaSU support Xposed?
+### Does YOJSU support Xposed?
 
 Yes. Install a modern Xposed-derived framework such as LSPosed on an available Zygisk provider. Only one of the built-in FolkZygisk and an external provider can be kept.
 
 ### What is Sui and do I still need Shizuku?
 
-Sui is the built-in Shizuku API backend, so compatible apps do not need a separate Shizuku installation. App permissions, default policy, hiding rules and diagnostics are managed by the FinaSU Manager; Sui depends on the Zygisk backend.
+Sui is the built-in Shizuku API backend, so compatible apps do not need a separate Shizuku installation. App permissions, default policy, hiding rules and diagnostics are managed by the YOJSU Manager; Sui depends on the Zygisk backend.
 
 ### Why can't I find the SUSFS settings?
 
-SUSFS is a kernel-side capability. FinaSU can work with a source-integrated build or an already loaded SUSFS-LKM; when the current kernel does not report support, the related switches are unavailable. FinaSU itself does not provide a SUSFS implementation and does not load the LKM. The source-integrated hook type is fixed at build time as Tracepoint or the ARM64 Built-In-only SUSFS Inline backend and cannot be switched from the Manager.
+SUSFS is a kernel-side capability. YOJSU can work with a source-integrated build or an already loaded SUSFS-LKM; when the current kernel does not report support, the related switches are unavailable. YOJSU itself does not provide a SUSFS implementation and does not load the LKM. The source-integrated hook type is fixed at build time as Tracepoint or the ARM64 Built-In-only SUSFS Inline backend and cannot be switched from the Manager.
 
 ## Update and Uninstall
 
@@ -232,9 +232,9 @@ An OTA replaces the boot image. A/B devices should use "Install to inactive slot
 
 ### The driver is still the old version after updating the Manager
 
-An APK update does not automatically replace an LKM or Built-In driver that has already been flashed. Patch or flash again according to the matching option in [Updating FinaSU](/en/guide/update/); jailbreak mode needs a full reboot and another jailbreak.
+An APK update does not automatically replace an LKM or Built-In driver that has already been flashed. Patch or flash again according to the matching option in [Updating YOJSU](/en/guide/update/); jailbreak mode needs a full reboot and another jailbreak.
 
-### How do I uninstall FinaSU?
+### How do I uninstall YOJSU?
 
 In LKM mode, "uninstall" on the Settings home screen offers a permanent uninstall and a restore of the stock image. The first starts the uninstall flashing flow, the second flashes back the matching stock boot partition; they are not the same operation.
 
@@ -247,7 +247,7 @@ In LKM mode, "uninstall" on the Settings home screen offers a permanent uninstal
 
 :::
 
-Do not delete the whole `/data/adb`; it also holds modules, authorization and FinaSU state.
+Do not delete the whole `/data/adb`; it also holds modules, authorization and YOJSU state.
 
 ## Reporting Issues
 
@@ -259,7 +259,7 @@ Do not delete the whole `/data/adb`; it also holds modules, authorization and Fi
 | --- | --- |
 | Device and system | Model, Android version, system build |
 | Kernel | Kernel version, full KMI |
-| FinaSU | Manager version, kernel build version, run mode |
+| YOJSU | Manager version, kernel build version, run mode |
 | Installation | LKM / Built-In / Jailbreak, the partition actually modified |
 | Modules | Names and versions of the relevant modules |
 | Reproduction | Steps, expected result, actual result |
@@ -271,7 +271,7 @@ A single screenshot is usually not enough to locate a problem. If the issue invo
 
 ## Quick Q&A
 
-::: chat title="FinaSU quick Q&A"
+::: chat title="YOJSU quick Q&A"
 {User}
 Can I get root by installing only the Manager APK?
 
@@ -315,7 +315,7 @@ The APK only updates the userspace; the driver must be updated separately accord
 - [LKM Installation](/en/guide/install/lkm/)
 - [Built-In Installation](/en/guide/install/built-in/)
 - [Jailbreak Mode Installation](/en/guide/install/jailbreak/)
-- [Updating FinaSU](/en/guide/update/)
+- [Updating YOJSU](/en/guide/update/)
 - [Bootloop Rescue](/en/guide/rescue-bootloop/)
 - [Switching from Magisk](/en/guide/switch/magisk/)
 - [Switching from KernelSU](/en/guide/switch/kernelsu/)

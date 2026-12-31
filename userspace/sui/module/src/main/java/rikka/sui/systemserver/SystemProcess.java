@@ -28,7 +28,7 @@ import androidx.annotation.Keep;
 import androidx.annotation.NonNull;
 import java.util.Arrays;
 import rikka.sui.server.SuiConfig;
-import rikka.sui.server.FinasuManagerGate;
+import rikka.sui.server.YojsuManagerGate;
 import rikka.sui.util.ParcelUtils;
 
 public final class SystemProcess {
@@ -144,7 +144,7 @@ public final class SystemProcess {
         }
         permissionSnapshot =
                 new PermissionSnapshot(newHidden, newRoot, newDenied, newShell, newDefaultFlags, legacyCompatEnabled);
-        FinasuManagerGate.apply(managerPackage, managerUid, managerCertificate);
+        YojsuManagerGate.apply(managerPackage, managerUid, managerCertificate);
         LOGGER.d(
                 "synced %d hidden, %d root, %d denied, %d shell uids, defaultFlags=%d, legacy=%s",
                 newHidden.length,
@@ -190,7 +190,7 @@ public final class SystemProcess {
     }
 
     public static boolean isUidHiddenEffective(int uid) {
-        return !FinasuManagerGate.accepts(uid)
+        return !YojsuManagerGate.accepts(uid)
                 && (getEffectivePermissionFlags(uid) & SuiConfig.FLAG_HIDDEN) != 0;
     }
 
@@ -214,14 +214,14 @@ public final class SystemProcess {
         PermissionSnapshot snapshot = permissionSnapshot;
         return new org.json.JSONObject()
                 .put("uid", uid)
-                .put("manager_identity", new org.json.JSONArray(FinasuManagerGate.snapshot()))
+                .put("manager_identity", new org.json.JSONArray(YojsuManagerGate.snapshot()))
                 .put("hidden_member", contains(snapshot.hidden, uid))
                 .put("root_member", contains(snapshot.root, uid))
                 .put("denied_member", contains(snapshot.denied, uid))
                 .put("shell_member", contains(snapshot.shell, uid))
                 .put("default_flags", snapshot.defaultFlags)
                 .put("effective_flags", getEffectivePermissionFlags(uid))
-                .put("manager_verified", FinasuManagerGate.accepts(uid))
+                .put("manager_verified", YojsuManagerGate.accepts(uid))
                 .put("root_binder_alive", BridgeService.get() != null && BridgeService.get().asBinder().pingBinder())
                 .put("shell_binder_alive", BridgeService.getShell() != null && BridgeService.getShell().asBinder().pingBinder())
                 .toString();

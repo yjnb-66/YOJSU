@@ -1,7 +1,7 @@
 ---
 title: 分享主题
 icon: material-symbols:share-outline
-description: 分发 FinaSU .fpt、接收者导入和跨 FolkPatch 兼容注意事项
+description: 分发 YOJSU .fpt、接收者导入和跨 FolkPatch 兼容注意事项
 createTime: 2026/10/24 00:00:00
 permalink: /theme/export/share/
 category: 主题
@@ -19,7 +19,7 @@ copyright:
 
 <Badge text="单一 .fpt 文件" type="tip" /> <Badge text="先验证再公开" type="warning" /> <Badge text="没有来源签名" type="danger" />
 
-`.fpt` 把 `theme.json` 和资源封装在一个文件中，适合通过网盘、即时通信、项目社区或兼容主题索引分发。接收者最终仍需用 FinaSU 完成导入确认。
+`.fpt` 把 `theme.json` 和资源封装在一个文件中，适合通过网盘、即时通信、项目社区或兼容主题索引分发。接收者最终仍需用 YOJSU 完成导入确认。
 
 ## 分享前
 
@@ -44,7 +44,7 @@ copyright:
 | 作者 | 名称或团队 |
 | 目标设备 | 手机、平板，或两者 |
 | 推荐布局 | Circle、Grid、Focus、Dashboard、Stats |
-| FinaSU 版本 | 测试过的管理器版本 |
+| YOJSU 版本 | 测试过的管理器版本 |
 | 已知限制 | “只适配 Focus”“视频较大”“字体不含完整 CJK” |
 | 文件校验值 | 可选的 SHA-256 |
 
@@ -57,7 +57,7 @@ copyright:
 :::: steps
 
 1. 保存完整的 `.fpt` 文件，不要在线预览或让聊天软件自动改名。
-2. 在文件管理器中用 FinaSU 打开该文件，或从“设置 → 外观 → 壁纸 → 导入主题包”选择。
+2. 在文件管理器中用 YOJSU 打开该文件，或从“设置 → 外观 → 壁纸 → 导入主题包”选择。
 3. 核对预览、名称、作者、版本、设备类型和资源数量。
 4. 通过主题导入认证后确认应用。
 5. 检查背景、颜色、字体、布局、导航图标、音乐和音效。
@@ -67,15 +67,15 @@ copyright:
 
 ## 跨 FolkPatch 分发
 
-FinaSU 与 FolkPatch 共享大量历史键和 surface 命名，但两边并不是同一份完整实现：
+YOJSU 与 FolkPatch 共享大量历史键和 surface 命名，但两边并不是同一份完整实现：
 
-- `default`、`sign` 在 FinaSU 中映射到 CircleUI；
-- 未知字段和不使用的资源可以保留，但其他实现不保证理解 FinaSU 扩展；
+- `default`、`sign` 在 YOJSU 中映射到 CircleUI；
+- 未知字段和不使用的资源可以保留，但其他实现不保证理解 YOJSU 扩展；
 - 同一字段在两边可能有不同默认值或开关语义；
 - 经过第三方编辑器重新保存后，未知字段可能被丢弃或重写；
 - 某些图片即使关闭显示也可能作为资源保留，跨端后是否保留由对方实现决定。
 
-因此发布时建议明确写“兼容”，而不是承诺“FolkPatch 与 FinaSU 完全无损互通”。
+因此发布时建议明确写“兼容”，而不是承诺“FolkPatch 与 YOJSU 完全无损互通”。
 
 :::: warning 接收者的设备差异
 
@@ -88,7 +88,7 @@ FinaSU 与 FolkPatch 共享大量历史键和 surface 命名，但两边并不�
 ::::: collapse accordion
 
 :::: collapse 不要运行“主题安装脚本”
-FinaSU 主题是平铺资源包，不是模块。任何要求先刷模块、授予 Root 或执行 shell 才能安装的主题，都已经超出本主题格式。
+YOJSU 主题是平铺资源包，不是模块。任何要求先刷模块、授予 Root 或执行 shell 才能安装的主题，都已经超出本主题格式。
 ::::
 
 :::: collapse 不要忽略异常体积

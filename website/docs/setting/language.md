@@ -1,6 +1,6 @@
 ---
 title: 语言
-description: FinaSU 管理器支持的语言与即时切换方式
+description: YOJSU 管理器支持的语言与即时切换方式
 createTime: 2026/10/24 00:00:00
 permalink: /setting/language/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="20 个选项" type="tip" /> <Badge text="即时切换" type="warning" />
 
-“应用语言”选择 FinaSU 管理器界面使用的语言。切换采用热更新：选择后立即重建当前界面并加载语言资源，不需要退出管理器，更不需要重启设备。
+“应用语言”选择 YOJSU 管理器界面使用的语言。切换采用热更新：选择后立即重建当前界面并加载语言资源，不需要退出管理器，更不需要重启设备。
 
 ::: info 只改管理器界面
 

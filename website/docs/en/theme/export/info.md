@@ -1,7 +1,7 @@
 ---
 title: Export Theme
 icon: material-symbols:save-as-outline
-description: Export entry points, metadata, resource scope, save location and limits for FinaSU .fpt
+description: Export entry points, metadata, resource scope, save location and limits for YOJSU .fpt
 createTime: 2026/10/24 00:00:00
 permalink: /en/theme/export/info/
 category: Themes
@@ -56,7 +56,7 @@ The name is only checked for being non-empty. Characters unsuitable for a file n
 | Navigation icons | `nav_icon_<page>.png` and `navIcons` | When custom navigation icons are enabled and the files exist |
 | Music | The actual file name of the current music and the playback fields | When music is enabled and the file exists |
 | Sound effects | The actual local sound effect file name or `sound_effect_preset_<Preset>.wav` | When touch sound effects are enabled and the resource exists |
-| Settings | Colors, layout, Stats top area, status tag, language and more | Current FinaSU theme fields |
+| Settings | Colors, layout, Stats top area, status tag, language and more | Current YOJSU theme fields |
 
 :::::
 
@@ -84,7 +84,7 @@ The theme import notes state explicitly that they remain device settings. Do not
 The Manager writes to the public downloads collection through `MediaStore.Downloads`:
 
 ```text
-Download/FinaSU/Themes/<theme name>.fpt
+Download/YOJSU/Themes/<theme name>.fpt
 ```
 
 The default base name is `wallpaper.fpt`, but the normal export dialog generates the file name from the theme name. `application/octet-stream` is chosen to stop some download providers from renaming the unknown `.fpt` extension to `.bin`.
@@ -127,11 +127,11 @@ The name is the only required metadata. Enter a non-empty name and export again.
 ::::
 
 :::: collapse The file does not appear in the expected directory
-On some systems the downloads directory needs the media library to refresh first. Confirm that `FinaSU/Themes` exists in the system Downloads, then check storage permission and free space.
+On some systems the downloads directory needs the media library to refresh first. Confirm that `YOJSU/Themes` exists in the system Downloads, then check storage permission and free space.
 ::::
 
 :::: collapse The file extension becomes `.bin`
-This should only happen in other SAF write flows. The current FinaSU export to Downloads explicitly keeps the `.fpt` name; if it is still rewritten, save the file, restore the extension manually and verify again.
+This should only happen in other SAF write flows. The current YOJSU export to Downloads explicitly keeps the `.fpt` name; if it is still rewritten, save the file, restore the extension manually and verify again.
 ::::
 
 :::: collapse The package is unusually large after export

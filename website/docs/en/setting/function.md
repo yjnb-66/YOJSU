@@ -26,7 +26,7 @@ Open Manager → Settings → tap the first entry in the second row, **Features*
 
 ```mermaid
 flowchart TD
-    A["FinaSU kernel driver"] --> B["Root / App Profile"]
+    A["YOJSU kernel driver"] --> B["Root / App Profile"]
     A --> C["Folk Mount picks the mount backend"]
     C --> D["Built-in Magic Mount"]
     C --> E["Metamodule"]
@@ -127,7 +127,7 @@ For the dynamic manager flow, see [Dynamic Manager](/en/manager/dynamic-manager/
 
 ## FolkZygisk
 
-FolkZygisk is the Zygisk backend driven by FinaSU, used to inject Zygisk modules into Android app processes.
+FolkZygisk is the Zygisk backend driven by YOJSU, used to inject Zygisk modules into Android app processes.
 
 The status line may show:
 
@@ -151,9 +151,9 @@ See [FolkZygisk](/en/builtin/folkzygisk/).
 
 <Badge text="Requires a Zygisk backend" type="warning" />
 
-Sui is the Shizuku API backend built into FinaSU. Sui is not a Zygisk provider itself; ==it must rely on a working Zygisk backend to run==. You can use the built-in FolkZygisk or an external compatible Zygisk provider; either can serve as Sui's backend.
+Sui is the Shizuku API backend built into YOJSU. Sui is not a Zygisk provider itself; ==it must rely on a working Zygisk backend to run==. You can use the built-in FolkZygisk or an external compatible Zygisk provider; either can serve as Sui's backend.
 
-The practical difference between an external and a built-in provider is this: ==Sui can run, but FinaSU cannot verify the injection result of that external provider==. The status may therefore read "external provider enabled, but injection unverified", which does not mean Sui is necessarily unusable.
+The practical difference between an external and a built-in provider is this: ==Sui can run, but YOJSU cannot verify the injection result of that external provider==. The status may therefore read "external provider enabled, but injection unverified", which does not mean Sui is necessarily unusable.
 
 The Features page is where you:
 
@@ -349,7 +349,7 @@ Check the Zygisk injection state for this boot. Enabled is the choice for the ne
 Can Sui work with an external Zygisk provider?
 
 {.}
-Yes. Sui relies on a working Zygisk backend, and both the built-in FolkZygisk and external compatible providers can serve. The only difference is that FinaSU cannot verify the external provider's injection result.
+Yes. Sui relies on a working Zygisk backend, and both the built-in FolkZygisk and external compatible providers can serve. The only difference is that YOJSU cannot verify the external provider's injection result.
 
 {User}
 Why can every app see modules after switching to NoMount?

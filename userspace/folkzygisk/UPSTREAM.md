@@ -1,6 +1,6 @@
 # FolkZygisk upstream provenance
 
-FolkZygisk is FinaSU's built-in adaptation of ReZygisk. Upstream source and
+FolkZygisk is YOJSU's built-in adaptation of ReZygisk. Upstream source and
 contributor notices are retained; this directory does not contain Zygisk Next.
 
 External provider recognition uses module IDs, not display names. Zygisk Next,
@@ -29,7 +29,7 @@ code is imported by this integration.
 
 Original authors include The PerformanC Organization and ThePedroo; see
 individual source headers and the upstream repositories for contributions.
-No copyright notices have been replaced with FinaSU attribution.
+No copyright notices have been replaced with YOJSU attribution.
 
 ## Retained license terms
 
@@ -38,10 +38,10 @@ AGPLv3-or-later. Upstream fixed that in `61581dd`, but this tree doesn't
 include that change yet. CSOLoader is AGPLv3, so don't describe the combined
 engine as GPL-only. Keep both license texts and the original notices; binary
 releases need matching modified source, vendored dependencies and build
-instructions. FinaSU modifications below date from 2026-10-11, last updated
+instructions. YOJSU modifications below date from 2026-10-11, last updated
 2026-12-20.
 
-## FinaSU modifications
+## YOJSU modifications
 
 - Added standalone engine-only build and staging targets. These do not install
   a module, run its installer or start injection.

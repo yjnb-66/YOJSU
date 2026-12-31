@@ -1,6 +1,6 @@
 ---
 title: Network Isolation
-description: Per-UID network isolation modes, exception addresses, blocked events and boundaries in FinaSU
+description: Per-UID network isolation modes, exception addresses, blocked events and boundaries in YOJSU
 createTime: 2026/10/25 00:00:00
 permalink: /en/builtin/net-isolate/
 copyright:
@@ -104,7 +104,7 @@ Apps sharing a UID on Android are isolated together. Selecting one app in the li
 
 ### Manager Exemption
 
-UID 0 is permanently exempt. The FinaSU Manager is always exempt, including the Manager identity inside a work profile, so that isolating the Manager cannot leave you unable to return to the page to turn the feature off.
+UID 0 is permanently exempt. The YOJSU Manager is always exempt, including the Manager identity inside a work profile, so that isolating the Manager cannot leave you unable to return to the page to turn the feature off.
 
 ### 32-bit Coverage
 

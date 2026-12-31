@@ -1,6 +1,6 @@
 ---
 title: FolkZygisk
-description: FinaSU 内置 Zygisk 引擎的选择、注入状态、启动保护与排错
+description: YOJSU 内置 Zygisk 引擎的选择、注入状态、启动保护与排错
 createTime: 2026/10/25 00:00:00
 permalink: /builtin/folkzygisk/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="Zygisk 提供者" type="info" /> <Badge text="下次启动选择" type="warning" /> <Badge text="支持 32/64 位" type="tip" />
 
-==FolkZygisk 是 FinaSU 内置的 Zygisk 提供者==。它在启动阶段向 Zygote 注入 Zygisk 运行组件，使安装在模块目录中的 Zygisk 模块能够进入应用进程。它本身就是 Sui 可使用的后端之一，但 Sui 不是它唯一的使用者。
+==FolkZygisk 是 YOJSU 内置的 Zygisk 提供者==。它在启动阶段向 Zygote 注入 Zygisk 运行组件，使安装在模块目录中的 Zygisk 模块能够进入应用进程。它本身就是 Sui 可使用的后端之一，但 Sui 不是它唯一的使用者。
 
 ::: important 开关不是“当前已注入”
 
@@ -26,7 +26,7 @@ copyright:
 
 ```mermaid
 flowchart LR
-    A["FinaSU 启动流程"] --> B{"存在外部 Zygisk 提供者?"}
+    A["YOJSU 启动流程"] --> B{"存在外部 Zygisk 提供者?"}
     B -->|是| C["FolkZygisk 让位"]
     B -->|否| D["启动 FolkZygisk monitor"]
     D --> E["按 ABI 启动守护进程"]
@@ -52,7 +52,7 @@ Zygisk 模块和 Zygisk 提供者是两类东西：
 
 2. **检查外部提供者**
 
-   如果列表中出现外部提供者，下一次启动会由外部实现接管。FinaSU 不会修改、卸载或重写该模块。
+   如果列表中出现外部提供者，下一次启动会由外部实现接管。YOJSU 不会修改、卸载或重写该模块。
 
 3. **打开开关**
 
@@ -70,7 +70,7 @@ Zygisk 模块和 Zygisk 提供者是两类东西：
 
 ::: tip Sui 用户注意
 
-FinaSU 驱动可用、FolkZygisk 开关开启，并不自动等于 Sui 可用。还要确认本次启动确实有 Zygisk 提供者工作，然后检查 Sui 自身的服务状态。
+YOJSU 驱动可用、FolkZygisk 开关开启，并不自动等于 Sui 可用。还要确认本次启动确实有 Zygisk 提供者工作，然后检查 Sui 自身的服务状态。
 
 :::
 
@@ -92,7 +92,7 @@ FolkZygisk 在启动时扫描模块安装目录和待更新目录。发现被识
 | --- | --- |
 | 当前启动 | 外部提供者在启动阶段优先；内置 FolkZygisk 不启动注入 |
 | Sui | 外部兼容提供者可以作为 Sui 后端，Sui 能运行 |
-| 注入验证 | FinaSU 无法验证外部提供者的完整注入结果 |
+| 注入验证 | YOJSU 无法验证外部提供者的完整注入结果 |
 | 模块管理 | FolkZygisk 不会替你更新、禁用或修复外部提供者 |
 | 恢复内置 | 移除或禁用外部提供者后，下一次启动重新选择 |
 
@@ -181,9 +181,9 @@ FolkZygisk 会为每次启动尝试写入保护记录。连续三次失败后，
 
 ## 安全模式与 Magisk
 
-检测到安全模式或 Magisk 时，启动阶段会跳过内置 Zygisk 注入。这是为了避免把另一套 Root 环境的启动流程与 FinaSU 叠加。
+检测到安全模式或 Magisk 时，启动阶段会跳过内置 Zygisk 注入。这是为了避免把另一套 Root 环境的启动流程与 YOJSU 叠加。
 
-如果同时存在 Magisk 与 FinaSU，不要把 FolkZygisk 状态当作唯一的 Root 或模块诊断入口。先处理两套 Root 的共存关系。
+如果同时存在 Magisk 与 YOJSU，不要把 FolkZygisk 状态当作唯一的 Root 或模块诊断入口。先处理两套 Root 的共存关系。
 
 ## 模块与兼容性
 
@@ -232,7 +232,7 @@ Zygisk 模块仍然属于普通模块系统。模块文件在 `/data/adb/modules
 
 ### 显示外部提供者接管，Sui 还能用吗
 
-可以，外部提供者兼容时 Sui 可以运行。但 FinaSU 无法验证外部提供者的注入结果，需要在 Sui 和兼容应用中实际验证。
+可以，外部提供者兼容时 Sui 可以运行。但 YOJSU 无法验证外部提供者的注入结果，需要在 Sui 和兼容应用中实际验证。
 
 ### 失败三次后怎样重新尝试
 
@@ -283,4 +283,4 @@ Zygisk 模块仍然属于普通模块系统。模块文件在 `/data/adb/modules
 - 修改提供者或模块后完整重启一次。
 - 连续失败时先读失败代码，不要靠第四次、第五次重启碰运气。
 - 不把“Sui 能启动”当作 FolkZygisk 注入一定健康的证明。
-- 外部提供者的日志与兼容性由外部实现负责，FinaSU 只能报告它检测到的事实。
+- 外部提供者的日志与兼容性由外部实现负责，YOJSU 只能报告它检测到的事实。

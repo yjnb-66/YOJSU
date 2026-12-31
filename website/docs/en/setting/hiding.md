@@ -13,7 +13,7 @@ copyright:
 
 ## Hiding SELinux Modifications
 
-Reduces how much of FinaSU's SELinux policy changes apps can observe. If the switch shows **Unsupported**, the current kernel does not provide this feature. Reboot and check again if Manager asks you to. See [Security](/en/setting/security/) for details.
+Reduces how much of YOJSU's SELinux policy changes apps can observe. If the switch shows **Unsupported**, the current kernel does not provide this feature. Reboot and check again if Manager asks you to. See [Security](/en/setting/security/) for details.
 
 On kernels with built-in SUSFS, availability depends on the patch shape: it works when SUSFS exposes SELinux hooks, or when the key call sites still use the native implementation. If neither holds, the switch shows **Unsupported**.
 
@@ -27,7 +27,7 @@ Makes selected files, directories or subtrees appear not to exist to target apps
 
 ## AVC Log Spoofing
 
-Handles the target context in SELinux audit logs so the logs do not directly expose FinaSU-related objects. It does not hide every system difference, and it does not replace per-app module unmounting.
+Handles the target context in SELinux audit logs so the logs do not directly expose YOJSU-related objects. It does not hide every system difference, and it does not replace per-app module unmounting.
 
 ## SELinux Mode
 

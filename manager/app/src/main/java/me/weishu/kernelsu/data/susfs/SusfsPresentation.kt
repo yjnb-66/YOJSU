@@ -34,7 +34,7 @@ fun susfsErrorKind(message: String): SusfsErrorKind {
     }
 }
 
-/** A receipt from FinaSU, not an inventory of kernel or third-party rules. */
+/** A receipt from YOJSU, not an inventory of kernel or third-party rules. */
 data class SusfsApplyReport(
     val status: String,
     val applied: List<String>,

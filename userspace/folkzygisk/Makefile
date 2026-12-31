@@ -1,4 +1,4 @@
-# FinaSU engine-only build; upstream component Makefiles retain attribution.
+# YOJSU engine-only build; upstream component Makefiles retain attribution.
 include common.mk
 
 BUILD_DIR := $(abspath $(BUILD_DIR))

@@ -12,7 +12,7 @@ class FakeKernelFactsSource(
 }
 
 fun testKernelFacts(vararg slots: KernelSlotFacts): KernelFacts = KernelFacts(
-    parser = "finasu-boot-facts/1",
+    parser = "yojsu-boot-facts/1",
     currentSlot = slots.firstOrNull(KernelSlotFacts::current)?.id,
     slots = slots.toList(),
     readAt = "2026-10-29T00:00:00Z",

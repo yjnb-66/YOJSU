@@ -1,5 +1,5 @@
 ---
-title: FinaSU
+title: YOJSU
 createTime: 2026/10/24 00:00:00
 permalink: /
 pageLayout: home
@@ -10,7 +10,7 @@ config:
     background: tint-plate
     tintPlate: 250,232,238
     hero:
-      name: FinaSU
+      name: YOJSU
       tagline: Kernel-based Android Root
       text: 一个简约&功能丰富的 Root 管理器 方案
       image: /icon.png
@@ -21,7 +21,7 @@ config:
           suffixIcon: ri:arrow-right-line
         - theme: alt
           text: GitHub
-          link: https://github.com/LyraVoid/FinaSU
+          link: https://github.com/yjnb-66/YOJSU
           icon: ri:github-fill
           target: _blank
           rel: noopener noreferrer

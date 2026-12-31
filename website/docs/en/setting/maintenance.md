@@ -76,5 +76,5 @@ The stock image must come from the current device model and the current system v
 ## Related Pages
 
 - [Bootloop Rescue](/en/guide/rescue-bootloop/)
-- [Updating FinaSU](/en/guide/update/)
+- [Updating YOJSU](/en/guide/update/)
 - [Backup](/en/setting/backup/)

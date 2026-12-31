@@ -1,6 +1,6 @@
 ---
 title: 网络隔离
-description: FinaSU 的按 UID 网络隔离模式、例外地址、拦截事件与边界
+description: YOJSU 的按 UID 网络隔离模式、例外地址、拦截事件与边界
 createTime: 2026/10/25 00:00:00
 permalink: /builtin/net-isolate/
 copyright:
@@ -104,7 +104,7 @@ Android 的共享 UID 应用会被一起隔离。选择列表中一个应用时�
 
 ### 管理器豁免
 
-UID 0 永久豁免。FinaSU 管理器始终豁免，包括工作资料中的管理器身份，避免隔离管理器后无法回到页面关闭功能。
+UID 0 永久豁免。YOJSU 管理器始终豁免，包括工作资料中的管理器身份，避免隔离管理器后无法回到页面关闭功能。
 
 ### 32 位覆盖
 

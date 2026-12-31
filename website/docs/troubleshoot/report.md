@@ -75,7 +75,7 @@ copyright:
 ```mermaid
 flowchart LR
     A["前置状态"] --> B["用户操作"]
-    B --> C["系统 / FinaSU 行为"]
+    B --> C["系统 / YOJSU 行为"]
     C --> D["预期结果"]
     C --> E["实际结果"]
     D --> F["差异"]
@@ -102,7 +102,7 @@ flowchart LR
 - KMI：
 - ABI：
 - 当前槽位：
-- FinaSU 管理器版本 / 版本码 / UAPI：
+- YOJSU 管理器版本 / 版本码 / UAPI：
 - 驱动版本 / 内核 UAPI：
 - 运行方式：LKM / Built-In / 越狱模式 / 安全模式
 - 安装方式与实际修改分区：

@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="先选扩展类型" type="tip" /> <Badge text="接口以源码为准" type="warning" /> <Badge text="Root 边界" type="danger" />
 
-FinaSU 的“开发”不是只有编译内核。标准模块、Lua 插件、内核模块、内核源码集成、主题包和核心 UAPI 使用完全不同的打包方式、生命周期与风险边界。先选对扩展类型，再进入对应页面。
+YOJSU 的“开发”不是只有编译内核。标准模块、Lua 插件、内核模块、内核源码集成、主题包和核心 UAPI 使用完全不同的打包方式、生命周期与风险边界。先选对扩展类型，再进入对应页面。
 
 ## 按目标选择
 
@@ -38,7 +38,7 @@ FinaSU 的“开发”不是只有编译内核。标准模块、Lua 插件、内
 - **标准模块**：带 `module.prop` 的 ZIP，属于 Android systemless 模块体系。
 - **Lua 插件**：带 `plugin.json` 的独立自动化包，不参与 `system/` 挂载。
 - **内核模块**：`.ko` 文件，由 Linux 内核加载器处理。
-- **Built-In**：把 FinaSU 驱动编进内核镜像，不是“内置能力”开关。
+- **Built-In**：把 YOJSU 驱动编进内核镜像，不是“内置能力”开关。
 - **FolkZygisk**：内置的 Zygisk 提供者；Zygisk 模块仍然是标准模块。
 
 :::
@@ -47,7 +47,7 @@ FinaSU 的“开发”不是只有编译内核。标准模块、Lua 插件、内
 
 ```mermaid
 flowchart TD
-    K["FinaSU 内核驱动"] --> U["SuperCall / UAPI"]
+    K["YOJSU 内核驱动"] --> U["SuperCall / UAPI"]
     U --> D["ksud"]
     D --> M["标准模块系统"]
     D --> P["Lua 插件运行时"]
@@ -76,7 +76,7 @@ flowchart TD
 ## 仓库导航
 
 ```file-tree title="开发相关目录"
-FinaSU
+YOJSU
 ├── kernel/
 │   ├── include/uapi/          # 内核侧 UAPI 定义
 │   ├── supercall/             # ioctl 分发与权限
@@ -114,7 +114,7 @@ FinaSU
 
 :::: field Lua 插件
 @type `plugin.json`
-插件 ID 按 FinaSU 的插件规则校验；入口默认 `main.lua`；所有回调都返回后可被监督结束。
+插件 ID 按 YOJSU 的插件规则校验；入口默认 `main.lua`；所有回调都返回后可被监督结束。
 ::::
 
 :::: field 内核接口
@@ -152,7 +152,7 @@ FinaSU
 
 ## 构建与验证
 
-完整本地发布路径见[构建 FinaSU](/developer/build/)：
+完整本地发布路径见[构建 YOJSU](/developer/build/)：
 
 ```sh
 ./build.sh all
@@ -198,7 +198,7 @@ pnpm docs:build
 
 ## 继续阅读
 
-- [构建 FinaSU](/developer/build/)：工具链、分步构建、签名与发布产物。
+- [构建 YOJSU](/developer/build/)：工具链、分步构建、签名与发布产物。
 - [Built-In 内核集成](/developer/builtin-integration/)：内核配置、证书、preinit 与 SUSFS。
 - [SuperCall 与 UAPI](/developer/supercall/)：驱动 FD、ioctl 权限和 ABI 同步。
 - [标准模块开发](/developer/module-development/)：ZIP、安装脚本、启动阶段、WebUI 与 action。

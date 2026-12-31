@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting Overview
-description: Locate the FinaSU fault layer from the symptom, judge the risk, and collect the minimum evidence
+description: Locate the YOJSU fault layer from the symptom, judge the risk, and collect the minimum evidence
 createTime: 2026/10/25 00:00:00
 permalink: /en/troubleshoot/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="Locate the layer first" type="tip" /> <Badge text="Do not flash just yet" type="warning" /> <Badge text="Keep the evidence" type="danger" />
 
-Troubleshooting is not about trying every switch you can think of. ==First decide which layer the fault is in==, then make one reversible, observable change, and finally verify the result with the same operation. The FinaSU driver, `ksud`, the Manager, modules and app policy are different layers; one working layer does not prove the others are working.
+Troubleshooting is not about trying every switch you can think of. ==First decide which layer the fault is in==, then make one reversible, observable change, and finally verify the result with the same operation. The YOJSU driver, `ksud`, the Manager, modules and app policy are different layers; one working layer does not prove the others are working.
 
 ::: danger Check the safety boundary first
 
@@ -42,7 +42,7 @@ flowchart TD
     G -.fail.-> G1["App cache, SELinux, detection surface unhandled"]
 ```
 
-The order between layers cannot be reversed freely. For example, if Sui does not work, first confirm that the FinaSU driver is available and that a Zygisk backend actually exists; and an app detecting Root does not mean that "hiding mount records" alone will fix it.
+The order between layers cannot be reversed freely. For example, if Sui does not work, first confirm that the YOJSU driver is available and that a Zygisk backend actually exists; and an app detecting Root does not mean that "hiding mount records" alone will fix it.
 
 ## Find Your Symptom First
 

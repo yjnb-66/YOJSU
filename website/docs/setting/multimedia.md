@@ -1,6 +1,6 @@
 ---
 title: 多媒体
-description: FinaSU 管理器的触摸振动、背景音乐与音效
+description: YOJSU 管理器的触摸振动、背景音乐与音效
 createTime: 2026/10/24 00:00:00
 permalink: /setting/multimedia/
 copyright:
@@ -197,7 +197,7 @@ copyright:
 
 - **多媒体设置会影响系统声音吗**
 
-  不会替换系统铃声、通知音或系统字体。它只管理 FinaSU 管理器自己的反馈。
+  不会替换系统铃声、通知音或系统字体。它只管理 YOJSU 管理器自己的反馈。
 
 ::::
 

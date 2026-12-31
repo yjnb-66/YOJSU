@@ -1,21 +1,21 @@
 <div align="center">
-<img src="logo.png" width="180" alt="FinaSU logo">
+<img src="logo.png" width="180" alt="YOJSU logo">
 
-[![Latest Release](https://img.shields.io/github/v/release/LyraVoid/FinaSU?label=Release&logo=github)](https://github.com/LyraVoid/FinaSU/releases/latest)
-[![Telegram](https://img.shields.io/badge/Telegram-FinaSU-blue?logo=telegram)](https://t.me/FinaSU)
-[![License](https://img.shields.io/github/license/LyraVoid/FinaSU?logo=gnu)](/LICENSE)
+[![Latest Release](https://img.shields.io/github/v/release/yjnb-66/YOJSU?label=Release&logo=github)](https://github.com/yjnb-66/YOJSU/releases/latest)
+[![Telegram](https://img.shields.io/badge/Telegram-YOJSU-blue?logo=telegram)](https://t.me/YOJSU)
+[![License](https://img.shields.io/github/license/yjnb-66/YOJSU?logo=gnu)](/LICENSE)
 
 </div>
 
 **语言：** [English](./README.md) / [中文](./README_CN.md)
 
-FinaSU 是基于 [KernelSU](https://github.com/tiann/KernelSU) 构建的 Android 内核级 Root 方案，集成了内核 `su` 与 Root 权限管理、模块系统、内置 Zygisk 引擎、SUSFS 支持以及可配置的现代化管理器。
+YOJSU 是基于 [KernelSU](https://github.com/tiann/KernelSU) 构建的 Android 内核级 Root 方案，集成了内核 `su` 与 Root 权限管理、模块系统、内置 Zygisk 引擎、SUSFS 支持以及可配置的现代化管理器。
 
 ---
 
 ## 功能概览
 
-FinaSU 提供：
+YOJSU 提供：
 
 - 内核级 `su` 与基于白名单的 Root 权限管理
 - 基于 overlayfs 与 metamodule 的类 Magisk 模块系统
@@ -47,7 +47,7 @@ FinaSU 提供：
 
 ### KernelSU 模块
 
-标准 KernelSU 模块由管理器管理。同一时间只允许一个 metamodule 提供挂载后端；当已启用的 metamodule 与内置引擎不兼容时，FinaSU 会给出提示。
+标准 KernelSU 模块由管理器管理。同一时间只允许一个 metamodule 提供挂载后端；当已启用的 metamodule 与内置引擎不兼容时，YOJSU 会给出提示。
 
 ### FolkZygisk
 
@@ -55,7 +55,7 @@ FolkZygisk 是内置的 Zygisk 引擎。管理器提供安装与激活控制；�
 
 ### Sui
 
-Sui 是内置的 Shizuku API 后端：使用 Shizuku 的应用直接走该扩展，无需另装 Shizuku。载荷由本仓库构建并内置于 ksud，因此安装、启停与修复都由 FinaSU 负责，不走 Sui 自带安装器；注入的 root 与 shell 服务由 `ksud` 监管。
+Sui 是内置的 Shizuku API 后端：使用 Shizuku 的应用直接走该扩展，无需另装 Shizuku。载荷由本仓库构建并内置于 ksud，因此安装、启停与修复都由 YOJSU 负责，不走 Sui 自带安装器；注入的 root 与 shell 服务由 `ksud` 监管。
 
 界面完全由管理器提供：逐应用的 Shizuku 权限列表、默认权限、对 Sui 隐藏的应用、诊断信息，以及真实请求的授权弹窗——请求经管理通道回传。上游 Sui 自带的界面不再随包提供。
 
@@ -87,7 +87,7 @@ NoMount 是内建的 VFS 路径重定向后端：不产生任何挂载，而是�
 
 ## 下载与安装
 
-1. 从[发布页面](https://github.com/LyraVoid/FinaSU/releases/latest)下载最新安装包。
+1. 从[发布页面](https://github.com/yjnb-66/YOJSU/releases/latest)下载最新安装包。
 2. 在设备上安装管理器。
 3. 按应用内引导安装内核模块、修补 boot 镜像，或刷入 AnyKernel3 包。
 
@@ -124,4 +124,4 @@ NoMount 是内建的 VFS 路径重定向后端：不产生任何挂载，而是�
 
 ## 社区
 
-- Telegram：[**@FinaSU**](https://t.me/FinaSU)
+- Telegram：[**@YOJSU**](https://t.me/YOJSU)

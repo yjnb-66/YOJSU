@@ -1,7 +1,7 @@
 ---
 title: Transparency & Surfaces
 icon: material-symbols:opacity
-description: FinaSU wallpaper surface opacity, dim, day and night separation and layout-specific surfaces
+description: YOJSU wallpaper surface opacity, dim, day and night separation and layout-specific surfaces
 createTime: 2026/10/24 00:00:00
 permalink: /en/theme/global/transparency/
 copyright:
@@ -15,7 +15,7 @@ copyright:
 
 <Badge text="Opacity applies to interface surfaces" type="tip" /> <Badge text="Dim applies to the background" type="info" /> <Badge text="Circle has no dedicated card surface" type="warning" />
 
-FinaSU draws a background image or video separately from the foreground surfaces. Opacity does not fade the wallpaper itself; it adjusts the alpha of foreground cards and containers. Dim is what overlays a black mask on the background.
+YOJSU draws a background image or video separately from the foreground surfaces. Opacity does not fade the wallpaper itself; it adjusts the alpha of foreground cards and containers. Dim is what overlays a black mask on the background.
 
 ## Main Wallpaper
 
@@ -126,7 +126,7 @@ Confirm that day and night separation is enabled and that the current theme is a
 ::::
 
 :::: collapse I want to set a working card image on Circle
-The current FinaSU CircleUI has no such surface. Switch to Grid, Focus or Dashboard, or use a page background.
+The current YOJSU CircleUI has no such surface. Switch to Grid, Focus or Dashboard, or use a page background.
 ::::
 
 :::::

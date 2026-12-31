@@ -75,7 +75,7 @@ An actionable reproduction includes at least:
 ```mermaid
 flowchart LR
     A["Preceding state"] --> B["User action"]
-    B --> C["System / FinaSU behavior"]
+    B --> C["System / YOJSU behavior"]
     C --> D["Expected result"]
     C --> E["Actual result"]
     D --> F["Difference"]
@@ -102,7 +102,7 @@ Describe in one sentence which feature fails under which conditions.
 - KMI:
 - ABI:
 - Current slot:
-- FinaSU Manager version / version code / UAPI:
+- YOJSU Manager version / version code / UAPI:
 - Driver version / kernel UAPI:
 - Run method: LKM / Built-In / Jailbreak mode / safe mode
 - Installation method and the partition actually modified:

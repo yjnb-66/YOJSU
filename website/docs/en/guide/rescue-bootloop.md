@@ -13,7 +13,7 @@ Flashing can leave a device "bricked". If you only flashed an unsuitable boot pa
 
 ## Bricked While Flashing a Partition Image
 
-If the device will not boot after flashing a boot partition image patched by FinaSU, common causes include:
+If the device will not boot after flashing a boot partition image patched by YOJSU, common causes include:
 
 - The device is outside the KMI support range of that LKM.
 - A wrong or mismatched boot partition image was used.
@@ -37,11 +37,11 @@ Modules run with high privileges. Modules from unknown sources or redistributed 
 
 :::
 
-If the device starts a boot loop after installing or updating a module, try FinaSU safe mode first. If safe mode cannot be reached either, restore the stock boot partition.
+If the device starts a boot loop after installing or updating a module, try YOJSU safe mode first. If safe mode cannot be reached either, restore the stock boot partition.
 
 ## Rescue Mechanisms
 
-FinaSU includes an early-boot safe mode: once the trigger condition is detected, it disables regular modules and managed kernel modules and skips the module scripts, Folk Mount, FolkZygisk and Sui startup flows.
+YOJSU includes an early-boot safe mode: once the trigger condition is detected, it disables regular modules and managed kernel modules and skips the module scripts, Folk Mount, FolkZygisk and Sui startup flows.
 
 Early boot also accepts a pair of key gestures: volume down three times enters safe mode, volume up three times asks for a reboot into Fastbootd. Both share the same early listening window.
 
@@ -49,11 +49,11 @@ You can also turn on Automatic safe mode beforehand: after two consecutive boots
 
 ### Volume Down: Enter Safe Mode
 
-When the device starts booting and the screen has just lit up, press and release the volume down key 3 times as quickly as you can. FinaSU counts key presses early in boot and enables safe mode once the count reaches 3.
+When the device starts booting and the screen has just lit up, press and release the volume down key 3 times as quickly as you can. YOJSU counts key presses early in boot and enables safe mode once the count reaches 3.
 
 ::: info
 
-Volume key rescue must be done early. FinaSU only collects key presses early in boot and stops listening after it enters `post-fs-data`. A wrong LKM, a KMI mismatch or a damaged boot image may mean the driver never runs at all, in which case the volume key cannot trigger safe mode.
+Volume key rescue must be done early. YOJSU only collects key presses early in boot and stops listening after it enters `post-fs-data`. A wrong LKM, a KMI mismatch or a damaged boot image may mean the driver never runs at all, in which case the volume key cannot trigger safe mode.
 
 :::
 
@@ -78,14 +78,14 @@ When the device starts booting and the screen has just lit up, press and release
 ::: important Requirements
 
 - The system must reach `post-fs-data`, meaning `/data` is mounted and `ksud` can run. If the kernel crashes earlier, `/data` fails to mount or `ksud` cannot execute, the presses are only counted and the device does not reboot into Fastbootd.
-- Both the kernel and `ksud` must carry this capability. When the kernel has no such command, FinaSU treats it as no request and boot continues normally.
+- Both the kernel and `ksud` must carry this capability. When the kernel has no such command, YOJSU treats it as no request and boot continues normally.
 - Dynamic partitions (`ro.boot.dynamic_partitions`) must be enabled. Devices without them skip this flow and continue a normal boot.
 - It shares the same early listening window as safe mode: whichever direction reaches 3 first stops the listener, so only one gesture works per boot.
 - Late load (jailbreak) mode does not register the early input listener, so this gesture is unavailable there.
 
 :::
 
-If writing `sys.powerctl` fails, FinaSU only logs it and continues a normal boot.
+If writing `sys.powerctl` fails, YOJSU only logs it and continues a normal boot.
 
 ::: danger Fastbootd is not Bootloader Fastboot
 
@@ -101,13 +101,13 @@ fastboot getvar is-userspace
 
 ### Booting Safe Mode from Recovery
 
-Some ROMs can enable Android's own safe mode from Recovery. FinaSU recognizes `persist.sys.safemode` or `ro.sys.safemode`, so entering Android safe mode also skips the module startup flow.
+Some ROMs can enable Android's own safe mode from Recovery. YOJSU recognizes `persist.sys.safemode` or `ro.sys.safemode`, so entering Android safe mode also skips the module startup flow.
 
 ::: important
 
 All third-party apps are gone after a successful boot?
 
-This usually means the device entered Android safe mode, not only FinaSU safe mode. The Manager itself is a third-party app, so it may be temporarily invisible. Another normal reboot usually leaves Android safe mode; the module disable markers written by FinaSU remain, so handle the problem modules after the Manager is back.
+This usually means the device entered Android safe mode, not only YOJSU safe mode. The Manager itself is a third-party app, so it may be temporarily invisible. Another normal reboot usually leaves Android safe mode; the module disable markers written by YOJSU remain, so handle the problem modules after the Manager is back.
 
 :::
 
@@ -141,7 +141,7 @@ On A/B devices, confirm the current slot first:
 fastboot getvar current-slot
 ```
 
-Flash only the partition FinaSU actually modified:
+Flash only the partition YOJSU actually modified:
 
 ::: code-tabs
 

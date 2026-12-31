@@ -13,7 +13,7 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class ShortcutIconTest {
     @Test
-    fun fallbackUsesTheFinaSuIcon() {
+    fun fallbackUsesTheYOJSUIcon() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val fallback = Shortcut.defaultIconBitmap(context)
         val fina = checkNotNull(ContextCompat.getDrawable(context, R.mipmap.ic_launcher_default))

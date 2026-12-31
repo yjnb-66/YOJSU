@@ -38,7 +38,7 @@ The Circle status card has no long-press action. Long-press editing of the image
 
 The bottom bar, side rail, automatic mode and floating mode are decided by settings. Custom navigation icons are theme resources, but they do not change the number of pages or the target routes.
 
-Whether predictive back is available also depends on the Android version and system animations. FinaSU can only enable it according to settings; it cannot add the capability to a system that does not support it.
+Whether predictive back is available also depends on the Android version and system animations. YOJSU can only enable it according to settings; it cannot add the capability to a system that does not support it.
 
 ## Reduced Motion
 

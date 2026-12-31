@@ -335,7 +335,7 @@ static const __u32 KSU_IOCTL_CHECK_FASTBOOTD = _IOC(_IOC_READ, 'K', 23, 0);
 static const __u32 KSU_IOCTL_GET_UID_POLICY_SNAPSHOT = _IOWR('K', 24, struct ksu_get_uid_policy_snapshot_cmd);
 static const __u32 KSU_IOCTL_GET_UID_POLICY_EVENT_FD = _IOW('K', 25, struct ksu_get_uid_policy_event_fd_cmd);
 
-/* FinaSU extensions may share upstream numbers when direction or size differs. */
+/* YOJSU extensions may share upstream numbers when direction or size differs. */
 static const __u32 KSU_IOCTL_DYNAMIC_MANAGER_COMPAT = _IOWR('K', 37, struct ksu_dynamic_manager_compat_cmd);
 static const __u32 KSU_IOCTL_GET_FULL_VERSION_COMPAT = _IOC(_IOC_READ, 'K', 100, 0);
 static const __u32 KSU_IOCTL_SET_DYNAMIC_MANAGERS = _IOC(_IOC_WRITE, 'K', 22, 0);

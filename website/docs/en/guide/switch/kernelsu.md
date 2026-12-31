@@ -1,6 +1,6 @@
 ---
 title: KernelSU
-description: Migrate from a KernelSU-family LKM, built-in kernel build or Jailbreak environment to FinaSU
+description: Migrate from a KernelSU-family LKM, built-in kernel build or Jailbreak environment to YOJSU
 createTime: 2026/10/24 00:00:00
 permalink: /en/guide/switch/kernelsu/
 copyright:
@@ -14,13 +14,13 @@ copyright:
 
 <Badge text="Four starting points" type="warning" /> <Badge text="Never two drivers" type="danger" />
 
-FinaSU keeps KernelSU's core model, but Manager trust, the built-in engines and part of the storage protocol are different. KernelSU-family devices may run LKM, have the driver compiled into the kernel, or use a Jailbreak tool that only recognizes a fixed Manager; these three environments cannot share a single uninstall process.
+YOJSU keeps KernelSU's core model, but Manager trust, the built-in engines and part of the storage protocol are different. KernelSU-family devices may run LKM, have the driver compiled into the kernel, or use a Jailbreak tool that only recognizes a fixed Manager; these three environments cannot share a single uninstall process.
 
-The first step of switching is not installing FinaSU, but confirming ==where the old driver lives==. The location of the old driver determines whether you can install directly, must replace the kernel first, or can only jailbreak again.
+The first step of switching is not installing YOJSU, but confirming ==where the old driver lives==. The location of the old driver determines whether you can install directly, must replace the kernel first, or can only jailbreak again.
 
 ::: danger Do not stack two drivers
 
-Keep only one kernel-level root solution on a device. When FinaSU LKM coexists with an old built-in driver, or with two LKMs, they compete for hooks, supercall, the allowlist and `/data/adb/ksud`; at best authorization fails, at worst the device does not boot.
+Keep only one kernel-level root solution on a device. When YOJSU LKM coexists with an old built-in driver, or with two LKMs, they compete for hooks, supercall, the allowlist and `/data/adb/ksud`; at best authorization fails, at worst the device does not boot.
 
 :::
 
@@ -31,7 +31,7 @@ Keep only one kernel-level root solution on a device. When FinaSU LKM coexists w
 ::: field LKM of the old Manager
 @type `Common`
 @default `Boot image patched`
-The old Manager provides root by patching `boot` or `init_boot`, and `kernelsu.ko` exists in the ramdisk of the boot image. In this case you can usually install FinaSU directly using the old root.
+The old Manager provides root by patching `boot` or `init_boot`, and `kernelsu.ko` exists in the ramdisk of the boot image. In this case you can usually install YOJSU directly using the old root.
 :::
 
 ::: field Built-in kernel build
@@ -43,13 +43,13 @@ The driver is compiled into the Linux kernel image and the Manager only handles 
 ::: field Jailbreak environment
 @type `Session only`
 @default `Lost on reboot`
-Root only exists in the current boot session, and there is no recoverable boot image patch. Switching depends on whether the Jailbreak tool can load FinaSU's payload and specify the FinaSU package name.
+Root only exists in the current boot session, and there is no recoverable boot image patch. Switching depends on whether the Jailbreak tool can load YOJSU's payload and specify the YOJSU package name.
 :::
 
 ::: field Cannot determine
 @type `Safety first`
 @default `Treat as built-in`
-When the driver location cannot be confirmed, do not install directly. Prepare a stock boot image matching the current system first, and follow the "other kernel build → FinaSU LKM" process.
+When the driver location cannot be confirmed, do not install directly. Prepare a stock boot image matching the current system first, and follow the "other kernel build → YOJSU LKM" process.
 :::
 
 ::::
@@ -70,7 +70,7 @@ Persistent root modifies the boot partition, not files inside the Manager APK. B
 
 ::: table Where Built-In and LKM each make changes
 
-| FinaSU deployment | Where the driver actually lives | Default partition modified | Flash back when reverting to stock |
+| YOJSU deployment | Where the driver actually lives | Default partition modified | Flash back when reverting to stock |
 | --- | --- | --- | --- |
 | **Built-In** | inside the Linux kernel image | `boot` | stock `boot` |
 | **LKM**, device has `init_boot` and KMI is not `android12-*` | ramdisk of `init_boot` | `init_boot` | stock `init_boot` |
@@ -127,7 +127,7 @@ Use a stock image that exactly matches the current Android version, kernel versi
 
 ::: collapse Unsure which partition the old Manager modified
 
-1. Open the install page of the old Manager or of FinaSU and check the default partition it shows.
+1. Open the install page of the old Manager or of YOJSU and check the default partition it shows.
 2. Connect the device to a computer and run `adb shell getprop ro.boot.slot_suffix` to confirm the current slot; an empty output means the device is not an A/B device.
 3. If you are still unsure, flash back the stock `boot` matching the current system; if the device has `init_boot`, flash the stock `init_boot` as well. This removes both kinds of boot image modification but does not affect modules in `/data`.
 4. Do not infer the partition from "it still boots after flashing"; a wrong image can sometimes boot but will fail on the next OTA or slot switch.
@@ -138,13 +138,13 @@ Use a stock image that exactly matches the current Android version, kernel versi
 
 ::: table Choosing a path by old driver
 
-| Current state | Can FinaSU be installed directly | Path to follow |
+| Current state | Can YOJSU be installed directly | Path to follow |
 | --- | --- | --- |
 | LKM of another Manager | usually yes, using the old root | Path one: direct install |
 | Old driver compiled into the kernel, target is LKM | no | Path two: replace the kernel with a clean one, then install LKM |
 | Old driver compiled into the kernel, target is a Built-In build | no | Path three: rebuild and flash the kernel |
-| Jailbreak, and the tool accepts a package name | depends on the escalation environment | Path four: load the FinaSU payload |
-| Jailbreak tool hardcodes the old Manager | no | cannot be reused, use FinaSU's built-in Jailbreak or a generic late-load |
+| Jailbreak, and the tool accepts a package name | depends on the escalation environment | Path four: load the YOJSU payload |
+| Jailbreak tool hardcodes the old Manager | no | cannot be reused, use YOJSU's built-in Jailbreak or a generic late-load |
 | Unsure | no | restore a clean boot image first, then follow path two |
 
 :::
@@ -152,18 +152,18 @@ Use a stock image that exactly matches the current Android version, kernel versi
 ```mermaid
 flowchart TD
     A["Current KernelSU-family root"] --> B{"Where is the old driver?"}
-    B -->|"Boot image ramdisk"| C["Path one<br/>old Manager grants root<br/>install FinaSU directly"]
+    B -->|"Boot image ramdisk"| C["Path one<br/>old Manager grants root<br/>install YOJSU directly"]
     B -->|"Compiled into the kernel image"| D{"Target deployment"}
-    D -->|"FinaSU LKM"| E["Path two<br/>replace with a clean kernel first<br/>then patch LKM"]
-    D -->|"FinaSU Built-In"| F["Path three<br/>rebuild and flash the full kernel"]
+    D -->|"YOJSU LKM"| E["Path two<br/>replace with a clean kernel first<br/>then patch LKM"]
+    D -->|"YOJSU Built-In"| F["Path three<br/>rebuild and flash the full kernel"]
     B -->|"Jailbreak for the current session only"| G{"Does the Jailbreak tool fix the Manager?"}
-    G -->|"Yes"| H["Cannot be reused directly<br/>use FinaSU Jailbreak or a generic late-load"]
-    G -->|"No, a package name can be passed"| I["Path four<br/>load the FinaSU payload<br/>specify the FinaSU package name"]
+    G -->|"Yes"| H["Cannot be reused directly<br/>use YOJSU Jailbreak or a generic late-load"]
+    G -->|"No, a package name can be passed"| I["Path four<br/>load the YOJSU payload<br/>specify the YOJSU package name"]
 ```
 
-## Path one: LKM from another Manager to FinaSU LKM
+## Path one: LKM from another Manager to YOJSU LKM
 
-This is the most common way to switch. The old Manager still provides usable root; the FinaSU Manager merely applies for root as another app, then uses that root to run `boot-patch` and replace the old LKM in the boot image with the FinaSU version.
+This is the most common way to switch. The old Manager still provides usable root; the YOJSU Manager merely applies for root as another app, then uses that root to run `boot-patch` and replace the old LKM in the boot image with the YOJSU version.
 
 ::: info LKM changes the ramdisk, not the kernel
 
@@ -179,7 +179,7 @@ The old Manager must be able to grant root to other apps. If the old Manager is 
 
 ::: table Which partition to choose for direct install
 
-| Partition where the old LKM actually lives | What to choose for a direct FinaSU install |
+| Partition where the old LKM actually lives | What to choose for a direct YOJSU install |
 | --- | --- |
 | `boot` | `boot` |
 | `init_boot` | `init_boot` |
@@ -194,19 +194,19 @@ The old Manager must be able to grant root to other apps. If the old Manager is 
 
    Back up `boot` and `init_boot` (when present) for the current slot, `/data/adb/ksu/.allowlist`, the modules you want to keep and App Profiles. Record the system version, KMI, slot and the partition the old Manager actually modified.
 
-2. **Install the FinaSU Manager**
+2. **Install the YOJSU Manager**
 
-   Install the official FinaSU APK while the old Manager still works. Do not uninstall the old Manager or clean up old modules yet.
+   Install the official YOJSU APK while the old Manager still works. Do not uninstall the old Manager or clean up old modules yet.
 
-3. **Grant FinaSU in the old Manager**
+3. **Grant YOJSU in the old Manager**
 
-   Open the old Manager and grant root to the FinaSU Manager. Before the switch is complete, the FinaSU home screen may show "not installed" or an unknown version; that does not prevent it from using the granted root shell.
+   Open the old Manager and grant root to the YOJSU Manager. Before the switch is complete, the YOJSU home screen may show "not installed" or an unknown version; that does not prevent it from using the granted root shell.
 
-4. **Install directly in FinaSU**
+4. **Install directly in YOJSU**
 
-   Go to **Install & Flash → Direct install**. Confirm the KMI and target partition, enable the pre-flash backup, and run it. This process repatches the current boot image and writes FinaSU's `ksud` to `/data/adb/ksud`.
+   Go to **Install & Flash → Direct install**. Confirm the KMI and target partition, enable the pre-flash backup, and run it. This process repatches the current boot image and writes YOJSU's `ksud` to `/data/adb/ksud`.
 
-   The partition must match the one the old Manager actually modified: choose `init_boot` if the old LKM is in `init_boot`, and `boot` if it is in `boot`. If the FinaSU default partition differs from the old Manager, do not continue; select the old partition manually, or flash back the stock `boot` and `init_boot` first and then patch files.
+   The partition must match the one the old Manager actually modified: choose `init_boot` if the old LKM is in `init_boot`, and `boot` if it is in `boot`. If the YOJSU default partition differs from the old Manager, do not continue; select the old partition manually, or flash back the stock `boot` and `init_boot` first and then patch files.
 
 5. **Reboot as soon as possible**
 
@@ -214,7 +214,7 @@ The old Manager must be able to grant root to other apps. If the old Manager is 
 
 6. **Verify and remove the old Manager**
 
-   After rebooting, confirm the home screen shows **LKM**, the Manager identity is correct and root works. Only after FinaSU is confirmed working, uninstall the old Manager and clean up modules or configuration that belong only to it.
+   After rebooting, confirm the home screen shows **LKM**, the Manager identity is correct and root works. Only after YOJSU is confirmed working, uninstall the old Manager and clean up modules or configuration that belong only to it.
 
 :::
 
@@ -223,13 +223,13 @@ The old Manager must be able to grant root to other apps. If the old Manager is 
 - Back up the boot image and `/data/adb` state
   time=Prepare type=tip
 
-- Install FinaSU and have the old Manager grant root
+- Install YOJSU and have the old Manager grant root
   time=Transition
 
-- FinaSU patches the boot image and writes its own `ksud`
+- YOJSU patches the boot image and writes its own `ksud`
   time=Replace
 
-- Reboot and load FinaSU LKM
+- Reboot and load YOJSU LKM
   time=Take effect
 
 - Verify root, modules and built-in engines
@@ -242,17 +242,17 @@ The old Manager must be able to grant root to other apps. If the old Manager is 
 **Direct install** requires existing root and a GKI device. When these conditions are not met:
 
 1. Prepare the stock `boot` that exactly matches the current system; if the device has `init_boot`, prepare the stock `init_boot` as well.
-2. On the FinaSU install page, choose **Select a file and patch**.
+2. On the YOJSU install page, choose **Select a file and patch**.
 3. Use the stock image rather than an image already patched by another Manager; after patching `boot` or `init_boot`, flash the matching partition.
 4. If the old Manager modified `init_boot`, do not flash only `boot`; the reverse is also true.
 
 ### Do not keep two Managers after switching
 
-The old Manager may stay temporarily until FinaSU verification is complete, but the two should not coexist long term. The FinaSU kernel trusts only its own Manager certificate and registered Managers; the old Manager can neither manage FinaSU correctly nor refrain from modifying shared directories.
+The old Manager may stay temporarily until YOJSU verification is complete, but the two should not coexist long term. The YOJSU kernel trusts only its own Manager certificate and registered Managers; the old Manager can neither manage YOJSU correctly nor refrain from modifying shared directories.
 
-## Path two: another kernel build to FinaSU LKM
+## Path two: another kernel build to YOJSU LKM
 
-If the old driver is already compiled into the kernel, ==a direct install stacks FinaSU LKM on top of the old driver==, and both drivers take over the kernel. The correct approach is to replace the kernel with a version that has no old driver, then install FinaSU LKM.
+If the old driver is already compiled into the kernel, ==a direct install stacks YOJSU LKM on top of the old driver==, and both drivers take over the kernel. The correct approach is to replace the kernel with a version that has no old driver, then install YOJSU LKM.
 
 ### Steps
 
@@ -270,13 +270,13 @@ If the old driver is already compiled into the kernel, ==a direct install stacks
 
    After rebooting, confirm the old Manager can no longer grant. If the old driver still exists, the kernel was not really replaced, and you must resolve that before continuing.
 
-4. **Install the FinaSU Manager**
+4. **Install the YOJSU Manager**
 
-   Install the official Manager matching the target FinaSU LKM. The device has no root at this point, which is a normal intermediate state.
+   Install the official Manager matching the target YOJSU LKM. The device has no root at this point, which is a normal intermediate state.
 
 5. **Patch a clean boot image**
 
-   In FinaSU, choose **Select a file and patch**. The patch input should be the stock `init_boot` (when the device has one and the KMI is not `android12-*`) or the stock `boot`; this is not necessarily the same image as the `boot` used in step 2 to remove the built-in driver. The Manager puts FinaSU's `ksuinit` and the `kernelsu.ko` for the matching KMI into the ramdisk.
+   In YOJSU, choose **Select a file and patch**. The patch input should be the stock `init_boot` (when the device has one and the KMI is not `android12-*`) or the stock `boot`; this is not necessarily the same image as the `boot` used in step 2 to remove the built-in driver. The Manager puts YOJSU's `ksuinit` and the `kernelsu.ko` for the matching KMI into the ramdisk.
 
 6. **Flash and verify**
 
@@ -286,7 +286,7 @@ If the old driver is already compiled into the kernel, ==a direct install stacks
 
 ::: danger Do not use "keep the custom kernel" as an excuse to skip cleanup
 
-If the custom kernel must be kept, you still have to disable the old KernelSU configuration and patches in the sources, rebuild and flash it, and then patch FinaSU LKM. While the old hooks, supercall or kernel patches still exist, FinaSU cannot take over safely.
+If the custom kernel must be kept, you still have to disable the old KernelSU configuration and patches in the sources, rebuild and flash it, and then patch YOJSU LKM. While the old hooks, supercall or kernel patches still exist, YOJSU cannot take over safely.
 
 :::
 
@@ -294,9 +294,9 @@ If the custom kernel must be kept, you still have to disable the old KernelSU co
 
 Switching replaces the `boot` or `init_boot` of the current slot. Confirm the other slot still has a bootable system and that you know how to switch back. Do not flash both slots while an OTA is still in progress.
 
-## Path three: another kernel build to FinaSU kernel build
+## Path three: another kernel build to YOJSU kernel build
 
-The goal is to compile FinaSU into the kernel directly rather than continuing to use LKM. This path requires rebuilding the full kernel and cannot be completed by installing from the Manager.
+The goal is to compile YOJSU into the kernel directly rather than continuing to use LKM. This path requires rebuilding the full kernel and cannot be completed by installing from the Manager.
 
 ### Clean up the old integration
 
@@ -312,10 +312,10 @@ Do not enable two KernelSU drivers in the same kernel.
 
 ::: code-tabs
 
-@tab Integrate FinaSU
+@tab Integrate YOJSU
 
 ```sh
-./kernel/setup.sh --dir /path/to/FinaSU
+./kernel/setup.sh --dir /path/to/YOJSU
 scripts/config --enable KSU
 scripts/config --enable KPROBES
 scripts/config --enable KALLSYMS_ALL
@@ -337,7 +337,7 @@ The full option and certificate requirements are described in [Kernel Integratio
 
 1. **Start from clean sources**
 
-   Use sources matching the device system and kernel version. Do not stack FinaSU on top of patches from another root solution.
+   Use sources matching the device system and kernel version. Do not stack YOJSU on top of patches from another root solution.
 
 2. **Run the integration script**
 
@@ -363,19 +363,19 @@ The full option and certificate requirements are described in [Kernel Integratio
 
 ::: warning Kernel builds are tied to system OTA
 
-A system OTA replaces the kernel. After an OTA you must rebuild and flash a FinaSU kernel matching the new system; the old kernel image cannot be reused.
+A system OTA replaces the kernel. After an OTA you must rebuild and flash a YOJSU kernel matching the new system; the old kernel image cannot be reused.
 
 :::
 
 ## Path four: switching from a fixed-manager Jailbreak tool
 
-Jailbreak mode loads the driver after the current system has booted, and there is no recoverable boot image patch. The Jailbreak flow built into FinaSU is triggered by `AppZygotePreload` inside the Manager: it runs the bundled `ksud late-load --magica 5555 --package-name <current Manager package name>`, and `ksud` loads FinaSU's `<KMI>_kernelsu.ko`; on success the current Manager is force-stopped and restarted.
+Jailbreak mode loads the driver after the current system has booted, and there is no recoverable boot image patch. The Jailbreak flow built into YOJSU is triggered by `AppZygotePreload` inside the Manager: it runs the bundled `ksud late-load --magica 5555 --package-name <current Manager package name>`, and `ksud` loads YOJSU's `<KMI>_kernelsu.ko`; on success the current Manager is force-stopped and restarted.
 
-The **Jailbreak** button on the home screen is FinaSU's own compatibility option; the more common approach today is to obtain uid 0 through a CVE first and then run FinaSU's `ksud late-load`. Whether a fixed tool can be reused depends on whether it only starts a fixed Manager, or allows replacing the `ksud` or kernel module it executes.
+The **Jailbreak** button on the home screen is YOJSU's own compatibility option; the more common approach today is to obtain uid 0 through a CVE first and then run YOJSU's `ksud late-load`. Whether a fixed tool can be reused depends on whether it only starts a fixed Manager, or allows replacing the `ksud` or kernel module it executes.
 
 ::: danger A fixed-manager tool does not become generic automatically
 
-Such tools may report "jailbreak successful" while actually still operating on the old Manager or an old payload. Do not equate "the tool reports success" with FinaSU having root.
+Such tools may report "jailbreak successful" while actually still operating on the old Manager or an old payload. Do not equate "the tool reports success" with YOJSU having root.
 
 :::
 
@@ -383,49 +383,49 @@ Such tools may report "jailbreak successful" while actually still operating on t
 
 If the escalation tool supports choosing an installed Manager, prefer that. The tool reads `libksud.so` from the native library directory of the selected Manager (which is essentially `ksud`), instead of only recognizing hardcoded KernelSU or fork package names.
 
-When using it, select the FinaSU Manager. Official builds usually use the package name `me.yuki.fina`, PR builds use `me.yuki.fina.pr`, and custom builds may differ; use the package name actually installed on the device. The tool should read the `libksud.so` inside that package, not a copy left by the old Manager.
+When using it, select the YOJSU Manager. Official builds usually use the package name `yojyu.ovo`, PR builds use `yojyu.ovo.pr`, and custom builds may differ; use the package name actually installed on the device. The tool should read the `libksud.so` inside that package, not a copy left by the old Manager.
 
 ::: tip Why prefer a dynamic tool
 
-This avoids replacing `ksud` by hand and avoids accidentally using the old Manager because of the tool's fixed package list. As long as the tool re-resolves the selected Manager on every run, it also uses the new `ksud` after a FinaSU APK update; if the tool caches the old path, reselect the Manager or clear its cache.
+This avoids replacing `ksud` by hand and avoids accidentally using the old Manager because of the tool's fixed package list. As long as the tool re-resolves the selected Manager on every run, it also uses the new `ksud` after a YOJSU APK update; if the tool caches the old path, reselect the Manager or clear its cache.
 
 :::
 
 ::: steps
 
-1. **Install the FinaSU Manager**
+1. **Install the YOJSU Manager**
 
-   Confirm the Manager is installed and note its actual package name. Do not keep the old KernelSU or fork Manager at the same time unless the tool allows specifying FinaSU explicitly.
+   Confirm the Manager is installed and note its actual package name. Do not keep the old KernelSU or fork Manager at the same time unless the tool allows specifying YOJSU explicitly.
 
-2. **Select FinaSU in the tool**
+2. **Select YOJSU in the tool**
 
-   Open the Manager selection in the dynamic escalation tool, choose FinaSU and confirm that the `ksud` path it shows is inside the FinaSU installation directory, not the old Manager directory.
+   Open the Manager selection in the dynamic escalation tool, choose YOJSU and confirm that the `ksud` path it shows is inside the YOJSU installation directory, not the old Manager directory.
 
 3. **Run the escalation flow**
 
    Run the CVE flow for the device kernel. The log should show the `libksud.so` path of the selected Manager, along with the KMI and exit status of `late-load`.
 
-4. **Verify FinaSU**
+4. **Verify YOJSU**
 
-   Open FinaSU; the home screen should show **Jailbreak mode** and root should work. If the tool still uses the old path, clear its cache or uninstall the old Manager and select again.
+   Open YOJSU; the home screen should show **Jailbreak mode** and root should work. If the tool still uses the old path, clear its cache or uninstall the old Manager and select again.
 
 :::
 
 ::: warning Selecting a Manager dynamically is not automatic escalation
 
-The tool still needs a matching CVE or kernel profile to obtain uid 0. Choosing FinaSU only solves which copy of `ksud` is used; it does not bypass the vulnerability matching conditions of the device kernel.
+The tool still needs a matching CVE or kernel profile to obtain uid 0. Choosing YOJSU only solves which copy of `ksud` is used; it does not bypass the vulnerability matching conditions of the device kernel.
 
 :::
 
 ### Case A: the old Jailbreak tool can still provide a usable root shell
 
-If the old tool allows other apps to obtain root, follow path one: install the FinaSU Manager, have the old Manager or tool grant root to FinaSU, and then use Direct install in FinaSU to install LKM. This turns the switch result into LKM instead of continuing to rely on Jailbreak.
+If the old tool allows other apps to obtain root, follow path one: install the YOJSU Manager, have the old Manager or tool grant root to YOJSU, and then use Direct install in YOJSU to install LKM. This turns the switch result into LKM instead of continuing to rely on Jailbreak.
 
-After switching, still reboot as soon as possible, and remove the old tool only after FinaSU is confirmed working.
+After switching, still reboot as soon as possible, and remove the old tool only after YOJSU is confirmed working.
 
 ### Case B: CVE escalation tools (current mainstream)
 
-The more common way to jailbreak now is to escalate from an ordinary unauthorized app to uid 0 through a CVE, then run FinaSU's `ksud late-load`. For example, GhostLock exploits CVE-2026-43499 to obtain uid 0 on a matching kernel and bypass seccomp, then calls:
+The more common way to jailbreak now is to escalate from an ordinary unauthorized app to uid 0 through a CVE, then run YOJSU's `ksud late-load`. For example, GhostLock exploits CVE-2026-43499 to obtain uid 0 on a matching kernel and bypass seccomp, then calls:
 
 ```sh
 ksud late-load --kmi <KMI> --allow-shell
@@ -433,7 +433,7 @@ ksud late-load --kmi <KMI> --allow-shell
 
 The public implementation is at [YuKongA/ghostlock-app](https://github.com/YuKongA/ghostlock-app). It matches the kernel profile exactly by device `uname -r`; it cannot be used when the kernel does not match or the vulnerability has already been fixed.
 
-::: warning GhostLock does not know FinaSU by default
+::: warning GhostLock does not know YOJSU by default
 
 GhostLock looks for `ksud` in this order:
 
@@ -442,15 +442,15 @@ GhostLock looks for `ksud` in this order:
 3. `/data/local/tmp/ksud`
 4. `/data/adb/ksu/bin/ksud`
 
-If the Managers listed above are still installed on the device, GhostLock may prefer their `ksud`. To make it load FinaSU, uninstall those old Managers, replace the `ksud` in GhostLock's working directory directly, or place FinaSU's `ksud` at `/data/local/tmp/ksud` after confirming the first two do not exist.
+If the Managers listed above are still installed on the device, GhostLock may prefer their `ksud`. To make it load YOJSU, uninstall those old Managers, replace the `ksud` in GhostLock's working directory directly, or place YOJSU's `ksud` at `/data/local/tmp/ksud` after confirming the first two do not exist.
 
 :::
 
 ::: steps
 
-1. **Prepare FinaSU's ksud**
+1. **Prepare YOJSU's ksud**
 
-   Install the official FinaSU Manager, or extract `libksud.so` for the matching ABI from the APK. It is essentially the executable `ksud`; rename it to `ksud` when needed.
+   Install the official YOJSU Manager, or extract `libksud.so` for the matching ABI from the APK. It is essentially the executable `ksud`; rename it to `ksud` when needed.
 
 2. **Push it to the device**
 
@@ -464,9 +464,9 @@ If the Managers listed above are still installed on the device, GhostLock may pr
 
    Run the profile for the matching kernel in GhostLock. The log should show `ksud=...`, `late-load kmi=...` and `late-load exit=0`, and the `kernelsu` module should then be detected.
 
-5. **Verify FinaSU**
+5. **Verify YOJSU**
 
-   Open FinaSU; the home screen should show **Jailbreak mode** and root should work. If it does not enter that state, check the `ksud` path GhostLock actually used and the KMI first.
+   Open YOJSU; the home screen should show **Jailbreak mode** and root should work. If it does not enter that state, check the `ksud` path GhostLock actually used and the KMI first.
 
 6. **Decide whether to make it persistent**
 
@@ -480,7 +480,7 @@ If the Managers listed above are still installed on the device, GhostLock may pr
 
 ```sh
 # replace arm64-v8a with the device's actual ABI
-unzip -p FinaSU.apk lib/arm64-v8a/libksud.so > ksud
+unzip -p YOJSU.apk lib/arm64-v8a/libksud.so > ksud
 ```
 
 @tab Push to a temporary directory
@@ -498,21 +498,21 @@ GhostLock needs a profile that exactly matches the device kernel; support cannot
 
 :::
 
-### Case C: the Jailbreak button on the FinaSU home screen (compatibility option)
+### Case C: the Jailbreak button on the YOJSU home screen (compatibility option)
 
-If the device is already in Permissive SELinux or has a Magica escalation environment, you can also use **Jailbreak** on the FinaSU home screen directly. This path does not require a CVE profile and is the more permissive compatibility option, but it is not the current mainstream.
+If the device is already in Permissive SELinux or has a Magica escalation environment, you can also use **Jailbreak** on the YOJSU home screen directly. This path does not require a CVE profile and is the more permissive compatibility option, but it is not the current mainstream.
 
 ::: steps
 
-1. **Prepare FinaSU**
+1. **Prepare YOJSU**
 
-   Install the official FinaSU Manager and confirm it contains `ksud` and `kernelsu.ko` for the matching architecture and KMI. Back up the old Manager and module state.
+   Install the official YOJSU Manager and confirm it contains `ksud` and `kernelsu.ko` for the matching architecture and KMI. Back up the old Manager and module state.
 
 2. **Confirm the Jailbreak conditions**
 
-   The device needs a usable Magica escalation environment and the corresponding SELinux state, and usually must also allow FinaSU to start automatically. Jailbreak is not a generic escalation vulnerability; do not try it when the conditions are not met.
+   The device needs a usable Magica escalation environment and the corresponding SELinux state, and usually must also allow YOJSU to start automatically. Jailbreak is not a generic escalation vulnerability; do not try it when the conditions are not met.
 
-3. **Use the FinaSU Jailbreak entry**
+3. **Use the YOJSU Jailbreak entry**
 
    Tap **Jailbreak** on the home screen. The flow temporarily enables the local ADB TCP channel, runs late-load through `adb shell` and restores the ADB properties afterwards. When the home screen has no entry or the conditions are not met, use the CVE tool from Case B instead.
 
@@ -528,7 +528,7 @@ If the device is already in Permissive SELinux or has a Magica escalation enviro
 
 ### Case D: keep the fixed tool and replace the payload it executes
 
-If the device can only trigger Jailbreak through a specific fixed tool, you can try to make it execute FinaSU's payload. Such tools usually end up executing some `ksud` in the data directory, which then loads a `kernelsu.ko` from the same directory or from embedded resources; therefore ==replacing the `ksud` the tool actually executes usually makes it load the FinaSU driver==. Some tools also load their own `kernelsu.ko` directly; in that case the matching module and configuration must be replaced as well.
+If the device can only trigger Jailbreak through a specific fixed tool, you can try to make it execute YOJSU's payload. Such tools usually end up executing some `ksud` in the data directory, which then loads a `kernelsu.ko` from the same directory or from embedded resources; therefore ==replacing the `ksud` the tool actually executes usually makes it load the YOJSU driver==. Some tools also load their own `kernelsu.ko` directly; in that case the matching module and configuration must be replaced as well.
 
 ::: steps
 
@@ -536,21 +536,21 @@ If the device can only trigger Jailbreak through a specific fixed tool, you can 
 
    Do not guess from the file name. Check the tool's data directory, logs and startup scripts to confirm whether it executes `/data/adb/ksud`, a `ksud` in its own directory, or a binary extracted from its APK. Back up the original file completely first.
 
-2. **Prepare a matching FinaSU payload**
+2. **Prepare a matching YOJSU payload**
 
-   Take the matching version from `lib/<ABI>/libksud.so` in the official FinaSU APK (essentially the executable `ksud`) or from the standalone `ksud` in the release package. When the tool only executes `ksud`, that `ksud` loads the module for the matching KMI from its embedded resources; when the tool loads the module directly, you also need a `<KMI>_kernelsu.ko` matching that KMI. Do not replace anything when the ABI, KMI or architecture does not match.
+   Take the matching version from `lib/<ABI>/libksud.so` in the official YOJSU APK (essentially the executable `ksud`) or from the standalone `ksud` in the release package. When the tool only executes `ksud`, that `ksud` loads the module for the matching KMI from its embedded resources; when the tool loads the module directly, you also need a `<KMI>_kernelsu.ko` matching that KMI. Do not replace anything when the ABI, KMI or architecture does not match.
 
 3. **Replace in place and keep permissions**
 
-   Overwrite the file the tool actually executes with FinaSU's `ksud`, keeping the original file name, executable permission and SELinux context. Replace only the payload; do not overwrite the grants or profiles in `/data/adb/ksu` with the tool's state files.
+   Overwrite the file the tool actually executes with YOJSU's `ksud`, keeping the original file name, executable permission and SELinux context. Replace only the payload; do not overwrite the grants or profiles in `/data/adb/ksu` with the tool's state files.
 
 4. **Handle the fixed package name**
 
-   If the tool also hardcodes the old Manager package name or Activity, prefer changing the launch target to FinaSU; if that is not possible, the FinaSU driver may still have loaded, but the tool restarts the old Manager. In that case, open FinaSU manually and check whether the home screen entered **Jailbreak mode**.
+   If the tool also hardcodes the old Manager package name or Activity, prefer changing the launch target to YOJSU; if that is not possible, the YOJSU driver may still have loaded, but the tool restarts the old Manager. In that case, open YOJSU manually and check whether the home screen entered **Jailbreak mode**.
 
 5. **Run and verify**
 
-   Run the tool's Jailbreak flow again and check the module and `ksud` version actually loaded in the log. The switch is successful only when the FinaSU home screen shows **Jailbreak mode** and root works.
+   Run the tool's Jailbreak flow again and check the module and `ksud` version actually loaded in the log. The switch is successful only when the YOJSU home screen shows **Jailbreak mode** and root works.
 
 6. **Keep the rollback files**
 
@@ -566,7 +566,7 @@ This is a manual adaptation for fixed tools, and directory structure, verificati
 
 ::: tip Replacing ksud and replacing kernelsu.ko are not the same thing
 
-If the tool runs `insmod` itself or loads a fixed `kernelsu.ko` directly, replacing only `ksud` does not change the driver. In that case you must replace the module it actually loads; if the tool runs FinaSU's `ksud late-load`, FinaSU's `ksud` loads the matching module from its own embedded resources.
+If the tool runs `insmod` itself or loads a fixed `kernelsu.ko` directly, replacing only `ksud` does not change the driver. In that case you must replace the module it actually loads; if the tool runs YOJSU's `ksud late-load`, YOJSU's `ksud` loads the matching module from its own embedded resources.
 
 :::
 
@@ -578,7 +578,7 @@ A normal reboot loses root and Jailbreak must be run again. If you need persiste
 
 ::: info Why tools hardcode the Manager
 
-Some beginner-oriented Jailbreak tools only support the package name, Activity, APK location or signature of a single Manager. FinaSU uses its own package name, `ksud` and driver payload, so even when the underlying payload format is the same, the tool must point the package name and payload at FinaSU. A hardcoded Manager does not make the tool unusable: if the tool executes a replaceable `ksud` or module, a manual payload replacement may still let FinaSU take over; but that is manual adaptation, not automatic migration.
+Some beginner-oriented Jailbreak tools only support the package name, Activity, APK location or signature of a single Manager. YOJSU uses its own package name, `ksud` and driver payload, so even when the underlying payload format is the same, the tool must point the package name and payload at YOJSU. A hardcoded Manager does not make the tool unusable: if the tool executes a replaceable `ksud` or module, a manual payload replacement may still let YOJSU take over; but that is manual adaptation, not automatic migration.
 
 :::
 
@@ -594,12 +594,12 @@ Some beginner-oriented Jailbreak tools only support the package name, Activity, 
 └── modules/                  # installed modules
 ```
 
-KernelSU and FinaSU may use the same paths, so data that looks like it is "still there" does not mean the format is fully compatible. After switching you should:
+KernelSU and YOJSU may use the same paths, so data that looks like it is "still there" does not mean the format is fully compatible. After switching you should:
 
 - Recheck granted apps and the default policy.
 - Disable modules specific to the old Manager first, then enable them one by one.
 - Do not edit `.allowlist` or `.dynamic_manager` by hand.
-- Do not copy the old Manager's APK, `ksud` or `kernelsu.ko` into the FinaSU directories.
+- Do not copy the old Manager's APK, `ksud` or `kernelsu.ko` into the YOJSU directories.
 
 ::: warning Module compatibility
 
@@ -617,7 +617,7 @@ Modules that depend on interfaces specific to the old Manager may fail under the
 
 2. **Confirm the Manager identity**
 
-   FinaSU should be able to read the version, granted apps and managed modules normally. If it shows not installed or cannot grant, check whether the signature and UAPI match first.
+   YOJSU should be able to read the version, granted apps and managed modules normally. If it shows not installed or cannot grant, check whether the signature and UAPI match first.
 
 3. **Test root**
 
@@ -643,7 +643,7 @@ Modules that depend on interfaces specific to the old Manager may fail under the
 
 - **The Manager shows not installed after switching**
 
-  Confirm first that the boot image really was flashed and that the KMI matches the device. When the signature does not match, the kernel does not recognize FinaSU as the Manager.
+  Confirm first that the boot image really was flashed and that the KMI matches the device. When the signature does not match, the kernel does not recognize YOJSU as the Manager.
 
 - **Root works but modules are not loaded**
 
@@ -657,9 +657,9 @@ Modules that depend on interfaces specific to the old Manager may fail under the
 
   Check the Magica environment, SELinux state, ADB channel and the Manager autostart permission. If it has not recovered in about 30 seconds, read the log first and do not trigger it repeatedly.
 
-- **The Jailbreak tool reports success but FinaSU has no root**
+- **The Jailbreak tool reports success but YOJSU has no root**
 
-  The tool most likely hardcodes the old Manager or an old payload. Use FinaSU's own Jailbreak entry instead, or a late-load flow that can specify the FinaSU package name and payload.
+  The tool most likely hardcodes the old Manager or an old payload. Use YOJSU's own Jailbreak entry instead, or a late-load flow that can specify the YOJSU package name and payload.
 
 - **The device does not boot after switching**
 
@@ -674,19 +674,19 @@ Modules that depend on interfaces specific to the old Manager may fail under the
 The old Manager still works; can I keep it for now?
 
 {.}
-You can keep it temporarily until FinaSU verification is complete, but do not let them coexist long term. The FinaSU kernel trusts only its own Manager, and the old Manager may keep modifying shared directories.
+You can keep it temporarily until YOJSU verification is complete, but do not let them coexist long term. The YOJSU kernel trusts only its own Manager, and the old Manager may keep modifying shared directories.
 
 {User}
 Why can an old Manager LKM be installed over directly?
 
 {.}
-Because the old driver can still provide a root shell. FinaSU uses that root to repatch the boot image, replaces the old LKM with its own module, and takes over after the reboot.
+Because the old driver can still provide a root shell. YOJSU uses that root to repatch the boot image, replaces the old LKM with its own module, and takes over after the reboot.
 
 {User}
 The old driver is built in; can I still install directly?
 
 {.}
-No. A direct install only adds FinaSU LKM to the ramdisk, the old built-in driver is still in the kernel, and the two drivers conflict. You must flash a kernel without the old driver first.
+No. A direct install only adds YOJSU LKM to the ramdisk, the old built-in driver is still in the kernel, and the two drivers conflict. You must flash a kernel without the old driver first.
 
 {User}
 Does uninstalling the old Manager APK remove the built-in driver?
@@ -695,10 +695,10 @@ Does uninstalling the old Manager APK remove the built-in driver?
 No. The APK only handles authorization and management; the built-in driver is in the Linux kernel image, so the kernel must be rebuilt or a clean one flashed.
 
 {User}
-Why do Jailbreak tools not recognize FinaSU?
+Why do Jailbreak tools not recognize YOJSU?
 
 {.}
-Some tools hardcode the package name, Activity, payload path or signature of the old Manager. FinaSU needs its own package name and payload passed to the late-load flow, and installing FinaSU does not change the tool's hardcoding.
+Some tools hardcode the package name, Activity, payload path or signature of the old Manager. YOJSU needs its own package name and payload passed to the late-load flow, and installing YOJSU does not change the tool's hardcoding.
 
 {User}
 Do old modules recover automatically after switching?
@@ -710,7 +710,7 @@ Not necessarily. The module directories may still exist, but modules that depend
 ## Related pages
 
 - [Install & Flash](/en/guide/install/)
-- [Updating FinaSU](/en/guide/update/)
+- [Updating YOJSU](/en/guide/update/)
 - [Kernel Integration](/en/developer/builtin-integration/)
 - [Bootloop Rescue](/en/guide/rescue-bootloop/)
 - [FAQ](/en/guide/faq/)

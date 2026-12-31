@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="Pick the type first" type="tip" /> <Badge text="Source defines interfaces" type="warning" /> <Badge text="Root boundary" type="danger" />
 
-Development in FinaSU is not only compiling the kernel. Standard modules, Lua plugins, kernel modules, kernel source integration, theme packages and the core UAPI each use completely different packaging, lifecycles and risk boundaries. Pick the right extension type first, then open the matching page.
+Development in YOJSU is not only compiling the kernel. Standard modules, Lua plugins, kernel modules, kernel source integration, theme packages and the core UAPI each use completely different packaging, lifecycles and risk boundaries. Pick the right extension type first, then open the matching page.
 
 ## Choose by Goal
 
@@ -38,7 +38,7 @@ Development in FinaSU is not only compiling the kernel. Standard modules, Lua pl
 - **Standard module** — a ZIP with `module.prop`, part of the Android systemless module system.
 - **Lua plugin** — a standalone automation package with `plugin.json`; it does not take part in `system/` mounting.
 - **Kernel module** — a `.ko` file handled by the Linux kernel loader.
-- **Built-In** — compiles the FinaSU driver into the kernel image; it is not a built-in capabilities switch.
+- **Built-In** — compiles the YOJSU driver into the kernel image; it is not a built-in capabilities switch.
 - **FolkZygisk** — the built-in Zygisk provider; Zygisk modules are still standard modules.
 
 :::
@@ -47,7 +47,7 @@ Development in FinaSU is not only compiling the kernel. Standard modules, Lua pl
 
 ```mermaid
 flowchart TD
-    K["FinaSU kernel driver"] --> U["SuperCall / UAPI"]
+    K["YOJSU kernel driver"] --> U["SuperCall / UAPI"]
     U --> D["ksud"]
     D --> M["standard module system"]
     D --> P["Lua plugin runtime"]
@@ -76,7 +76,7 @@ The lower a layer sits, the closer it is to the kernel, and the wider the impact
 ## Repository Map
 
 ```file-tree title="Development Directories"
-FinaSU
+YOJSU
 ├── kernel/
 │   ├── include/uapi/          # kernel-side UAPI definitions
 │   ├── supercall/             # ioctl dispatch and permissions
@@ -114,7 +114,7 @@ The module ID must match `^[a-zA-Z][a-zA-Z0-9._-]+$`, and the ZIP root must cont
 
 :::: field Lua Plugin
 @type `plugin.json`
-Plugin IDs are validated by the FinaSU plugin rules; the entry point defaults to `main.lua`; the process can be terminated by the supervisor once every callback has returned.
+Plugin IDs are validated by the YOJSU plugin rules; the entry point defaults to `main.lua`; the process can be terminated by the supervisor once every callback has returned.
 ::::
 
 :::: field Kernel Interface
@@ -152,7 +152,7 @@ It is essentially a restricted flat ZIP container wrapped in an AES-CBC stream; 
 
 ## Build and Verify
 
-The full local release path is in [Build FinaSU](/en/developer/build/):
+The full local release path is in [Build YOJSU](/en/developer/build/):
 
 ```sh
 ./build.sh all
@@ -198,7 +198,7 @@ Before running the Manager Gradle build, make sure a usable `libksud.so` exists 
 
 ## Further Reading
 
-- [Build FinaSU](/en/developer/build/): toolchain, step-by-step builds, signing and release artifacts.
+- [Build YOJSU](/en/developer/build/): toolchain, step-by-step builds, signing and release artifacts.
 - [Built-In kernel integration](/en/developer/builtin-integration/): kernel configuration, certificates, preinit and SUSFS.
 - [SuperCall & UAPI](/en/developer/supercall/): driver FD, ioctl permissions and ABI synchronization.
 - [Standard module development](/en/developer/module-development/): ZIP, install scripts, boot stages, WebUI and action.

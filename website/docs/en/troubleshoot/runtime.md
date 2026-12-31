@@ -20,7 +20,7 @@ This page covers "the Manager can already see the driver, but runtime behavior s
 
 ```mermaid
 flowchart TD
-    K["FinaSU driver in the kernel"] --> U["UAPI / SuperCall"]
+    K["YOJSU driver in the kernel"] --> U["UAPI / SuperCall"]
     U --> D["/data/adb/ksud"]
     D --> M["Manager Root Shell"]
     D --> S["Boot scripts and pre-initialization"]
@@ -164,11 +164,11 @@ Distinguish between:
 - "external provider took over": the built-in engine steps aside by design;
 - "boot protection paused": automatic attempts stop after consecutive failures.
 
-Only when the current boot shows injected, and the ABIs the target app needs are covered, can you consider FolkZygisk's own injection check complete. When an external provider takes over, Sui may still run, but FinaSU cannot verify that provider's injection result; check the external module's own entry point.
+Only when the current boot shows injected, and the ABIs the target app needs are covered, can you consider FolkZygisk's own injection check complete. When an external provider takes over, Sui may still run, but YOJSU cannot verify that provider's injection result; check the external module's own entry point.
 
 ### Sui
 
-Sui ==depends on a working Zygisk backend==. A working FinaSU driver and an enabled FolkZygisk switch do not automatically mean Sui is available. Also check:
+Sui ==depends on a working Zygisk backend==. A working YOJSU driver and an enabled FolkZygisk switch do not automatically mean Sui is available. Also check:
 
 - whether a Zygisk provider really works on this boot;
 - whether the Sui service is in a usable state;

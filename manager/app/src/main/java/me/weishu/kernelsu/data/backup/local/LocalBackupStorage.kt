@@ -19,7 +19,7 @@ import me.weishu.kernelsu.ksuApp
 /**
  * A [BackupStorage] backed by the public Downloads directory through MediaStore.
  *
- * Files live under `Download/FinaSU/` (see [LocalBackupLayout]) so they stay visible to the user and
+ * Files live under `Download/YOJSU/` (see [LocalBackupLayout]) so they stay visible to the user and
  * survive app uninstall. Every entry is addressed by its storage-relative path; the content is
  * streamed on write, so partition images are never buffered into the heap. Because the app owns
  * these MediaStore entries, no storage permission is required.
@@ -33,7 +33,7 @@ class LocalBackupStorage(
 
     override suspend fun test(): Result<Unit> = withContext(Dispatchers.IO) {
         backupResult {
-            val probe = "finasu_probe.tmp"
+            val probe = "yojsu_probe.tmp"
             put(probe, ByteArray(0)).getOrThrow()
             delete(probe).getOrThrow()
         }

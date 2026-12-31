@@ -1,5 +1,5 @@
 ---
-title: Build FinaSU
+title: Build YOJSU
 description: Toolchain, step-by-step build.sh flow, KMI/ABI matrix, signing and release artifacts
 createTime: 2026/10/24 00:00:00
 permalink: /en/developer/build/
@@ -10,7 +10,7 @@ copyright:
     name: LyraVoid
 ---
 
-# Build FinaSU
+# Build YOJSU
 
 <Badge text="Use build.sh" type="tip" /> <Badge text="One KMI locally" type="warning" /> <Badge text="Signature must match" type="danger" />
 

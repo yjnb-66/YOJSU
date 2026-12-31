@@ -41,7 +41,7 @@ jobs:
 
       - name: Package kernel bundle
         run: |
-          ./scripts/package-release-kernel-bundle.sh . "FinaSU_${GITHUB_REF_NAME}_kernel-bundle.zip"
+          ./scripts/package-release-kernel-bundle.sh . "YOJSU_${GITHUB_REF_NAME}_kernel-bundle.zip"
 
       - name: release
         uses: softprops/action-gh-release@v3
@@ -53,5 +53,5 @@ jobs:
           prerelease: ${{ contains(github.ref_name, '-') }}
           files: |
             manager/*.apk
-            FinaSU_*_kernel-bundle.zip
+            YOJSU_*_kernel-bundle.zip
             lkm-assets/*

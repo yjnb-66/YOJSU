@@ -1,6 +1,6 @@
 ---
 title: Sui 服务
-description: FinaSU 内置 Shizuku API 后端的完整使用、权限、生命周期与排错指南
+description: YOJSU 内置 Shizuku API 后端的完整使用、权限、生命周期与排错指南
 createTime: 2026/10/24 00:00:00
 permalink: /builtin/sui/
 copyright:
@@ -14,17 +14,17 @@ copyright:
 
 <Badge text="重磅功能" type="danger" /> <Badge text="需要 Zygisk" type="warning" />
 
-==Sui== 是 FinaSU 内置的 Shizuku API 后端。它让已经支持 Shizuku API 的应用获得受管理的 **root** 或 **shell** 执行身份，因此用户不需要再单独安装 Shizuku 管理器。
+==Sui== 是 YOJSU 内置的 Shizuku API 后端。它让已经支持 Shizuku API 的应用获得受管理的 **root** 或 **shell** 执行身份，因此用户不需要再单独安装 Shizuku 管理器。
 
 ::: tip 不需要安装 Shizuku 本体
 
-FinaSU 已经把 Sui 服务端、守护进程和权限管理入口打包进当前发布流程。兼容应用连接的是 Sui，不需要同时运行官方 Shizuku 应用。
+YOJSU 已经把 Sui 服务端、守护进程和权限管理入口打包进当前发布流程。兼容应用连接的是 Sui，不需要同时运行官方 Shizuku 应用。
 
 :::
 
 ::: warning Sui 不是另一种无条件 Root
 
-Sui 只向明确请求 Shizuku 权限的应用提供接口。应用不会因为设备安装了 FinaSU 就自动获得 Root；每一次访问仍受应用 UID、权限模式、默认策略和隐藏规则约束。
+Sui 只向明确请求 Shizuku 权限的应用提供接口。应用不会因为设备安装了 YOJSU 就自动获得 Root；每一次访问仍受应用 UID、权限模式、默认策略和隐藏规则约束。
 
 :::
 
@@ -39,27 +39,27 @@ Sui 面向遵循 Shizuku API 的应用，而不是让任意应用自动提权。
 | 兼容 Shizuku API 的应用 | 通过 Sui 执行受管理的系统 API 调用 | 不自动修改应用逻辑 |
 | Root 模式 | 请求获准后以内核认可的 root 身份执行 | 不等于给应用永久写入 Root 白名单 |
 | Shell 模式 | 以 Android shell 身份执行，权限低于 root | 不能访问 root 才能访问的数据 |
-| 权限管理 | 按应用允许、拒绝、隐藏或询问 | 不能替代 FinaSU 的超级用户授权 |
+| 权限管理 | 按应用允许、拒绝、隐藏或询问 | 不能替代 YOJSU 的超级用户授权 |
 | Zygisk 集成 | 通过 Zygisk 提供者注入 Sui 服务 | 不与第二个 Sui 实例共存 |
 
 :::
 
 ## 运行条件
 
-Sui 同时依赖 FinaSU 驱动、Zygisk 提供者、内置载荷和管理通道。缺少任何一项都可能只显示“未启用”“不可用”或“状态异常”。
+Sui 同时依赖 YOJSU 驱动、Zygisk 提供者、内置载荷和管理通道。缺少任何一项都可能只显示“未启用”“不可用”或“状态异常”。
 
 :::: field-group
 
-::: field FinaSU 驱动
+::: field YOJSU 驱动
 @type `required`
 @default `LKM 或 Built-In`
-设备必须已经获得可用的 FinaSU Root，`ksud` 需要能够执行 Sui 生命周期命令。
+设备必须已经获得可用的 YOJSU Root，`ksud` 需要能够执行 Sui 生命周期命令。
 :::
 
 ::: field Zygisk
 @type `required`
 @default `内置或外部提供者`
-Sui 需要可用的 Zygisk 后端。可以使用内置 [FolkZygisk](/builtin/folkzygisk/)，也可以使用其他兼容的 Zygisk 提供者，但只能保留一个活动实现。使用外部提供者时 Sui 可以正常运行，只是 FinaSU 无法验证其注入结果。
+Sui 需要可用的 Zygisk 后端。可以使用内置 [FolkZygisk](/builtin/folkzygisk/)，也可以使用其他兼容的 Zygisk 提供者，但只能保留一个活动实现。使用外部提供者时 Sui 可以正常运行，只是 YOJSU 无法验证其注入结果。
 :::
 
 ::: field 架构
@@ -70,7 +70,7 @@ Sui 需要可用的 Zygisk 后端。可以使用内置 [FolkZygisk](/builtin/fol
 ::: field 管理器身份
 @type `required`
 @default `自动登记`
-只有受信任的 FinaSU 管理器可以读取和修改 Sui 权限。管理器会在服务启动后登记包名、UID 和签名信息。
+只有受信任的 YOJSU 管理器可以读取和修改 Sui 权限。管理器会在服务启动后登记包名、UID 和签名信息。
 :::
 
 ::: field 通知权限
@@ -121,12 +121,12 @@ Sui 不是在管理器界面内常驻运行。它需要经过载荷发布、系�
 - 发布载荷
   time=步骤 1 type=info
 
-  `ksud sui enable` 校验内置载荷文件哈希，将内容发布到 `finasu-sui` 模块目录，并登记“下次启动应启用 Sui”。
+  `ksud sui enable` 校验内置载荷文件哈希，将内容发布到 `yojsu-sui` 模块目录，并登记“下次启动应启用 Sui”。
 
 - Zygisk 注入
   time=步骤 2 type=tip
 
-  下一次启动时，Zygisk 提供者把 Sui 代码注入系统进程。使用内置 FolkZygisk 时，FinaSU 可以核对注入状态。
+  下一次启动时，Zygisk 提供者把 Sui 代码注入系统进程。使用内置 FolkZygisk 时，YOJSU 可以核对注入状态。
 
 - 启动守护进程
   time=步骤 3 type=success
@@ -136,7 +136,7 @@ Sui 不是在管理器界面内常驻运行。它需要经过载荷发布、系�
 - 登记管理器
   time=步骤 4 type=info
 
-  root 服务读取 FinaSU 管理器的 UID 与证书，并建立受验证的管理通道。权限列表和全局设置都通过该通道读写。
+  root 服务读取 YOJSU 管理器的 UID 与证书，并建立受验证的管理通道。权限列表和全局设置都通过该通道读写。
 
 - 接受应用请求
   time=步骤 5 type=tip
@@ -153,7 +153,7 @@ flowchart LR
     B --> C["Sui 系统服务"]
     C --> D["Root 服务<br/>UID 0"]
     C --> E["Shell 服务<br/>UID 2000"]
-    F["FinaSU 管理器"] -->|"ksud sui 命令"| G["ksud"]
+    F["YOJSU 管理器"] -->|"ksud sui 命令"| G["ksud"]
     G --> H["内置 Sui 载荷"]
     H --> I["Zygisk 提供者"]
     I --> C
@@ -164,7 +164,7 @@ flowchart LR
 
 ## 状态说明
 
-管理器的开关表示“用户是否希望启用 Sui”，运行状态则表示 FinaSU 对载荷、Zygisk、守护进程和启动标记进行核对后的结果。两者不一致时，以运行状态为准。
+管理器的开关表示“用户是否希望启用 Sui”，运行状态则表示 YOJSU 对载荷、Zygisk、守护进程和启动标记进行核对后的结果。两者不一致时，以运行状态为准。
 
 ::: table Sui 状态含义
 
@@ -173,7 +173,7 @@ flowchart LR
 | **未启用** | 当前没有要求启动 Sui，或载荷尚未安装 | 打开开关并确认 |
 | **已启用，等待重启生效** | 载荷已安装，但当前会话尚未完成注入或启动登记 | 重启设备后复查 |
 | **运行中** | 使用内置 FolkZygisk，注入与两个守护进程均已确认 | 可以管理应用权限 |
-| **第三方注入，无法验证** | 外部 Zygisk 提供者正在工作；Sui 服务进程已出现，但 FinaSU 无法验证注入链 | 在兼容应用中测试连接；失败时检查外部提供者的启动日志 |
+| **第三方注入，无法验证** | 外部 Zygisk 提供者正在工作；Sui 服务进程已出现，但 YOJSU 无法验证注入链 | 在兼容应用中测试连接；失败时检查外部提供者的启动日志 |
 | **不可用** | Zygisk 未启用、引擎缺失、启动保护或注入检查失败 | 查看状态卡的依赖与注入原因 |
 | **状态异常** | 存在冲突 Sui、载荷损坏、模块被禁用或外部修改 | 展开诊断；必要时修复载荷 |
 
@@ -199,7 +199,7 @@ flowchart LR
 
 - **检测到其他 Sui**
 
-  系统里存在冲突目录 `/data/adb/modules/zygisk-sui` 或其更新目录。移除旧 Sui，只保留 FinaSU 的 `finasu-sui`，再重启。
+  系统里存在冲突目录 `/data/adb/modules/zygisk-sui` 或其更新目录。移除旧 Sui，只保留 YOJSU 的 `yojsu-sui`，再重启。
 
 - **载荷缺失或版本过旧**
 
@@ -254,7 +254,7 @@ Sui 权限以应用 UID 为单位保存。管理器只列出拥有启动入口�
 
 直接关闭授权窗口只会放弃当前请求，不会自动写入“拒绝”规则。下次请求时仍可能再次询问。
 
-如果应用在后台发起请求，Android 可能阻止管理器直接弹出界面。授予通知权限后，FinaSU 会发送请求通知；未授予时，请求仍可能等待在管理器内，但没有后台提醒。
+如果应用在后台发起请求，Android 可能阻止管理器直接弹出界面。授予通知权限后，YOJSU 会发送请求通知；未授予时，请求仍可能等待在管理器内，但没有后台提醒。
 
 ## 权限管理页
 
@@ -268,7 +268,7 @@ Sui 权限以应用 UID 为单位保存。管理器只列出拥有启动入口�
 
 ::: warning “隐藏 Sui”不是通用反检测
 
-隐藏只改变 Sui 对该应用的可见性和服务行为，不会自动隐藏 FinaSU Root、模块、挂载或其他内核特征，也不能代替专门的隐藏配置。
+隐藏只改变 Sui 对该应用的可见性和服务行为，不会自动隐藏 YOJSU Root、模块、挂载或其他内核特征，也不能代替专门的隐藏配置。
 
 :::
 
@@ -334,11 +334,11 @@ ADB Root 会改变调试守护进程的运行方式。开启后，具备本机 A
 
 ### 升级后提示载荷过旧
 
-FinaSU 更新可能携带新的 Sui 版本。状态卡提示“不完整或版本过旧”时：
+YOJSU 更新可能携带新的 Sui 版本。状态卡提示“不完整或版本过旧”时：
 
 ::: steps
 
-1. 确认 FinaSU 更新已完整安装。
+1. 确认 YOJSU 更新已完整安装。
 2. 在 Sui 诊断区点击 **修复载荷**。
 3. 等待修复完成并重启设备。
 4. 回到 Sui 页面确认载荷版本和运行状态。
@@ -351,7 +351,7 @@ Sui 的模块载荷、运行状态、日志和管理器身份分开保存。不�
 
 ::: file-tree title="Sui 主要目录"
 
-- /data/adb/modules/finasu-sui
+- /data/adb/modules/yojsu-sui
   - module.prop  # 内置模块信息
   - sui.dex
   - sui.apk
@@ -374,13 +374,13 @@ Sui 的模块载荷、运行状态、日志和管理器身份分开保存。不�
 
 ::: info 为什么不直接编辑 `state.json`
 
-`state.json`、`manager.json` 和启动标记是 FinaSU 的内部控制数据。手动修改可能与模块禁用标记、Sui 权限数据库或当前启动状态不一致，应使用管理器或 `ksud sui` 命令。
+`state.json`、`manager.json` 和启动标记是 YOJSU 的内部控制数据。手动修改可能与模块禁用标记、Sui 权限数据库或当前启动状态不一致，应使用管理器或 `ksud sui` 命令。
 
 :::
 
 ## 兼容应用与开发者
 
-支持 Shizuku API 的应用不需要识别 FinaSU。应用只需要：
+支持 Shizuku API 的应用不需要识别 YOJSU。应用只需要：
 
 1. 连接可用的 Shizuku API Binder。
 2. 检查自身权限是否已授予。
@@ -398,8 +398,8 @@ Sui 会向获准应用提供 root 或 shell 身份。应用仍应按照最小权
 开发者文档：
 
 - [Shizuku API 使用指南](https://github.com/RikkaApps/Shizuku-API)
-- [FinaSU 内置能力总览](/builtin/)
-- [FinaSU 日志与反馈](/troubleshoot/logs/)
+- [YOJSU 内置能力总览](/builtin/)
+- [YOJSU 日志与反馈](/troubleshoot/logs/)
 
 ## 常见问题
 
@@ -408,7 +408,7 @@ Sui 会向获准应用提供 root 或 shell 身份。应用仍应按照最小权
 还需要安装 Shizuku 吗？
 
 {.}
-不需要。FinaSU 已内置 Sui 服务端。只要 Sui 显示“运行中”，支持 Shizuku API 的应用就可以请求权限。
+不需要。YOJSU 已内置 Sui 服务端。只要 Sui 显示“运行中”，支持 Shizuku API 的应用就可以请求权限。
 
 {用户}
 为什么打开开关后不能立刻使用？
@@ -438,14 +438,14 @@ Root 模式以内核认可的 root 身份执行，能力更高、风险也更高
 第三方 Zygisk 提供者下显示“无法验证”怎么办？
 
 {.}
-这表示 Sui 能看到服务进程，但 FinaSU 无法核对外部提供者的注入链。先在兼容应用中实际验证；若无法连接，请按当前 Zygisk 提供者的文档检查注入和启动日志。
+这表示 Sui 能看到服务进程，但 YOJSU 无法核对外部提供者的注入链。先在兼容应用中实际验证；若无法连接，请按当前 Zygisk 提供者的文档检查注入和启动日志。
 :::
 
 ## 排错顺序
 
 遇到问题时按以下顺序检查，避免直接修改系统文件：
 
-1. 确认 FinaSU 驱动显示为 `LKM` 或 `Built-In`。
+1. 确认 YOJSU 驱动显示为 `LKM` 或 `Built-In`。
 2. 确认只有一个 Zygisk 提供者，且当前后端没有启动保护拦截。
 3. 查看 Sui 状态和诊断区是否提示载荷缺失、冲突或注入失败。
 4. 修复载荷并重启。
@@ -455,7 +455,7 @@ Root 模式以内核认可的 root 身份执行，能力更高、风险也更高
 
 ::: danger 不要同时安装两个 Sui
 
-不要同时保留 `finasu-sui` 和 `/data/adb/modules/zygisk-sui`。重复的 Sui 服务会竞争 Binder 与权限状态，FinaSU 会阻止启用并报告冲突。
+不要同时保留 `yojsu-sui` 和 `/data/adb/modules/zygisk-sui`。重复的 Sui 服务会竞争 Binder 与权限状态，YOJSU 会阻止启用并报告冲突。
 
 :::
 

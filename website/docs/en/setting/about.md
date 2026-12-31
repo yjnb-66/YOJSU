@@ -1,6 +1,6 @@
 ---
 title: About
-description: Version information and project links for FinaSU Manager
+description: Version information and project links for YOJSU Manager
 createTime: 2026/10/24 00:00:00
 permalink: /en/setting/about/
 copyright:
@@ -43,5 +43,5 @@ For the full checklist, see [Diagnostics & Feedback](/en/setting/diagnostics/).
 
 ## Project Links
 
-- [GitHub](https://github.com/LyraVoid/FinaSU)
-- [Telegram](https://t.me/FinaSU)
+- [GitHub](https://github.com/yjnb-66/YOJSU)
+- [Telegram](https://t.me/YOJSU)

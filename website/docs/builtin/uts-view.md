@@ -1,6 +1,6 @@
 ---
 title: UTS View
-description: FinaSU 内核信息伪装的范围、字段、SUSFS 接管、观察日志与排错
+description: YOJSU 内核信息伪装的范围、字段、SUSFS 接管、观察日志与排错
 createTime: 2026/10/25 00:00:00
 permalink: /builtin/uts-view/
 copyright:

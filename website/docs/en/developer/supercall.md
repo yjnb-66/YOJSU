@@ -1,6 +1,6 @@
 ---
 title: SuperCall & UAPI
-description: FinaSU driver FD, ioctl dispatch, permission model and kernel/ksud/Manager ABI synchronization
+description: YOJSU driver FD, ioctl dispatch, permission model and kernel/ksud/Manager ABI synchronization
 createTime: 2026/10/25 00:00:00
 permalink: /en/developer/supercall/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="UAPI v7" type="tip" /> <Badge text="Permissions first" type="warning" /> <Badge text="Sync the whole chain" type="danger" />
 
-SuperCall is the ioctl interface that the FinaSU kernel driver exposes to `ksud` and the Manager JNI. Userspace does not guess kernel addresses: the driver installs an anonymous inode file descriptor, the caller sends ioctls on that FD, and ==the kernel checks the caller's permissions first== before parsing the fixed-layout command struct.
+SuperCall is the ioctl interface that the YOJSU kernel driver exposes to `ksud` and the Manager JNI. Userspace does not guess kernel addresses: the driver installs an anonymous inode file descriptor, the caller sends ioctls on that FD, and ==the kernel checks the caller's permissions first== before parsing the fixed-layout command struct.
 
 ## Overall Structure
 
@@ -128,7 +128,7 @@ The capability flags returned by `GET_INFO` distinguish LKM, trusted Manager, la
 ## Source Layout
 
 ```file-tree title="UAPI and Callers"
-FinaSU
+YOJSU
 ├── kernel/include/uapi/
 │   ├── supercall.h
 │   ├── app_profile.h
@@ -192,7 +192,7 @@ FinaSU
 - The same field must not be maintained by hand in multiple headers with different values; the root `uapi/` is the Manager mirror, not a second protocol.
 - A feature query must distinguish "not supported", "supported but disabled", "enforced" and "current value"; do not return a single boolean.
 - Manager identity checks rely on signature and package observation; never treat an installed package with the same name as authorization.
-- Command numbers shared with upstream KernelSU (including 23–25 for `CHECK_FASTBOOTD`, `GET_UID_POLICY_SNAPSHOT` and `GET_UID_POLICY_EVENT_FD`) keep upstream directions and structs so modules built against upstream interfaces keep working; FinaSU extensions are distinguished by full ioctl encoding through different directions or sizes.
+- Command numbers shared with upstream KernelSU (including 23–25 for `CHECK_FASTBOOTD`, `GET_UID_POLICY_SNAPSHOT` and `GET_UID_POLICY_EVENT_FD`) keep upstream directions and structs so modules built against upstream interfaces keep working; YOJSU extensions are distinguished by full ioctl encoding through different directions or sizes.
 
 ::: warning Do Not Bypass `perm.c`
 

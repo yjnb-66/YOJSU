@@ -60,7 +60,7 @@ export const docsSidebar: ThemeSidebarItem[] = [
         ],
       },
       {
-        text: '切换到 FinaSU',
+        text: '切换到 YOJSU',
         icon: 'ri:swap-line',
         badge: { text: '按需', type: 'info' },
         collapsed: false,
@@ -89,7 +89,7 @@ export const docsSidebar: ThemeSidebarItem[] = [
         badge: { text: '重要', type: 'danger' },
       },
       {
-        text: '更新 FinaSU',
+        text: '更新 YOJSU',
         link: '/guide/update/',
         icon: 'ri:refresh-line',
         badge: { text: '维护', type: 'info' },
@@ -831,7 +831,7 @@ export const enDocsSidebar: ThemeSidebarItem[] = [
         ],
       },
       {
-        text: 'Switching to FinaSU',
+        text: 'Switching to YOJSU',
         icon: 'ri:swap-line',
         badge: { text: 'Optional', type: 'info' },
         collapsed: false,
@@ -860,7 +860,7 @@ export const enDocsSidebar: ThemeSidebarItem[] = [
         badge: { text: 'Important', type: 'danger' },
       },
       {
-        text: 'Updating FinaSU',
+        text: 'Updating YOJSU',
         link: '/en/guide/update/',
         icon: 'ri:refresh-line',
         badge: { text: 'Maintenance', type: 'info' },

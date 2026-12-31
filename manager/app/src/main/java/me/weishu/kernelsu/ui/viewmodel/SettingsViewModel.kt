@@ -739,7 +739,7 @@ class SettingsViewModel(
                     withContext(Dispatchers.Main) {
                         Toast.makeText(
                             ksuApp,
-                            R.string.settings_finasu_hide_reboot_hint,
+                            R.string.settings_yojsu_hide_reboot_hint,
                             Toast.LENGTH_LONG
                         ).show()
                     }
@@ -748,7 +748,7 @@ class SettingsViewModel(
                 withContext(Dispatchers.Main) {
                     Toast.makeText(
                         ksuApp,
-                        R.string.settings_finasu_hide_failed,
+                        R.string.settings_yojsu_hide_failed,
                         Toast.LENGTH_LONG
                     ).show()
                 }

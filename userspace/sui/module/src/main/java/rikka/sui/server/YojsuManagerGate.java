@@ -35,16 +35,16 @@ import java.security.MessageDigest;
 import rikka.hidden.compat.PackageManagerApis;
 
 /**
- * The FinaSU manager identity recorded by ksud at /data/adb/ksu/sui/manager.json.
+ * The YOJSU manager identity recorded by ksud at /data/adb/ksu/sui/manager.json.
  *
- * Sui's management API was reachable only from the Settings and SystemUI processes. FinaSU
+ * Sui's management API was reachable only from the Settings and SystemUI processes. YOJSU
  * manages Sui from its own app, so that exact uid and the signing certificate of its package are
  * the only accepted management caller. The identity file is root-owned; the certificate is
  * re-checked here so a package that merely reuses the uid cannot inherit the privilege.
  */
-public final class FinasuManagerGate {
+public final class YojsuManagerGate {
 
-    private static final String TAG = "SuiFinasuGate";
+    private static final String TAG = "SuiYojsuGate";
     private static final String PATH = "/data/adb/ksu/sui/manager.json";
     private static final long CACHE_MS = 2000;
     private static final int GET_SIGNING_CERTIFICATES = 0x08000000;
@@ -55,7 +55,7 @@ public final class FinasuManagerGate {
     private static int previousUid = -1;
     private static String certSha256 = "";
 
-    private FinasuManagerGate() {
+    private YojsuManagerGate() {
     }
 
     private static synchronized void load() {

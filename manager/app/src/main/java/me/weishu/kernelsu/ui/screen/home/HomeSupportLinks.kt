@@ -38,7 +38,7 @@ import me.weishu.kernelsu.ui.theme.FolkType
 
 /**
  * The bottom card of the home screen. [LocalSupportLinksStyle] selects one of several shapes: an
- * introduction to FinaSU, the upstream KernelSU pair, a user-authored card, or nothing at all. Each
+ * introduction to YOJSU, the upstream KernelSU pair, a user-authored card, or nothing at all. Each
  * shape is its own composable so adding a new one touches this dispatcher and [SupportLinksStyle]
  * only.
  */
@@ -55,7 +55,7 @@ internal fun SupportLinks(
         SupportLinksStyle.HIDDEN -> Unit
         SupportLinksStyle.LEGACY -> LegacySupportLinks(onOpenUrl = onOpenUrl, modifier = modifier)
         SupportLinksStyle.CUSTOM -> CustomSupportLinks(onOpenUrl = onOpenUrl, modifier = modifier)
-        else -> LearnFinaSuCard(onOpenUrl = onOpenUrl, modifier = modifier)
+        else -> LearnYOJSUCard(onOpenUrl = onOpenUrl, modifier = modifier)
     }
 }
 
@@ -69,7 +69,7 @@ private fun SupportLinksCoui(
     if (style == SupportLinksStyle.HIDDEN) return
     val custom = LocalSupportLinksCustom.current
     val learnMoreUrl = stringResource(R.string.home_learn_kernelsu_url)
-    val finaSuUrl = stringResource(R.string.home_learn_finasu_url)
+    val yojSuUrl = stringResource(R.string.home_learn_yojsu_url)
     val rows = when (style) {
         SupportLinksStyle.LEGACY -> listOf(
             stringResource(R.string.home_support_title) to { onOpenUrl("https://patreon.com/weishu") },
@@ -82,7 +82,7 @@ private fun SupportLinksCoui(
             emptyList()
         }
 
-        else -> listOf(stringResource(R.string.home_learn_finasu) to { onOpenUrl(finaSuUrl) })
+        else -> listOf(stringResource(R.string.home_learn_yojsu) to { onOpenUrl(yojSuUrl) })
     }
     if (rows.isEmpty()) return
 
@@ -191,20 +191,20 @@ private fun LegacySupportLinks(
     }
 }
 
-/** A single row that opens the FinaSU website. */
+/** A single row that opens the YOJSU website. */
 @Composable
-private fun LearnFinaSuCard(
+private fun LearnYOJSUCard(
     onOpenUrl: (String) -> Unit,
     modifier: Modifier,
 ) {
-    val learnMoreUrl = stringResource(R.string.home_learn_finasu_url)
+    val learnMoreUrl = stringResource(R.string.home_learn_yojsu_url)
 
     HomeCard(modifier = modifier.fillMaxWidth()) {
         Column(modifier = Modifier.fillMaxWidth()) {
             SupportLinkRow(
                 icon = Icons.Outlined.Info,
-                title = stringResource(R.string.home_learn_finasu),
-                subtitle = stringResource(R.string.home_click_to_learn_finasu),
+                title = stringResource(R.string.home_learn_yojsu),
+                subtitle = stringResource(R.string.home_click_to_learn_yojsu),
                 onClick = { onOpenUrl(learnMoreUrl) },
             )
         }

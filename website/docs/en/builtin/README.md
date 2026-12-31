@@ -1,6 +1,6 @@
 ---
 title: Built-In Capabilities Overview
-description: Entry points, dependencies, timing and troubleshooting for FinaSU built-in engines and kernel features
+description: Entry points, dependencies, timing and troubleshooting for YOJSU built-in engines and kernel features
 createTime: 2026/10/25 00:00:00
 permalink: /en/builtin/
 copyright:
@@ -14,11 +14,11 @@ copyright:
 
 <Badge text="Enable as Needed" type="info" /> <Badge text="Most Require a Reboot" type="warning" /> <Badge text="Settings Entry" type="tip" />
 
-"Built-in capabilities" means features released with FinaSU whose runtime support is provided by `ksud` and the kernel driver. They are not ordinary modules that must be installed separately; the entry points are gathered under **Settings → Features** in the Manager, but each capability differs in dependencies, timing and risk.
+"Built-in capabilities" means features released with YOJSU whose runtime support is provided by `ksud` and the kernel driver. They are not ordinary modules that must be installed separately; the entry points are gathered under **Settings → Features** in the Manager, but each capability differs in dependencies, timing and risk.
 
 ::: warning "Built-in capabilities" is not the Built-In installation
 
-The word "built-in" here describes that the feature ships with FinaSU. It is not the same concept as the [Built-In kernel build option](/en/guide/install/built-in/) in the installation article. An LKM installation can also use Folk Mount, FolkZygisk, Sui, UTS View and Network Isolation.
+The word "built-in" here describes that the feature ships with YOJSU. It is not the same concept as the [Built-In kernel build option](/en/guide/install/built-in/) in the installation article. An LKM installation can also use Folk Mount, FolkZygisk, Sui, UTS View and Network Isolation.
 
 :::
 
@@ -30,7 +30,7 @@ The word "built-in" here describes that the feature ships with FinaSU. It is not
 | --- | --- | --- | --- |
 | Make Magisk-style modules appear in system paths | [Folk Mount](/en/builtin/folk-mount/) | Current mount mode, module directory | Usually next boot |
 | Run Zygisk modules | [FolkZygisk](/en/builtin/folkzygisk/) | Whether an external Zygisk provider already exists | Next boot |
-| Give apps that support the Shizuku API Root or Shell | [Sui](/en/builtin/sui/) | FinaSU driver, Zygisk backend, Sui payload | Usually a reboot after enabling |
+| Give apps that support the Shizuku API Root or Shell | [Sui](/en/builtin/sui/) | YOJSU driver, Zygisk backend, Sui payload | Usually a reboot after enabling |
 | Inject modules without creating traditional mount records | [NoMount](/en/builtin/nomount/) | VFS driver state, current KMI, mount mode | Injected at boot, rules can be changed while running |
 | Spoof `uname` information for selected apps | [UTS View](/en/builtin/uts-view/) | Kernel features, whether SUSFS has taken over | Newly started target processes |
 | Block selected apps from opening new network connections | [Network Isolation](/en/builtin/net-isolate/) | Kernel hooks, target UID, isolation mode | Rules update immediately after saving |
@@ -45,7 +45,7 @@ These capabilities are not a linear feature list. Folk Mount and NoMount decide 
 
 ```mermaid
 flowchart TD
-    K["FinaSU kernel driver"] --> M["Folk Mount"]
+    K["YOJSU kernel driver"] --> M["Folk Mount"]
     K --> Z["FolkZygisk"]
     K --> U["UTS View"]
     K --> N["Network Isolation"]
@@ -64,7 +64,7 @@ flowchart TD
     O -. Takes over uname .-> U
 ```
 
-Solid lines in the diagram mean FinaSU provides or drives the capability directly; dashed lines mean an external provider. Sui can use the built-in FolkZygisk, and it can also use an external compatible Zygisk provider. The real difference with an external provider is that ==Sui can run, but FinaSU cannot verify its injection result==.
+Solid lines in the diagram mean YOJSU provides or drives the capability directly; dashed lines mean an external provider. Sui can use the built-in FolkZygisk, and it can also use an external compatible Zygisk provider. The real difference with an external provider is that ==Sui can run, but YOJSU cannot verify its injection result==.
 
 ## Three Kinds of Capabilities, Do Not Mix Them Up
 
@@ -82,7 +82,7 @@ Solid lines in the diagram mean FinaSU provides or drives the capability directl
 
 ### Kernel Patches and LKMs
 
-**SUSFS** is not implemented in this repository. FinaSU only provides state detection, configuration and safe integration. Without a kernel patch you can use a matching SUSFS-LKM, but its feature scope is usually smaller than the source-integrated version. A source-integrated build selects Tracepoint or SUSFS Inline at compile time; a SUSFS-LKM does not turn an existing Tracepoint driver into Inline.
+**SUSFS** is not implemented in this repository. YOJSU only provides state detection, configuration and safe integration. Without a kernel patch you can use a matching SUSFS-LKM, but its feature scope is usually smaller than the source-integrated version. A source-integrated build selects Tracepoint or SUSFS Inline at compile time; a SUSFS-LKM does not turn an existing Tracepoint driver into Inline.
 
 ## Switches, Configuration and This Boot
 
@@ -122,7 +122,7 @@ The configuration page stores the desired state. External modules, boot protecti
 
 1. **Confirm Root works first**
 
-   Open the Manager, confirm the driver is connected, and run one controlled Root operation successfully. Built-in capabilities cannot repair a broken FinaSU driver.
+   Open the Manager, confirm the driver is connected, and run one controlled Root operation successfully. Built-in capabilities cannot repair a broken YOJSU driver.
 
 2. **Enable one capability at a time**
 
@@ -152,7 +152,7 @@ The configuration page stores the desired state. External modules, boot protecti
 | **Injected / Mounted / Ready** | This boot passed the corresponding checks | Every app scenario is definitely compatible |
 | **Partial** | Only some ABIs, targets or steps succeeded | A total failure or a total success |
 | **Unsupported** | The current kernel lacks a feature or the driver does not respond | The Manager button is broken |
-| **Taken Over by an External Provider** | Another module or kernel feature is in charge | FinaSU's configuration must have been modified |
+| **Taken Over by an External Provider** | Another module or kernel feature is in charge | YOJSU's configuration must have been modified |
 
 Different features use different verification standards. For example FolkZygisk "Injected" requires the current boot, the corresponding ABI, the daemon and the Zygote process to all be confirmed; for Sui, an external provider state may only verify that the service exists, not the full injection chain.
 
@@ -173,7 +173,7 @@ Different features use different verification standards. For example FolkZygisk 
 ├── path_hide.runtime.json      # Path Hiding apply result
 ├── nomount_runtime             # last NoMount injection result
 ├── nomount_uids                # NoMount exception UIDs
-└── finasu-susfs/               # SUSFS integration configuration and state
+└── yojsu-susfs/               # SUSFS integration configuration and state
 ```
 
 These files are for diagnostics, not manual configuration entry points. Editing them directly can bypass validation, locks and transaction rollback, causing the Manager display to differ from the kernel's actual state.
@@ -210,7 +210,7 @@ These files are for diagnostics, not manual configuration entry points. Editing 
 - **Sui is not unconditional Root.** Apps still need to connect to Sui and obtain per-app permission.
 - **Network Isolation is not a system-level firewall.** It only constrains selected apps, and it does not guarantee that existing connections are cut.
 - **UTS View is not a complete device fingerprint spoof.** It handles `uname` fields and does not change system properties, hardware attestation or app-side caches.
-- **External Zygisk providers are not managed by FinaSU.** FinaSU can stand down and detect the service, but it will not verify or repair the external provider's injection chain for you.
+- **External Zygisk providers are not managed by YOJSU.** YOJSU can stand down and detect the service, but it will not verify or repair the external provider's injection chain for you.
 
 ## Continue Reading
 
@@ -245,7 +245,7 @@ No. Use the switch in the Manager or the corresponding `ksud` lifecycle command.
 
 ### Why does the documentation advise against installing another provider of the same kind?
 
-Two Zygisk providers, two mount executers or two Sui instances will compete for the same injection point, mount path or Binder service. FinaSU can stand down on its own in some scenarios, but it will not resolve the conflict for an external implementation.
+Two Zygisk providers, two mount executers or two Sui instances will compete for the same injection point, mount path or Binder service. YOJSU can stand down on its own in some scenarios, but it will not resolve the conflict for an external implementation.
 
 ::::
 

@@ -36,7 +36,7 @@ When the device can no longer reach the system, do not keep installing modules, 
 
 ::::
 
-==The boot animation appearing usually means the Linux kernel has started==, but that does not mean the FinaSU driver, `ksud` and all modules are fine. Conversely, when the device hangs before the boot animation, the volume-key safe mode usually has no chance to run.
+==The boot animation appearing usually means the Linux kernel has started==, but that does not mean the YOJSU driver, `ksud` and all modules are fine. Conversely, when the device hangs before the boot animation, the volume-key safe mode usually has no chance to run.
 
 :::: timeline From fault to safe recovery
 
@@ -46,7 +46,7 @@ When the device can no longer reach the system, do not keep installing modules, 
 - Stop flashing unknown modules or images and record the last change
   time=Contain type=danger
 
-- At the boot animation stage, try FinaSU safe mode first
+- At the boot animation stage, try YOJSU safe mode first
   time=Recover type=tip
 
 - At the boot image stage, flash the stock image for the partition you actually modified
@@ -84,9 +84,9 @@ Jailbreak mode does not write to the persistent boot chain, but it still execute
 
 :::
 
-## Try FinaSU Safe Mode
+## Try YOJSU Safe Mode
 
-With a persistent installation, FinaSU counts volume-down key presses early in boot. After **3** presses, this boot is treated as FinaSU safe mode.
+With a persistent installation, YOJSU counts volume-down key presses early in boot. After **3** presses, this boot is treated as YOJSU safe mode.
 
 If the problem sits in a logical partition rather than in modules, you can instead press volume up three times to request a reboot into Fastbootd; see [Bootloop Rescue](/en/guide/rescue-bootloop/).
 
@@ -98,7 +98,7 @@ If the problem sits in a logical partition rather than in modules, you can inste
 
 2. **Wait for the system to boot**
 
-   Do not hold the key dozens of times because one attempt did not trigger it. FinaSU stops listening for early input once the condition is met, and further presses do not change the decision already made.
+   Do not hold the key dozens of times because one attempt did not trigger it. YOJSU stops listening for early input once the condition is met, and further presses do not change the decision already made.
 
 3. **Confirm safe mode**
 
@@ -106,7 +106,7 @@ If the problem sits in a logical partition rather than in modules, you can inste
 
 4. **Handle suspicious modules**
 
-   FinaSU safe mode skips the module boot scripts, Folk Mount, FolkZygisk, Sui and other boot flows, and disables regular modules and managed kernel modules. After booting, re-enable one module at a time and verify with a reboot each time.
+   YOJSU safe mode skips the module boot scripts, Folk Mount, FolkZygisk, Sui and other boot flows, and disables regular modules and managed kernel modules. After booting, re-enable one module at a time and verify with a reboot each time.
 
 ::::
 
@@ -120,13 +120,13 @@ Safe mode is not "undo the bad code already written into the kernel". If the dri
 
 ::: important Delayed loading does not use volume-key safe mode
 
-Jailbreak mode has no persistent boot patch and no boot-stage input listener. Do not keep pressing volume keys expecting FinaSU safe mode; perform a normal reboot to clear this delayed load, then inspect the payload that caused the crash and the kernel match.
+Jailbreak mode has no persistent boot patch and no boot-stage input listener. Do not keep pressing volume keys expecting YOJSU safe mode; perform a normal reboot to clear this delayed load, then inspect the payload that caused the crash and the kernel match.
 
 :::
 
 ## Android Safe Mode and Pre-initialization Protection
 
-`ksud` also recognizes the system properties `persist.sys.safemode=1` or `ro.sys.safemode=1`. Therefore, when some ROMs enter Android safe mode through Recovery or key presses, the FinaSU module boot flow is skipped as well.
+`ksud` also recognizes the system properties `persist.sys.safemode=1` or `ro.sys.safemode=1`. Therefore, when some ROMs enter Android safe mode through Recovery or key presses, the YOJSU module boot flow is skipped as well.
 
 Module pre-initialization also has its own consecutive-failure protection:
 
@@ -160,7 +160,7 @@ Handle only the slot that was actually modified. Do not flash both slots "just t
 
 ### Boot Animation Loop
 
-If the boot animation appears, try FinaSU safe mode first. After the system boots:
+If the boot animation appears, try YOJSU safe mode first. After the system boots:
 
 :::: steps
 
@@ -214,7 +214,7 @@ In these cases, follow [Bootloop Rescue](/en/guide/rescue-bootloop/) to confirm 
 
 1. **Confirm the system itself can boot**
 
-   After restoring the stock image, complete at least one normal system boot before reinstalling FinaSU.
+   After restoring the stock image, complete at least one normal system boot before reinstalling YOJSU.
 
 2. **Check the device facts**
 
@@ -222,7 +222,7 @@ In these cases, follow [Bootloop Rescue](/en/guide/rescue-bootloop/) to confirm 
 
 3. **Use a minimal install**
 
-   After the first recovery, install only FinaSU and the matching Manager, and do not immediately restore all modules and hiding settings.
+   After the first recovery, install only YOJSU and the matching Manager, and do not immediately restore all modules and hiding settings.
 
 4. **Restore item by item**
 

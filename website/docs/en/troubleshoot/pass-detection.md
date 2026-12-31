@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="Target app first" type="tip" /> <Badge text="Do not chase all green" type="warning" />
 
-The goal of passing detection is to keep daily apps working, not to make every detection tool show green. Detection tools actively look for Root, injection, mounts and integrity anomalies, usually more aggressively than regular apps; a red result from a detection tool does not mean FinaSU is broken.
+The goal of passing detection is to keep daily apps working, not to make every detection tool show green. Detection tools actively look for Root, injection, mounts and integrity anomalies, usually more aggressively than regular apps; a red result from a detection tool does not mean YOJSU is broken.
 
 ## Decide Whether to Continue
 
@@ -41,7 +41,7 @@ Do not enable all hiding options at once, and do not treat "one-click detection 
 
 1. **Keep a working configuration first**
 
-   Remove recently added, non-essential hiding items and packages of unknown origin. Confirm first that FinaSU's Root authorization and the modules themselves are fine.
+   Remove recently added, non-essential hiding items and packages of unknown origin. Confirm first that YOJSU's Root authorization and the modules themselves are fine.
 
 2. **Confirm whether the target app has Root**
 

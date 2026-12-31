@@ -1,6 +1,6 @@
 ---
 title: 从 APatch 切换
-description: 从 APatch 内核补丁迁移到 FinaSU LKM、内置内核或越狱模式
+description: 从 APatch 内核补丁迁移到 YOJSU LKM、内置内核或越狱模式
 createTime: 2026/10/24 00:00:00
 permalink: /guide/switch/apatch/
 copyright:
@@ -18,21 +18,21 @@ copyright:
 
 目前常见的 KernelPatch 管理器有三个：**APatch**、**FolkPatch** 和 **Aster**。它们的内核底座都是 KernelPatch，区别主要在管理器界面、模块生态和附加功能。本文说的“APatch”泛指这三个方案；如果你用的是 FolkPatch 或 Aster，内核清理和切换思路相同，但界面入口名称可能不同。
 
-**FolkPatch 不是 FinaSU**。FolkPatch 是 KernelPatch 管理器，FinaSU 是 KernelSU 系方案；两者名字相似，但内核底座、管理器信任和切换流程都不同。
+**FolkPatch 不是 YOJSU**。FolkPatch 是 KernelPatch 管理器，YOJSU 是 KernelSU 系方案；两者名字相似，但内核底座、管理器信任和切换流程都不同。
 
 :::
 
-这三个管理器都通过 KernelPatch 修改 Linux 内核镜像来提供 Root，FinaSU 不能接管正在运行的 KernelPatch 内核。使用这些管理器的人通常已经有永久 Root，因此推荐切换到 **FinaSU LKM**；需要内置驱动时再选择 **FinaSU Built-In**；越狱只在无法或不想永久修改启动分区时考虑。
+这三个管理器都通过 KernelPatch 修改 Linux 内核镜像来提供 Root，YOJSU 不能接管正在运行的 KernelPatch 内核。使用这些管理器的人通常已经有永久 Root，因此推荐切换到 **YOJSU LKM**；需要内置驱动时再选择 **YOJSU Built-In**；越狱只在无法或不想永久修改启动分区时考虑。
 
 ::: danger APatch 改的是内核，不只是 ramdisk
 
-APatch 的 KernelPatch 通常写在 `boot` 的内核镜像里。只还原 `init_boot` 不会移除它；反过来，只还原 APatch 的启动镜像也不能自动变成 FinaSU。切换时必须先回到不含 APatch 的内核状态。
+APatch 的 KernelPatch 通常写在 `boot` 的内核镜像里。只还原 `init_boot` 不会移除它；反过来，只还原 APatch 的启动镜像也不能自动变成 YOJSU。切换时必须先回到不含 APatch 的内核状态。
 
 :::
 
 ::: tip 最短路线
 
-备份 → 还原原厂 `boot` → 重启确认没有 Root → 安装 FinaSU → 用原厂 `init_boot`（存在时）或 `boot` 修补 → 刷入同一个分区 → 重启验证 **LKM**。
+备份 → 还原原厂 `boot` → 重启确认没有 Root → 安装 YOJSU → 用原厂 `init_boot`（存在时）或 `boot` 修补 → 刷入同一个分区 → 重启验证 **LKM**。
 
 :::
 
@@ -53,13 +53,13 @@ APatch 基本只能修补 `boot` 的内核镜像。即使设备有独立 `init_b
 
 ::: warning 不要只还原 init_boot
 
-APatch 的核心修改在 Linux 内核里。只刷 `init_boot` 会保留 APatch 内核补丁，设备仍然可能有 Root 或继续与 FinaSU 冲突。标准 APatch 切换至少要还原原厂 `boot`。
+APatch 的核心修改在 Linux 内核里。只刷 `init_boot` 会保留 APatch 内核补丁，设备仍然可能有 Root 或继续与 YOJSU 冲突。标准 APatch 切换至少要还原原厂 `boot`。
 
 :::
 
 ### 还原原厂分区
 
-优先使用 APatch 的恢复原厂镜像/卸载内核补丁功能，并保留 APatch 应用直到 FinaSU 验证完成。如果没有可用的原厂镜像恢复能力，使用与当前系统版本、内核版本和槽位完全匹配的原厂镜像手动刷回。A/B 设备只处理当前槽位，保留另一个能启动的槽位。
+优先使用 APatch 的恢复原厂镜像/卸载内核补丁功能，并保留 APatch 应用直到 YOJSU 验证完成。如果没有可用的原厂镜像恢复能力，使用与当前系统版本、内核版本和槽位完全匹配的原厂镜像手动刷回。A/B 设备只处理当前槽位，保留另一个能启动的槽位。
 
 ::: code-tabs
 
@@ -90,7 +90,7 @@ fastboot flash init_boot_a init_boot.img
 1. 打开 APatch 的卸载/恢复页面，查看它准备还原的镜像。
 2. 执行 `adb shell getprop ro.boot.slot_suffix` 确认当前槽位；输出为空表示不是 A/B 设备。
 3. 仍然不确定时，刷回匹配当前系统的原厂 `boot`；如果设备存在 `init_boot`，也刷回原厂 `init_boot`。
-4. 重启后确认 APatch 不再提供 Root，再继续安装 FinaSU。
+4. 重启后确认 APatch 不再提供 Root，再继续安装 YOJSU。
 
 :::
 
@@ -99,14 +99,14 @@ fastboot flash init_boot_a init_boot.img
 ```mermaid
 flowchart TD
     A["APatch 永久 Root"] --> B{"目标部署方式"}
-    B -->|"LKM（推荐）"| C["还原原厂 boot<br/>再修补 FinaSU LKM"]
+    B -->|"LKM（推荐）"| C["还原原厂 boot<br/>再修补 YOJSU LKM"]
     B -->|"Built-In（进阶）"| D["清理 KernelPatch<br/>重编并刷入完整内核"]
     B -->|"越狱（少用）"| E["不修改启动分区<br/>查看越狱指南"]
 ```
 
-## 路径一：APatch → FinaSU LKM（推荐）
+## 路径一：APatch → YOJSU LKM（推荐）
 
-LKM 把 FinaSU 的 `kernelsu.ko` 放入启动镜像的 ramdisk，不替换 Linux 内核。由于 APatch 的补丁就在内核里，必须先还原原厂 `boot`，否则 APatch 和 FinaSU 会同时存在。
+LKM 把 YOJSU 的 `kernelsu.ko` 放入启动镜像的 ramdisk，不替换 Linux 内核。由于 APatch 的补丁就在内核里，必须先还原原厂 `boot`，否则 APatch 和 YOJSU 会同时存在。
 
 ::: steps
 
@@ -116,19 +116,19 @@ LKM 把 FinaSU 的 `kernelsu.ko` 放入启动镜像的 ramdisk，不替换 Linux
 
 2. **移除 APatch 内核补丁**
 
-   使用 APatch 的恢复原厂镜像/卸载内核补丁功能，或把匹配当前系统的原厂 `boot` 刷回当前槽位。只卸载 APatch 应用不会移除内核补丁；保留应用直到 FinaSU 验证完成。
+   使用 APatch 的恢复原厂镜像/卸载内核补丁功能，或把匹配当前系统的原厂 `boot` 刷回当前槽位。只卸载 APatch 应用不会移除内核补丁；保留应用直到 YOJSU 验证完成。
 
 3. **重启确认 Root 已移除**
 
    重启后确认 APatch 不再能授权。若 Root 仍然存在，说明 `boot` 没有真正还原，或设备上还有另一套 Root。
 
-4. **安装 FinaSU 管理器**
+4. **安装 YOJSU 管理器**
 
-   安装官方 FinaSU APK。此时设备没有 Root，属于正常的中间状态。
+   安装官方 YOJSU APK。此时设备没有 Root，属于正常的中间状态。
 
 5. **修补原厂启动镜像**
 
-   在 FinaSU 中选择 **安装与刷写 → 选择文件并修补**，使用原厂 `boot` 或 `init_boot`。管理器会根据设备选择 LKM 的目标分区：
+   在 YOJSU 中选择 **安装与刷写 → 选择文件并修补**，使用原厂 `boot` 或 `init_boot`。管理器会根据设备选择 LKM 的目标分区：
 
    - 有 `init_boot` 且 KMI 不是 `android12-*`：通常修补 `init_boot`。
    - 没有 `init_boot`，或 KMI 是 `android12-*`：修补 `boot`。
@@ -144,7 +144,7 @@ LKM 把 FinaSU 的 `kernelsu.ko` 放入启动镜像的 ramdisk，不替换 Linux
 
 :::
 
-::: timeline APatch 到 FinaSU LKM
+::: timeline APatch 到 YOJSU LKM
 
 - 备份 boot/init_boot、APatch 配置与模块
   time=准备 type=tip
@@ -152,7 +152,7 @@ LKM 把 FinaSU 的 `kernelsu.ko` 放入启动镜像的 ramdisk，不替换 Linux
 - 还原原厂 boot，移除 KernelPatch
   time=还原
 
-- 安装 FinaSU，修补原厂镜像
+- 安装 YOJSU，修补原厂镜像
   time=替换
 
 - 刷入对应分区并重启
@@ -165,13 +165,13 @@ LKM 把 FinaSU 的 `kernelsu.ko` 放入启动镜像的 ramdisk，不替换 Linux
 
 ::: warning 不要保留 APatch 内核补丁
 
-FinaSU LKM 只改 ramdisk，不能覆盖 `boot` 内核里的 APatch 补丁。继续使用 APatch 内核时直接安装 FinaSU，只会得到两套 Root。
+YOJSU LKM 只改 ramdisk，不能覆盖 `boot` 内核里的 APatch 补丁。继续使用 APatch 内核时直接安装 YOJSU，只会得到两套 Root。
 
 :::
 
-## 路径二：APatch → FinaSU Built-In（进阶）
+## 路径二：APatch → YOJSU Built-In（进阶）
 
-FinaSU 内置构建同样需要修改内核，但不能在 APatch 已经打补丁的内核上继续叠加。正确做法是从干净的内核源码重新构建。
+YOJSU 内置构建同样需要修改内核，但不能在 APatch 已经打补丁的内核上继续叠加。正确做法是从干净的内核源码重新构建。
 
 ::: steps
 
@@ -179,7 +179,7 @@ FinaSU 内置构建同样需要修改内核，但不能在 APatch 已经打补�
 
    刷回原厂 `boot`，或从与设备系统匹配的原始内核源码开始。确认 APatch 的 KernelPatch、hook 和初始化入口都已移除。
 
-2. **接入 FinaSU**
+2. **接入 YOJSU**
 
    按[内核集成](/developer/builtin-integration/)执行 `kernel/setup.sh`，启用 `CONFIG_KSU=y`，并编入与目标管理器匹配的证书。
 
@@ -197,9 +197,9 @@ FinaSU 内置构建同样需要修改内核，但不能在 APatch 已经打补�
 
 :::
 
-::: danger 不要在 APatch 内核上叠加 FinaSU
+::: danger 不要在 APatch 内核上叠加 YOJSU
 
-APatch 的 KernelPatch 和 FinaSU 内置驱动都会接管内核入口。两套补丁同时存在时，冲突比 LKM 更难排查，也可能直接导致无法开机。
+APatch 的 KernelPatch 和 YOJSU 内置驱动都会接管内核入口。两套补丁同时存在时，冲突比 LKM 更难排查，也可能直接导致无法开机。
 
 :::
 
@@ -215,16 +215,16 @@ APatch 用户通常已经有永久 Root，不需要走越狱。只有在无法�
 /data/adb
 ├── ap/                       # APatch 配置、二进制与状态
 ├── modules/                  # 已安装模块
-├── ksud                      # FinaSU 用户态命令行工具（文件）
-└── ksu/                      # FinaSU 状态目录
+├── ksud                      # YOJSU 用户态命令行工具（文件）
+└── ksu/                      # YOJSU 状态目录
 ```
 
-::: table APatch 内容在 FinaSU 下的处理
+::: table APatch 内容在 YOJSU 下的处理
 
 | 内容 | 是否保留 | 建议 |
 | --- | --- | --- |
-| APatch 授权（旧版 superkey / 新版签名鉴权） | 不迁移 | 在 FinaSU 中重新授权 |
-| `/data/adb/ap` | 不再需要 | 确认 FinaSU 正常后再清理 |
+| APatch 授权（旧版 superkey / 新版签名鉴权） | 不迁移 | 在 YOJSU 中重新授权 |
+| `/data/adb/ap` | 不再需要 | 确认 YOJSU 正常后再清理 |
 | 模块文件 | 可能保留 | 先停用，再逐个验证兼容性 |
 | APatch 专用模块接口 | 不保证兼容 | 依赖 APatch/KernelPatch 接口的模块需要替换 |
 | KernelPatch 内核补丁 | 必须移除 | 先还原原厂内核 |
@@ -233,13 +233,13 @@ APatch 用户通常已经有永久 Root，不需要走越狱。只有在无法�
 
 ::: info 旧版和新版的鉴权方式不同
 
-APatch 旧版使用 superkey 进行授权；新版改为与 FinaSU 类似的签名鉴权。FolkPatch 和 Aster 也各自维护授权记录。签名鉴权只说明管理器需要被内核信任，不代表这些授权记录可以直接迁移；切换后仍然要在 FinaSU 中重新授权应用。
+APatch 旧版使用 superkey 进行授权；新版改为与 YOJSU 类似的签名鉴权。FolkPatch 和 Aster 也各自维护授权记录。签名鉴权只说明管理器需要被内核信任，不代表这些授权记录可以直接迁移；切换后仍然要在 YOJSU 中重新授权应用。
 
 :::
 
 ::: warning 不要删除整个 `/data/adb`
 
-这个目录同时包含模块、授权和 FinaSU 的状态。切换时只清理明确的 APatch 专用目录或文件，不要用“清空数据”代替卸载。
+这个目录同时包含模块、授权和 YOJSU 的状态。切换时只清理明确的 APatch 专用目录或文件，不要用“清空数据”代替卸载。
 
 :::
 
@@ -253,7 +253,7 @@ APatch 旧版使用 superkey 进行授权；新版改为与 FinaSU 类似的签�
 
 2. **确认管理器身份**
 
-   FinaSU 应能读取版本、授权应用和管理模块。若显示未安装或无法授权，检查签名与 UAPI 是否匹配。
+   YOJSU 应能读取版本、授权应用和管理模块。若显示未安装或无法授权，检查签名与 UAPI 是否匹配。
 
 3. **测试 Root**
 
@@ -285,17 +285,17 @@ APatch 旧版使用 superkey 进行授权；新版改为与 FinaSU 类似的签�
 
   停止反复重启，按[救砖](/guide/rescue-bootloop/)恢复原厂启动镜像。常见原因是内核版本、分区或槽位不匹配。
 
-- **FinaSU 显示未安装**
+- **YOJSU 显示未安装**
 
   检查启动镜像是否刷入当前槽位、KMI 是否匹配，以及管理器签名是否被内核信任。
 
 - **模块没有挂载**
 
-  确认模块支持 FinaSU 的挂载方式；依赖 APatch/KernelPatch 专有接口的模块可能无法使用。
+  确认模块支持 YOJSU 的挂载方式；依赖 APatch/KernelPatch 专有接口的模块可能无法使用。
 
 - **APatch 授权数据还能看到**
 
-  APatch 旧版使用 superkey，新版改为与 FinaSU 类似的签名鉴权；两者的授权记录不等同于 FinaSU，切换后仍需在 FinaSU 中重新授权应用。
+  APatch 旧版使用 superkey，新版改为与 YOJSU 类似的签名鉴权；两者的授权记录不等同于 YOJSU，切换后仍需在 YOJSU 中重新授权应用。
 
 :::
 
@@ -303,10 +303,10 @@ APatch 旧版使用 superkey 进行授权；新版改为与 FinaSU 类似的签�
 
 ::: chat title="从 APatch 切换问答"
 {用户}
-APatch 和 FinaSU 能共存吗？
+APatch 和 YOJSU 能共存吗？
 
 {.}
-不能。两者都会接管内核 Root，必须先移除 APatch 的内核补丁，再安装 FinaSU。
+不能。两者都会接管内核 Root，必须先移除 APatch 的内核补丁，再安装 YOJSU。
 
 {用户}
 只卸载 APatch 应用就可以了吗？
@@ -315,7 +315,7 @@ APatch 和 FinaSU 能共存吗？
 不可以。APatch 的 KernelPatch 在内核镜像里，卸载应用不会自动移除它；需要还原原厂 `boot` 或重新刷入干净内核。
 
 {用户}
-可以保留 APatch 内核，直接装 FinaSU LKM 吗？
+可以保留 APatch 内核，直接装 YOJSU LKM 吗？
 
 {.}
 不可以。LKM 只改 ramdisk，APatch 补丁仍在内核中，两套 Root 会冲突。
@@ -330,7 +330,7 @@ APatch 的模块还能用吗？
 需要清空 `/data/adb` 吗？
 
 {.}
-不需要，也不建议。只清理明确的 APatch 专用目录或文件，保留模块和 FinaSU 需要的数据。
+不需要，也不建议。只清理明确的 APatch 专用目录或文件，保留模块和 YOJSU 需要的数据。
 
 {用户}
 APatch 用户需要越狱吗？

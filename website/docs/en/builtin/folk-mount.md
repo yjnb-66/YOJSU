@@ -1,6 +1,6 @@
 ---
 title: Folk Mount
-description: FinaSU module mount engine, five provider modes, boot fallback and runtime state
+description: YOJSU module mount engine, five provider modes, boot fallback and runtime state
 createTime: 2026/10/25 00:00:00
 permalink: /en/builtin/folk-mount/
 copyright:
@@ -36,7 +36,7 @@ Changing the mode only writes the configuration and does not re-mount immediatel
 | Configuration Mode | Who Executes on the Next Boot | When to Use | Key Boundary |
 | --- | --- | --- | --- |
 | **Automatic** | Handed to an enabled metamodule if present, otherwise the built-in Magic Mount | Most users | Returns to the built-in engine when the Metamodule is missing or disabled |
-| **Built-in (Magic Mount)** | Always uses the built-in merger | When you require stable use of the mount shipped with FinaSU | Does not hand the mount stage to a metamodule |
+| **Built-in (Magic Mount)** | Always uses the built-in merger | When you require stable use of the mount shipped with YOJSU | Does not hand the mount stage to a metamodule |
 | **Metamodule** | Handed only to the currently active metamodule | When you already depend on a specific Metamodule's mount mechanism | A no-op when the script is missing, and it will not silently switch back to built-in |
 | **Built-in (VFS)** | Uses NoMount path redirection | When you need to avoid traditional mount records | Falls back to the built-in engine when the driver is unavailable or injection fails |
 | **Mounting Off** | Performs no module injection | To temporarily troubleshoot boot problems caused by modules | Modules stay installed, they just do not appear in this boot |
@@ -72,9 +72,9 @@ The boot path also checks the UAPI, the run lock and whether the same boot cycle
 
 ::: important Why NoMount Falls Back but Metamodule Does Not
 
-NoMount is an injection backend that FinaSU can replace. When driver preparation or rule publishing fails, it falls back to the built-in Magic Mount and records a warning, so that modules do not become entirely invisible.
+NoMount is an injection backend that YOJSU can replace. When driver preparation or rule publishing fails, it falls back to the built-in Magic Mount and records a warning, so that modules do not become entirely invisible.
 
-Metamodule is an independent executor that may also provide its own `metainstall.sh`, `metauninstall.sh` and `metamount.sh`. Its mount script is a black box; FinaSU will not take it upon itself to run another mount logic just because the script is missing or failed.
+Metamodule is an independent executor that may also provide its own `metainstall.sh`, `metauninstall.sh` and `metamount.sh`. Its mount script is a black box; YOJSU will not take it upon itself to run another mount logic just because the script is missing or failed.
 
 :::
 
@@ -136,7 +136,7 @@ When **Metamodule** is selected manually, the result for this boot is `noop` eve
 
 ::: tip Metamodules Suit People Who Know Exactly What They Want
 
-Regular module users usually do not need to install a metamodule. A Metamodule's capabilities and compatibility are up to the Metamodule itself; FinaSU can only handle invocation and state recording.
+Regular module users usually do not need to install a metamodule. A Metamodule's capabilities and compatibility are up to the Metamodule itself; YOJSU can only handle invocation and state recording.
 
 :::
 

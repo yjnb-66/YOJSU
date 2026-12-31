@@ -28,7 +28,7 @@ The repository's CI and bundled assets build `kernelsu.ko` and `nomount.ko` for 
 
 ```mermaid
 flowchart LR
-    A["Android 12<br/>5.10"] --> H["FinaSU kernel assets"]
+    A["Android 12<br/>5.10"] --> H["YOJSU kernel assets"]
     B["Android 13<br/>5.10 / 5.15"] --> H
     C["Android 14<br/>5.15 / 6.1"] --> H
     D["Android 15<br/>6.6"] --> H
@@ -93,7 +93,7 @@ The target is usually `init_boot`; when there is no separate `init_boot`, or the
 
 :::: field Built-In
 @type `Replaces the kernel`
-Requires a full kernel already compiled with the FinaSU driver, usually flashed through `boot`. The kernel, vendor modules and system build must belong to the same compatible set.
+Requires a full kernel already compiled with the YOJSU driver, usually flashed through `boot`. The kernel, vendor modules and system build must belong to the same compatible set.
 ::::
 
 :::: field Jailbreak mode
@@ -113,7 +113,7 @@ Some devices also have AVB, vendor integrity checks, anti-rollback or partition 
 
 The KMI identifier is part of the ABI compatibility layer, not a complete build fingerprint. Even if two devices both report `android15-6.6`, the following differences may still exist:
 
-- the vendor kernel does not export the symbols FinaSU needs;
+- the vendor kernel does not export the symbols YOJSU needs;
 - the kernel configuration disables a feature or build option;
 - the kernel changed a struct, hook point or syscall implementation;
 - the module vermagic, architecture or signature does not match the current kernel;
@@ -168,7 +168,7 @@ Therefore:
 
 | Display | Meaning | Next step |
 | --- | --- | --- |
-| **Not installed** | The Manager did not detect a usable FinaSU driver, or there is no installed identity | Check the installation method, partitions and Manager identity |
+| **Not installed** | The Manager did not detect a usable YOJSU driver, or there is no installed identity | Check the installation method, partitions and Manager identity |
 | **Not supported** | The current path or device conditions are not met | Look at the specific capability/device conditions first; it does not mean every installation method is impossible |
 | **Driver available** | The Manager has connected to the kernel interface | Continue checking Root authorization, `ksud` and capability state |
 | **UAPI mismatch** | The kernel and `ksud` or the Manager expect different interface versions | Install matching versions; a reboot cannot remove this |
@@ -182,12 +182,12 @@ Therefore:
 A system OTA can replace the kernel, the boot partition or the whole slot. After updating, decide again:
 
 - whether the new system still belongs to the same KMI;
-- whether the current FinaSU kernel assets still match;
+- whether the current YOJSU kernel assets still match;
 - whether Built-In must be rebuilt for the new kernel source;
 - whether the active slot of an A/B device has changed;
 - whether the old modules still support the new Android and kernel.
 
-For LKM, updating the APK does not automatically update an already flashed boot image. For Built-In, installing a new Manager does not replace the driver inside the kernel. See [Updating FinaSU](/en/guide/update/) for the full flow.
+For LKM, updating the APK does not automatically update an already flashed boot image. For Built-In, installing a new Manager does not replace the driver inside the kernel. See [Updating YOJSU](/en/guide/update/) for the full flow.
 
 ## What Not to Do When Incompatible
 
@@ -214,7 +214,7 @@ When the kernel lacks a feature, replacing the user-space APK does not add kerne
 ## Related Pages
 
 - [Installation Options](/en/guide/install/): choosing between LKM, Built-In and Jailbreak mode.
-- [Updating FinaSU](/en/guide/update/): update boundaries for the APK, boot image and OTA.
+- [Updating YOJSU](/en/guide/update/): update boundaries for the APK, boot image and OTA.
 - [Manager Authentication Failure](/en/troubleshoot/manager-auth/): judging signatures and UAPI.
 - [Driver Runtime Errors](/en/troubleshoot/runtime/): runtime problems after the driver connects.
 - [Built-In Capabilities Overview](/en/builtin/): kernel and external dependencies of each feature.

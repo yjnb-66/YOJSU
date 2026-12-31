@@ -1,4 +1,4 @@
-# FinaSU Lua Plugin API
+# YOJSU Lua Plugin API
 
 This document is intended for plugin authors and describes the Lua interface, plugin manifest, and execution model currently implemented by `ksud`. The source code in the repository is authoritative; interfaces that are only planned should not be treated as implemented features.
 
@@ -63,7 +63,7 @@ Verify in a root shell on the device (the following commands are not desktop com
 ```sh
 /data/adb/ksud plugin install /data/local/tmp/hello-plugin.zip
 /data/adb/ksud plugin run hello_plugin service
-/data/adb/ksud plugin config --id hello_plugin set greeting 'Hello FinaSU'
+/data/adb/ksud plugin config --id hello_plugin set greeting 'Hello YOJSU'
 /data/adb/ksud plugin action hello_plugin
 /data/adb/ksud plugin log hello_plugin
 ```

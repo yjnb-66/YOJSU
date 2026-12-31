@@ -34,7 +34,7 @@ GridUI 保持两列空间稳定：计数不可用时只换成占位文本，不�
 
 ## 系统信息与支持卡片
 
-SUSFS 行可打开管理页；支持卡片根据模式打开 FinaSU 网站、Patreon、KernelSU 文档或自定义 HTTP(S) 链接。
+SUSFS 行可打开管理页；支持卡片根据模式打开 YOJSU 网站、Patreon、KernelSU 文档或自定义 HTTP(S) 链接。
 
 页面切换、返回和按压反馈由 Material 3 Expressive 与系统决定。主题没有独立动画脚本或时长字段。
 

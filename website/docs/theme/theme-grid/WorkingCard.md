@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="独立 surface" type="tip" /> <Badge text="支持长按编辑" type="info" /> <Badge text="图片存在 ≠ 已启用" type="warning" />
 
-Grid 工作卡是 FinaSU 当前唯一同时拥有图片、透明度、暗度和元素隐藏项的工作卡 surface。StatsUI 网格顶部复用同一份配置。
+Grid 工作卡是 YOJSU 当前唯一同时拥有图片、透明度、暗度和元素隐藏项的工作卡 surface。StatsUI 网格顶部复用同一份配置。
 
 ## 完整选项
 
@@ -47,7 +47,7 @@ surface.layout.grid.workCard.flag.hide_text
 surface.layout.grid.workCard.flag.hide_mode
 ```
 
-兼容实现还会写入 `isGridWorkingCardBackgroundEnabled`、`gridWorkingCardBackgroundOpacity`、`gridWorkingCardBackgroundDim`、日夜不透明度和三个隐藏标志。FinaSU 优先读取主键，再回退历史键。
+兼容实现还会写入 `isGridWorkingCardBackgroundEnabled`、`gridWorkingCardBackgroundOpacity`、`gridWorkingCardBackgroundDim`、日夜不透明度和三个隐藏标志。YOJSU 优先读取主键，再回退历史键。
 
 ## 图片与启用
 

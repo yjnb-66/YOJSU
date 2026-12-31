@@ -27,7 +27,7 @@ This page covers only two persistent driver methods: **LKM** and **kernel source
 
 ::: warning The LKM Here Is Not a Third-party Kernel Module
 
-"LKM" refers specifically to the FinaSU root driver `kernelsu.ko`. Entries on the Manager's "Kernel Modules" page are managed by `ksud kmod` and have nothing to do with gaining root.
+"LKM" refers specifically to the YOJSU root driver `kernelsu.ko`. Entries on the Manager's "Kernel Modules" page are managed by `ksud kmod` and have nothing to do with gaining root.
 
 :::
 
@@ -67,7 +67,7 @@ If the Manager cannot identify the current KMI, or the KMI is not in the prebuil
 
 1. **Prepare the Manager and a backup**
 
-   Install the official FinaSU Manager, confirm the current KMI, and back up `boot`, `init_boot` or whichever partition the Manager names.
+   Install the official YOJSU Manager, confirm the current KMI, and back up `boot`, `init_boot` or whichever partition the Manager names.
 
 2. **Choose an installation method in the Manager**
 
@@ -106,11 +106,11 @@ When `-m` is omitted, `ksud` determines the KMI from available information such 
 
 ### Where the Driver Files Come From
 
-A FinaSU release provides `FinaSU_<tag>_kernel-bundle.zip`, which contains the driver for each KMI on arm64 and x86_64 plus `ksud`:
+A YOJSU release provides `YOJSU_<tag>_kernel-bundle.zip`, which contains the driver for each KMI on arm64 and x86_64 plus `ksud`:
 
 ::: file-tree title="kernel-bundle.zip"
 
-- FinaSU_\<tag\>_kernel-bundle.zip
+- YOJSU_\<tag\>_kernel-bundle.zip
   - arm64/
     - android15-6.6_kernelsu.ko
     - ...
@@ -124,7 +124,7 @@ A FinaSU release provides `FinaSU_<tag>_kernel-bundle.zip`, which contains the d
 
 :::
 
-For installation on a real device, prefer the complete release assets built into the Manager. If you must select a local `.ko` by hand, use a driver FinaSU built for the same KMI; a matching file name does not prove the file is compatible. Do not load a `.ko` of unknown origin.
+For installation on a real device, prefer the complete release assets built into the Manager. If you must select a local `.ko` by hand, use a driver YOJSU built for the same KMI; a matching file name does not prove the file is compatible. Do not load a `.ko` of unknown origin.
 
 ::: warning A Local LKM Is Not Interchangeable
 
@@ -154,15 +154,15 @@ Use the kernel source, branch, commit and configuration that correspond to the d
 
 :::: steps
 
-1. **Add the FinaSU driver**
+1. **Add the YOJSU driver**
 
    Run this at the root of the target kernel source:
 
    ```sh
-   /path/to/FinaSU/kernel/setup.sh --dir /path/to/FinaSU
+   /path/to/YOJSU/kernel/setup.sh --dir /path/to/YOJSU
    ```
 
-   `setup.sh` creates the `drivers/kernelsu` link and adds the driver entry to `drivers/Makefile` and `drivers/Kconfig`. GKI source uses `common/drivers` automatically. Keep the FinaSU repository's `.git`, so that the full version number displays correctly.
+   `setup.sh` creates the `drivers/kernelsu` link and adds the driver entry to `drivers/Makefile` and `drivers/Kconfig`. GKI source uses `common/drivers` automatically. Keep the YOJSU repository's `.git`, so that the full version number displays correctly.
 
 2. **Enable kernel options**
 
@@ -198,9 +198,9 @@ Use the kernel source, branch, commit and configuration that correspond to the d
 
 ### Manager Signature
 
-The kernel verifies the DER data of the signing certificate inside the Manager APK, not the hash of the APK file itself. The signature information of the official FinaSU Manager certificate (`CN=FolkSU`) is public and sits in the second signature slot:
+The kernel verifies the DER data of the signing certificate inside the Manager APK, not the hash of the APK file itself. The signature information of the official YOJSU Manager certificate (`CN=FolkSU`) is public and sits in the second signature slot:
 
-| Parameter | Official FinaSU Manager |
+| Parameter | Official YOJSU Manager |
 | --- | --- |
 | Certificate length | `0x02cc` (716 bytes) |
 | Certificate SHA-256 | `2d89b50aaf1db013c2b6738f973f48b62ea21a3a8d7216bfec3521065d448458` |
@@ -222,7 +222,7 @@ When the signature does not match, the kernel usually still boots, but the Manag
 A re-signed APK cannot use the official hash above; export the certificate from **the APK you will actually install**. Prepare `apksigner` from Android SDK Build-Tools:
 
 ```sh
-manager_apk=/path/to/FinaSU_vX.Y.Z.apk
+manager_apk=/path/to/YOJSU_vX.Y.Z.apk
 
 apksigner verify --print-certs-pem "$manager_apk" |
   openssl x509 -outform DER > manager-cert.der
@@ -239,7 +239,7 @@ Replace `KSU_EXPECTED_SIZE2` and `KSU_EXPECTED_HASH2` with the output values and
 
 ### SUSFS
 
-Apply the SUSFS patch and enable `CONFIG_KSU_SUSFS` only when it matches the target kernel version. The current integration also requires `CONFIG_KSU=y` and `CONFIG_THREAD_INFO_IN_TASK=y`. The FinaSU repository provides the integration point but does not include the SUSFS kernel implementation (`fs/susfs.c` and the hooks for each kernel version).
+Apply the SUSFS patch and enable `CONFIG_KSU_SUSFS` only when it matches the target kernel version. The current integration also requires `CONFIG_KSU=y` and `CONFIG_THREAD_INFO_IN_TASK=y`. The YOJSU repository provides the integration point but does not include the SUSFS kernel implementation (`fs/susfs.c` and the hooks for each kernel version).
 
 The default remains Tracepoint. Enable `CONFIG_KSU_HOOK_SUSFS_INLINE` only when the direct SUSFS entry path is required; it is ARM64 Built-In only and expects the patch to contain every `ksu_handle_*` call checked by the build. `CONFIG_KSU_SUSFS` itself does not select the backend.
 
@@ -247,7 +247,7 @@ Full kernel-side documentation is in [Kernel Integration](/en/developer/builtin-
 
 ### Building the LKM Yourself
 
-This is a maintainer flow and is not needed for a normal install. It requires Docker and the DDK image for the target KMI; FinaSU builds only `android15-6.6` by default:
+This is a maintainer flow and is not needed for a normal install. It requires Docker and the DDK image for the target KMI; YOJSU builds only `android15-6.6` by default:
 
 ```sh
 KMIS=android15-6.6 ./build.sh lkm

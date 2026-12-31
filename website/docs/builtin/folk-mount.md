@@ -1,6 +1,6 @@
 ---
 title: Folk Mount
-description: FinaSU 的模块挂载引擎、五种提供者模式、启动回退与运行状态
+description: YOJSU 的模块挂载引擎、五种提供者模式、启动回退与运行状态
 createTime: 2026/10/25 00:00:00
 permalink: /builtin/folk-mount/
 copyright:
@@ -36,7 +36,7 @@ copyright:
 | 配置模式 | 下次启动由谁执行 | 何时使用 | 关键边界 |
 | --- | --- | --- | --- |
 | **自动** | 有启用的 metamodule 时交给它，否则使用内置 Magic Mount | 大多数用户 | 元模块缺失或被禁用时回到内置引擎 |
-| **Built-in (Magic Mount)** | 始终使用内置合并器 | 要求稳定使用 FinaSU 自带挂载 | 不把挂载阶段交给 metamodule |
+| **Built-in (Magic Mount)** | 始终使用内置合并器 | 要求稳定使用 YOJSU 自带挂载 | 不把挂载阶段交给 metamodule |
 | **Metamodule** | 只交给当前活动的 metamodule | 已明确依赖某个元模块的挂载机制 | 脚本缺失时是 no-op，不会静默改回内置 |
 | **Built-in (VFS)** | 使用 NoMount 路径重定向 | 需要避免传统挂载记录 | 驱动不可用或注入失败时回退内置引擎 |
 | **关闭挂载** | 不执行任何模块注入 | 临时排查模块导致的启动问题 | 模块仍然安装，只是本次启动不出现 |
@@ -72,9 +72,9 @@ flowchart TD
 
 ::: important 为什么 NoMount 会回退，而 Metamodule 不会
 
-NoMount 是 FinaSU 可以替换的一种注入后端。驱动准备或规则发布失败时，为避免模块完全不可见，会回退到内置 Magic Mount，并记录 warning。
+NoMount 是 YOJSU 可以替换的一种注入后端。驱动准备或规则发布失败时，为避免模块完全不可见，会回退到内置 Magic Mount，并记录 warning。
 
-Metamodule 是一个独立执行器，可能还会提供自己的 `metainstall.sh`、`metauninstall.sh` 和 `metamount.sh`。它的挂载脚本是黑盒；FinaSU 不会因为脚本缺失或执行失败就擅自改跑另一套挂载逻辑。
+Metamodule 是一个独立执行器，可能还会提供自己的 `metainstall.sh`、`metauninstall.sh` 和 `metamount.sh`。它的挂载脚本是黑盒；YOJSU 不会因为脚本缺失或执行失败就擅自改跑另一套挂载逻辑。
 
 :::
 
@@ -136,7 +136,7 @@ Metamodule 是一个带 `metamodule=1` 标记的特殊模块。系统中最多�
 
 ::: tip 元模块适合明确知道自己要什么的人
 
-普通模块用户通常不需要安装 metamodule。元模块的能力和兼容性由它自己决定，FinaSU 只能负责调用与状态记录。
+普通模块用户通常不需要安装 metamodule。元模块的能力和兼容性由它自己决定，YOJSU 只能负责调用与状态记录。
 
 :::
 

@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="独立扩展" type="tip" /> <Badge text="继承 Root 身份" type="danger" />
 
-FinaSU 的 Lua 插件由内置 Lua 解释器运行，存放在 `/data/adb/plugins/<id>/`。插件可以响应启动阶段、提供手动操作、声明配置或以常驻回调重复运行。
+YOJSU 的 Lua 插件由内置 Lua 解释器运行，存放在 `/data/adb/plugins/<id>/`。插件可以响应启动阶段、提供手动操作、声明配置或以常驻回调重复运行。
 
 ::: tip 进入方式
 

@@ -1,7 +1,7 @@
 ---
 title: 震动触感
 icon: material-symbols:vibration
-description: FinaSU 管理器触摸振动的开关、强度、范围与主题导出边界
+description: YOJSU 管理器触摸振动的开关、强度、范围与主题导出边界
 createTime: 2026/10/24 00:00:00
 permalink: /theme/global/haptic/
 copyright:
@@ -45,7 +45,7 @@ copyright:
 
 ## 为什么不在主题包里
 
-主题导入界面明确说明启动音和振动仍为设备设置。FinaSU 的 `.fpt` 导出映射没有振动字段和振动资源文件，所以：
+主题导入界面明确说明启动音和振动仍为设备设置。YOJSU 的 `.fpt` 导出映射没有振动字段和振动资源文件，所以：
 
 - 主题不能携带振动开关；
 - 主题不能设置振动强度；

@@ -20,7 +20,7 @@ copyright:
 
 ```mermaid
 flowchart TD
-    K["内核中的 FinaSU 驱动"] --> U["UAPI / SuperCall"]
+    K["内核中的 YOJSU 驱动"] --> U["UAPI / SuperCall"]
     U --> D["/data/adb/ksud"]
     D --> M["管理器 Root Shell"]
     D --> S["启动脚本与预初始化"]
@@ -164,11 +164,11 @@ NoMount 驱动加载成功还需要 API 探测通过。加载调用返回、`/pr
 - “外部提供者接管”：内置引擎按设计让位；
 - “启动保护已暂停”：连续失败后不再自动尝试。
 
-只有当前启动显示已注入，并覆盖目标应用所需 ABI，才能认为 FolkZygisk 完成了自己的注入检查。外部提供者接管时，Sui 仍可能运行，但 FinaSU 无法验证外部提供者的注入结果；到外部模块自己的入口检查。
+只有当前启动显示已注入，并覆盖目标应用所需 ABI，才能认为 FolkZygisk 完成了自己的注入检查。外部提供者接管时，Sui 仍可能运行，但 YOJSU 无法验证外部提供者的注入结果；到外部模块自己的入口检查。
 
 ### Sui
 
-Sui ==依赖可用的 Zygisk 后端==。FinaSU 驱动正常、FolkZygisk 开关打开，都不自动等于 Sui 已经可用。还要检查：
+Sui ==依赖可用的 Zygisk 后端==。YOJSU 驱动正常、FolkZygisk 开关打开，都不自动等于 Sui 已经可用。还要检查：
 
 - 本次启动是否真有 Zygisk 提供者工作；
 - Sui 服务是否处于可用状态；

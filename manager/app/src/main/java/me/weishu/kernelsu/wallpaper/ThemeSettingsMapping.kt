@@ -14,7 +14,7 @@ import org.json.JSONObject
 
 /** Protocol names map onto the existing settings repository; no second settings store. */
 internal object ThemeSettingsMapping {
-    internal const val KEY_COLOR = "finasu_keyColor"
+    internal const val KEY_COLOR = "yojsu_keyColor"
     internal const val LEGACY_KEY_COLOR = "folksu_keyColor"
 
     // The interface a theme was designed for. Themes without it, and tokens this build does not
@@ -55,7 +55,7 @@ internal object ThemeSettingsMapping {
     fun writeColors(json: JSONObject, repo: SettingsRepository = SettingsRepositoryImpl()) {
         val color = colors.entries.firstOrNull { it.value == repo.keyColor }?.key
         json.put("customColor", color ?: "indigo")
-        // Arbitrary FinaSU seeds have no FP catalog token. Keep the exact value in an extension.
+        // Arbitrary YOJSU seeds have no FP catalog token. Keep the exact value in an extension.
         json.put(KEY_COLOR, repo.keyColor)
         json.put("useSystemDynamicColor", repo.useSystemDynamicColor)
         json.put("colorGenerationMode", repo.colorGenerationMode)

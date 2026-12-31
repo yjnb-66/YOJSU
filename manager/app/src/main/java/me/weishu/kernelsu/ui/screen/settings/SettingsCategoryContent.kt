@@ -529,7 +529,7 @@ private fun AppearanceLayoutSettings(uiState: SettingsUiState, actions: Settings
                         SupportLinksStyle.LEGACY -> R.string.settings_support_links_legacy
                         SupportLinksStyle.CUSTOM -> R.string.settings_support_links_custom
                         SupportLinksStyle.HIDDEN -> R.string.settings_support_links_hidden
-                        else -> R.string.settings_support_links_finasu
+                        else -> R.string.settings_support_links_yojsu
                     }
                 )
             }
@@ -881,8 +881,8 @@ fun FunctionCategoryContent(uiState: SettingsUiState, actions: SettingsScreenAct
                 add {
                     SettingsSwitch(
                         icon = Icons.Filled.PhonelinkLock,
-                        title = stringResource(id = R.string.settings_finasu_hide),
-                        summary = stringResource(id = R.string.settings_finasu_hide_summary),
+                        title = stringResource(id = R.string.settings_yojsu_hide),
+                        summary = stringResource(id = R.string.settings_yojsu_hide_summary),
                         checked = uiState.isBootHideEnabled,
                         onCheckedChange = actions.onSetBootHideEnabled,
                     )

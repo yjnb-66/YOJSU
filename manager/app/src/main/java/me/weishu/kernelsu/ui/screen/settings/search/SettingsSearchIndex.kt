@@ -923,8 +923,8 @@ val settingsSearchIndex: List<SettingsSearchEntry> = buildList {
     add(
         SettingsCategory.FUNCTION.row(
             id = "function.boot_hide",
-            titleRes = R.string.settings_finasu_hide,
-            summaryRes = R.string.settings_finasu_hide_summary,
+            titleRes = R.string.settings_yojsu_hide,
+            summaryRes = R.string.settings_yojsu_hide_summary,
             icon = Icons.Filled.PhonelinkLock,
             aliases = listOf("bootloader", "unlock", "hide", "vbmeta", "verifiedboot", "锁定", "引导"),
         )

@@ -43,10 +43,10 @@ val gitCommitId = (payloadVersion["upstream_commit"] ?: "unknown").take(8)
 val gitCommitCount = payloadVersion["version_code"]?.toIntOrNull() ?: 1
 
 val moduleLibraryName = "sui"
-val moduleId = "finasu-sui"
-val moduleName = "Sui (FinaSU)"
-val moduleAuthor = "Sui Contributors, FinaSU"
-val moduleDescription = "Sui built into FinaSU: Shizuku API for apps that support it. Requires a working Zygisk provider."
+val moduleId = "yojsu-sui"
+val moduleName = "Sui (YOJSU)"
+val moduleAuthor = "Sui Contributors, YOJSU"
+val moduleDescription = "Sui built into YOJSU: Shizuku API for apps that support it. Requires a working Zygisk provider."
 val moduleVersionName = requireNotNull(payloadVersion["version"]) { "payload-version.txt lacks version" }
 val moduleLocaleFilters = "en,zh,zh-rCN,zh-rTW"
 

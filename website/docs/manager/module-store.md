@@ -130,7 +130,7 @@ flowchart LR
 
 需要记住：
 
-- 仓库收录不等于 FinaSU 审核；
+- 仓库收录不等于 YOJSU 审核；
 - 下载校验证明文件匹配元数据，不证明作者可信；
 - 模块 ZIP 可以执行安装脚本、启动脚本和 WebUI；
 - 更新版本可能改变挂载目标或脚本行为，不能只看版本号；
@@ -166,5 +166,5 @@ flowchart LR
 
 - [模块管理](/manager/module/)：安装、启停、WebUI 与更新。
 - [备份与 WebDAV](/manager/backup/)：保存刷写前模块安装包。
-- [更新 FinaSU](/guide/update/)：管理器与驱动更新路径。
+- [更新 YOJSU](/guide/update/)：管理器与驱动更新路径。
 - [模块卡片与横幅](/setting/module-cards/)：模块列表展示设置。

@@ -1,7 +1,7 @@
 ---
 title: 背景高斯模糊
 icon: material-symbols:blur-on
-description: FinaSU 壁纸模糊的 UI、导入与运行时范围，以及与视频背景的区别
+description: YOJSU 壁纸模糊的 UI、导入与运行时范围，以及与视频背景的区别
 createTime: 2026/10/24 00:00:00
 permalink: /theme/global/blur/
 copyright:

@@ -1,6 +1,6 @@
 ---
 title: Lua API 参考
-description: FinaSU 插件运行时 18 个全局函数、返回值、错误与资源限制
+description: YOJSU 插件运行时 18 个全局函数、返回值、错误与资源限制
 createTime: 2026/10/25 00:00:00
 permalink: /developer/lua-api/
 copyright:

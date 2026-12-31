@@ -1,6 +1,6 @@
 ---
 title: Built-In 安装
-description: 将 FinaSU 驱动编入内核、刷入完整内核镜像并完成验证
+description: 将 YOJSU 驱动编入内核、刷入完整内核镜像并完成验证
 createTime: 2026/10/24 00:00:00
 permalink: /guide/install/built-in/
 copyright:
@@ -14,13 +14,13 @@ copyright:
 
 <Badge text="进阶" type="warning" /> <Badge text="替换内核" type="danger" />
 
-Built-In 把 FinaSU 驱动直接编入 Linux 内核，而不是放进 ramdisk。它适合需要内置驱动、SUSFS，或本来就在维护自定义内核的用户。安装结果是完整内核镜像，管理器无法通过“直接安装”替你完成。
+Built-In 把 YOJSU 驱动直接编入 Linux 内核，而不是放进 ramdisk。它适合需要内置驱动、SUSFS，或本来就在维护自定义内核的用户。安装结果是完整内核镜像，管理器无法通过“直接安装”替你完成。
 
 内置内核可以由内核作者以完整 `boot` 镜像分发，也可以打包成 AnyKernel3 ZIP 在设备端刷入。
 
 ::: tip 已经有 Root？
 
-如果设备当前已经由 Magisk、KernelSU 或其分支、APatch/KernelPatch 提供 Root，不要在内核里继续叠加 FinaSU。先看对应的切换文章：
+如果设备当前已经由 Magisk、KernelSU 或其分支、APatch/KernelPatch 提供 Root，不要在内核里继续叠加 YOJSU。先看对应的切换文章：
 
 - [从 Magisk 切换](/guide/switch/magisk/)
 - [从 KernelSU 切换](/guide/switch/kernelsu/)
@@ -32,7 +32,7 @@ Built-In 把 FinaSU 驱动直接编入 Linux 内核，而不是放进 ramdisk。
 
 ```mermaid
 flowchart LR
-    A["设备内核源码"] --> B["接入 FinaSU"]
+    A["设备内核源码"] --> B["接入 YOJSU"]
     B --> C["启用 CONFIG_KSU=y"]
     C --> D["编入管理器证书"]
     D --> E["构建完整内核镜像"]
@@ -84,7 +84,7 @@ Built-In 修改的是 Linux 内核，通常位于 `boot`。只刷 `init_boot` �
 ::: field 管理器证书
 @type `必需`
 @default `匹配 APK`
-内核必须编入与目标 FinaSU 管理器匹配的证书大小和 SHA-256。签名不一致时，管理器无法获得管理器身份。
+内核必须编入与目标 YOJSU 管理器匹配的证书大小和 SHA-256。签名不一致时，管理器无法获得管理器身份。
 :::
 
 ::: field 救砖镜像
@@ -113,7 +113,7 @@ Built-In 修改的是 Linux 内核，通常位于 `boot`。只刷 `init_boot` �
 
 ::: tip SUSFS
 
-SUSFS 的内核实现不在 FinaSU 仓库中。只应用与目标内核版本匹配的 SUSFS 补丁，并开启 `CONFIG_KSU_SUSFS`。当前 SUSFS 集成通常要求 `CONFIG_KSU=y`，并可能需要 `CONFIG_THREAD_INFO_IN_TASK=y`。`CONFIG_KSU_SUSFS` 只启用功能层；需要 ARM64 Built-In 专用的直接入口时，另外选择 `CONFIG_KSU_HOOK_SUSFS_INLINE`。
+SUSFS 的内核实现不在 YOJSU 仓库中。只应用与目标内核版本匹配的 SUSFS 补丁，并开启 `CONFIG_KSU_SUSFS`。当前 SUSFS 集成通常要求 `CONFIG_KSU=y`，并可能需要 `CONFIG_THREAD_INFO_IN_TASK=y`。`CONFIG_KSU_SUSFS` 只启用功能层；需要 ARM64 Built-In 专用的直接入口时，另外选择 `CONFIG_KSU_HOOK_SUSFS_INLINE`。
 
 :::
 
@@ -123,10 +123,10 @@ SUSFS 的内核实现不在 FinaSU 仓库中。只应用与目标内核版本匹
 
 ::: code-tabs
 
-@tab 接入 FinaSU
+@tab 接入 YOJSU
 
 ```sh
-./kernel/setup.sh --dir /path/to/FinaSU
+./kernel/setup.sh --dir /path/to/YOJSU
 scripts/config --enable KSU
 scripts/config --enable KPROBES
 scripts/config --enable KALLSYMS_ALL
@@ -171,7 +171,7 @@ make ... KSU_REQUIRE_PREINIT=1
 - 准备匹配的内核源码和工具链
   time=准备 type=tip
 
-- 清理旧 Root 集成，接入 FinaSU
+- 清理旧 Root 集成，接入 YOJSU
   time=接入
 
 - 编入证书并构建完整内核
@@ -224,7 +224,7 @@ AnyKernel3 是一套通用的设备端启动镜像安装格式，不是内核，
 
 2. **替换 ZIP 中的内容**
 
-   包内脚本根据作者提供的文件替换内核、ramdisk 或其他启动内容。对于 Built-In，ZIP 里应当已经包含编入 FinaSU 驱动的内核。
+   包内脚本根据作者提供的文件替换内核、ramdisk 或其他启动内容。对于 Built-In，ZIP 里应当已经包含编入 YOJSU 驱动的内核。
 
 3. **重新打包并写入分区**
 
@@ -232,13 +232,13 @@ AnyKernel3 是一套通用的设备端启动镜像安装格式，不是内核，
 
 4. **重启验证**
 
-   刷入完成后重启，首页应显示 **Built-In**。如果仍然显示 LKM 或未安装，检查 ZIP 是否真的包含 FinaSU 内核，而不是普通 LKM 包。
+   刷入完成后重启，首页应显示 **Built-In**。如果仍然显示 LKM 或未安装，检查 ZIP 是否真的包含 YOJSU 内核，而不是普通 LKM 包。
 
 :::
 
-::: warning FinaSU 只检查 ZIP，不保证内核兼容
+::: warning YOJSU 只检查 ZIP，不保证内核兼容
 
-FinaSU 管理器会以 Root 权限执行 AnyKernel3 的安装脚本，但只做 ZIP 格式和结构检查。它不会覆盖包内的槽位选择，也不会在刷入后自动修正分区或更新 `ksud`。脚本成功退出只能说明安装器没有报错，不能证明设备一定能启动。
+YOJSU 管理器会以 Root 权限执行 AnyKernel3 的安装脚本，但只做 ZIP 格式和结构检查。它不会覆盖包内的槽位选择，也不会在刷入后自动修正分区或更新 `ksud`。脚本成功退出只能说明安装器没有报错，不能证明设备一定能启动。
 
 :::
 
@@ -250,7 +250,7 @@ AnyKernel3 包里的脚本以 Root 权限运行，且可能在失败前已经写
 
 ## 安装匹配的管理器
 
-内置驱动会校验管理器签名。安装与内核构建时使用的证书匹配的 FinaSU APK；签名不一致时，管理器可能无法获得管理器身份或 Root 权限。
+内置驱动会校验管理器签名。安装与内核构建时使用的证书匹配的 YOJSU APK；签名不一致时，管理器可能无法获得管理器身份或 Root 权限。
 
 重启后确认：
 
@@ -267,7 +267,7 @@ AnyKernel3 包里的脚本以 Root 权限运行，且可能在失败前已经写
 
 ## 系统 OTA
 
-系统 OTA 会替换内核。OTA 后必须重新构建并刷入匹配新系统的 FinaSU 内核，不能继续使用旧的内核镜像。A/B 设备在 OTA 尚未重启时，确认新系统对应的内核构建已经准备好，再决定刷写方式。
+系统 OTA 会替换内核。OTA 后必须重新构建并刷入匹配新系统的 YOJSU 内核，不能继续使用旧的内核镜像。A/B 设备在 OTA 尚未重启时，确认新系统对应的内核构建已经准备好，再决定刷写方式。
 
 ::: danger 内核版本不匹配可能导致无法开机
 
@@ -299,7 +299,7 @@ AnyKernel3 包里的脚本以 Root 权限运行，且可能在失败前已经写
 
 - **首页仍显示 LKM 或未安装**
 
-  确认刷入的是完整内核，而不是 LKM 修补后的 `init_boot`；检查内核是否真的包含 FinaSU 驱动。
+  确认刷入的是完整内核，而不是 LKM 修补后的 `init_boot`；检查内核是否真的包含 YOJSU 驱动。
 
 - **管理器能打开但无法授权**
 
@@ -307,7 +307,7 @@ AnyKernel3 包里的脚本以 Root 权限运行，且可能在失败前已经写
 
 - **提示需要更新管理器或内核**
 
-  这是 UAPI 不匹配。安装匹配版本的管理器，或重新构建对应内核；见[更新 FinaSU](/guide/update/)。
+  这是 UAPI 不匹配。安装匹配版本的管理器，或重新构建对应内核；见[更新 YOJSU](/guide/update/)。
 
 - **缺少 preinit 或 UAPI 头文件**
 
@@ -315,15 +315,15 @@ AnyKernel3 包里的脚本以 Root 权限运行，且可能在失败前已经写
 
 - **模块无法挂载**
 
-  检查模块是否支持 FinaSU 的挂载方式，以及内核配置是否满足模块要求。
+  检查模块是否支持 YOJSU 的挂载方式，以及内核配置是否满足模块要求。
 
 - **AnyKernel3 刷入后无法启动**
 
-  该 ZIP 可能不支持当前设备或内核版本，或其中并不是 FinaSU 内置内核。恢复原厂 `boot`，不要继续叠加其他未知安装包。
+  该 ZIP 可能不支持当前设备或内核版本，或其中并不是 YOJSU 内置内核。恢复原厂 `boot`，不要继续叠加其他未知安装包。
 
 - **OTA 后无法开机**
 
-  不要继续使用旧内核。恢复原厂 `boot`，重新构建匹配新系统的 FinaSU 内核。
+  不要继续使用旧内核。恢复原厂 `boot`，重新构建匹配新系统的 YOJSU 内核。
 
 - **SUSFS 状态或 Hook 类型异常**
 
@@ -362,7 +362,7 @@ Built-In 和 LKM 哪个更好？
 OTA 后还要重新编译吗？
 
 {.}
-通常要。OTA 会替换内核，需要重新构建并刷入匹配新系统的 FinaSU 内核。
+通常要。OTA 会替换内核，需要重新构建并刷入匹配新系统的 YOJSU 内核。
 
 {用户}
 AnyKernel3 是 LKM 吗？
@@ -374,7 +374,7 @@ AnyKernel3 是 LKM 吗？
 已经有 Magisk/KernelSU/APatch 怎么办？
 
 {.}
-先看对应的切换文章，移除旧内核补丁后再构建 FinaSU；不要直接叠加。
+先看对应的切换文章，移除旧内核补丁后再构建 YOJSU；不要直接叠加。
 :::
 
 ## 相关页面
@@ -383,7 +383,7 @@ AnyKernel3 是 LKM 吗？
 - [LKM 安装](/guide/install/lkm/)
 - [越狱模式安装](/guide/install/jailbreak/)
 - [内核集成](/developer/builtin-integration/)
-- [更新 FinaSU](/guide/update/)
+- [更新 YOJSU](/guide/update/)
 - [从 Magisk 切换](/guide/switch/magisk/)
 - [从 KernelSU 切换](/guide/switch/kernelsu/)
 - [从 APatch 切换](/guide/switch/apatch/)

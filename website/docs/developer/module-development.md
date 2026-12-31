@@ -1,6 +1,6 @@
 ---
 title: 标准模块开发
-description: 开发可被 FinaSU 安装、挂载并在启动阶段运行的标准 systemless 模块
+description: 开发可被 YOJSU 安装、挂载并在启动阶段运行的标准 systemless 模块
 createTime: 2026/10/25 00:00:00
 permalink: /developer/module-development/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="module.prop" type="tip" /> <Badge text="ZIP 根目录" type="warning" /> <Badge text="启动阶段" type="danger" />
 
-标准模块是带 `module.prop` 的 ZIP 包，由 FinaSU 解压到模块目录，并按模块规则处理 `system/` 文件、属性、SELinux 规则和启动脚本。==Zygisk 模块、WebUI 模块和 metamodule 也建立在这套模块格式上==，但它们各自还有额外要求。
+标准模块是带 `module.prop` 的 ZIP 包，由 YOJSU 解压到模块目录，并按模块规则处理 `system/` 文件、属性、SELinux 规则和启动脚本。==Zygisk 模块、WebUI 模块和 metamodule 也建立在这套模块格式上==，但它们各自还有额外要求。
 
 ::: important 先分清“模块”指什么
 
@@ -72,7 +72,7 @@ description=An example systemless module.
 | `versionCode` | 用于比较版本的数字 | 必填，每次发布递增 |
 | `author` | 作者 | 必填 |
 | `description` | 模块说明 | 必填，保持简短 |
-| `managedFeatures` | 声明模块管理的 FinaSU feature，逗号分隔 | 只有确实接管 feature 时填写 |
+| `managedFeatures` | 声明模块管理的 YOJSU feature，逗号分隔 | 只有确实接管 feature 时填写 |
 
 ::::
 
@@ -171,7 +171,7 @@ set_perm "$MODPATH/system/bin/example" 0 2000 0755
 
 :::: field `BOOTMODE`
 @type `布尔值`
-FinaSU 在已启动 Android 中安装，该值为真。脚本仍应避免假设 recovery 环境。
+YOJSU 在已启动 Android 中安装，该值为真。脚本仍应避免假设 recovery 环境。
 ::::
 
 :::::
@@ -293,11 +293,11 @@ MODULE_HOT_RUN_SCRIPT=post-install.sh
 
 ## Metamodule 边界
 
-在 `module.prop` 中声明 `metamodule=1` 的模块接管模块安装或挂载流程。FinaSU 同时只允许一个活动 metamodule，其阶段脚本优先执行。
+在 `module.prop` 中声明 `metamodule=1` 的模块接管模块安装或挂载流程。YOJSU 同时只允许一个活动 metamodule，其阶段脚本优先执行。
 
 开发 metamodule 前必须确认：
 
-- 自定义安装器遵守 FinaSU 的脚本环境和退出码。
+- 自定义安装器遵守 YOJSU 的脚本环境和退出码。
 - 不与活动 NoMount 注入后端同时接管相同路径。
 - 卸载、禁用到一半时有可恢复路径。
 - 更新不会把用户配置、其他模块或当前挂载状态覆盖丢失。

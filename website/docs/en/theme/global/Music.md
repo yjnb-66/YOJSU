@@ -1,7 +1,7 @@
 ---
 title: Background Music
 icon: material-symbols:headphones
-description: Enabling, playback lifecycle, volume, looping and theme packaging for FinaSU Manager background music
+description: Enabling, playback lifecycle, volume, looping and theme packaging for YOJSU Manager background music
 createTime: 2026/10/24 00:00:00
 permalink: /en/theme/global/music/
 copyright:
@@ -15,7 +15,7 @@ copyright:
 
 <Badge text="Plays in the Manager foreground only" type="tip" /> <Badge text="Uses the actual file name" type="warning" /> <Badge text="Not part of system media controls" type="info" />
 
-Background music is played by the `MediaPlayer` of the FinaSU Manager and only continues while the app is in the foreground. Playback stops after leaving the app and resumes according to the manual play or auto play state when you return.
+Background music is played by the `MediaPlayer` of the YOJSU Manager and only continues while the app is in the foreground. Playback stops after leaving the app and resumes according to the manual play or auto play state when you return.
 
 ## Settings
 

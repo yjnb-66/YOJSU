@@ -14,7 +14,7 @@ copyright:
 
 <Badge text=".fpt" type="tip" /> <Badge text="Flat ZIP" type="warning" /> <Badge text="Not a signature format" type="danger" />
 
-`.fpt` is the theme container of the FinaSU Manager. It wraps one `theme.json` and a set of flat resource files. It changes only experience aspects of the Manager such as appearance, layout, wallpaper, font and sound; it does not modify root authorization, App Profile, the module list or kernel state.
+`.fpt` is the theme container of the YOJSU Manager. It wraps one `theme.json` and a set of flat resource files. It changes only experience aspects of the Manager such as appearance, layout, wallpaper, font and sound; it does not modify root authorization, App Profile, the module list or kernel state.
 
 :::: important Use a Manager export as the baseline
 
@@ -81,7 +81,7 @@ Minimal metadata:
   "meta_type": "phone",
   "meta_version": "1.0.0",
   "meta_author": "Example Author",
-  "meta_description": "A FinaSU manager theme."
+  "meta_description": "A YOJSU manager theme."
 }
 ```
 
@@ -107,7 +107,7 @@ Minimal metadata:
 ```json
 {
   "customColor": "indigo",
-  "finasu_keyColor": -12345678,
+  "yojsu_keyColor": -12345678,
   "nightModeEnabled": true,
   "nightModeFollowSys": true,
   "useSystemDynamicColor": false,
@@ -123,10 +123,10 @@ Minimal metadata:
 
 ::::: table Color and layout enums
 
-| Field | Allowed values | FinaSU internal mapping |
+| Field | Allowed values | YOJSU internal mapping |
 | --- | --- | --- |
 | `customColor` | 20 compatible color tokens | Mapped to preset ARGB |
-| `finasu_keyColor` | 32-bit ARGB integer | Preserves any seed exactly; takes priority over `customColor` |
+| `yojsu_keyColor` | 32-bit ARGB integer | Preserves any seed exactly; takes priority over `customColor` |
 | `colorGenerationMode` | `classic` / `custom` | `classic` prefers the FolkPatch color table; `custom` uses MaterialKolor |
 | `colorStandard` | `MD3_2021` / `M3E_2025` | Persisted as `SPEC_2021` / `SPEC_2025` |
 | `colorStyle` | 9 UPPER_SNAKE style names | Converted to `PaletteStyle` names |
@@ -180,7 +180,7 @@ Import validation fills a group of legacy fields with FolkPatch defaults, includ
   "titleImageDim": 0.1,
   "titleImageOffsetX": 0.0,
   "titleTextMode": "custom",
-  "titleCustomText": "FinaSU"
+  "titleCustomText": "YOJSU"
 }
 ```
 
@@ -262,7 +262,7 @@ An icon chosen by the user is center-cropped, downsampled and converted to PNG f
 
 ## Surface Fields
 
-The FinaSU surface model describes each configurable background group as a registry entry. Primary key forms are:
+The YOJSU surface model describes each configurable background group as a registry entry. Primary key forms are:
 
 ```text
 surface.<surface-id>.<field>
@@ -361,7 +361,7 @@ Accepts a JSON boolean and also the case-insensitive strings `true` / `false`. O
 
 ::::: field Number
 @type `Finite value + range`
-Non-finite values are removed; out-of-range values are clamped to the boundary with a warning. `finasu_keyColor` allows the full 32-bit integer range.
+Non-finite values are removed; out-of-range values are clamped to the boundary with a warning. `yojsu_keyColor` allows the full 32-bit integer range.
 :::::
 
 ::::: field Enum
@@ -404,7 +404,7 @@ No. The fixed key only blocks ordinary extraction and does not constitute an aut
 
 ::::: table Implemented and not promised
 
-| Scope | FinaSU behavior |
+| Scope | YOJSU behavior |
 | --- | --- |
 | `.fpt` container | Uses FolkPatch-style IV + AES-CBC + flat ZIP |
 | Legacy layout tokens | `default` / `sign` → CircleUI; the other four map directly |
@@ -417,7 +417,7 @@ No. The fixed key only blocks ordinary extraction and does not constitute an aut
 
 :::::
 
-The goal of the compatibility work is to carry over the display configuration that can be expressed, not to prove that two implementations are identical. Before publishing across implementations, run the actual round trips FinaSU → the other side → FinaSU and the other side → FinaSU → the other side.
+The goal of the compatibility work is to carry over the display configuration that can be expressed, not to prove that two implementations are identical. Before publishing across implementations, run the actual round trips YOJSU → the other side → YOJSU and the other side → YOJSU → the other side.
 
 ## Debugging Checklist
 
@@ -432,7 +432,7 @@ The goal of the compatibility work is to carry over the display configuration th
 | The Stats grid style has no working card settings | `homeLayoutStyle=stats` and `statsTopLayout=grid` |
 | Focus card opacity differs between the four cards | The four cards share the parent `layout.focus`; child cards should only have an image switch |
 | Music/sound effect fields exist but there is no sound | Whether the file name exactly matches the ZIP entry, whether the device supports the codec |
-| A round trip loses FinaSU extensions | Whether another implementation re-saved the theme, whether passthrough was kept |
+| A round trip loses YOJSU extensions | Whether another implementation re-saved the theme, whether passthrough was kept |
 
 :::::
 

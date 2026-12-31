@@ -46,7 +46,7 @@ public final class SystemPackages {
     public static final String SYSTEM_UI_METADATA_FILE = "system_ui";
     public static final String SETTINGS_METADATA_FILE = "settings";
 
-    /** Stands in for SystemUI/Settings when FinaSU manages Sui from its own app instead. */
+    /** Stands in for SystemUI/Settings when YOJSU manages Sui from its own app instead. */
     public static SystemPackage empty() {
         return new SystemPackage("", -1, "");
     }

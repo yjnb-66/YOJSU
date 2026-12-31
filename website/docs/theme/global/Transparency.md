@@ -1,7 +1,7 @@
 ---
 title: 背景透明度与表面层级
 icon: material-symbols:opacity
-description: FinaSU 壁纸表面不透明度、暗度、日夜分离和布局专属 surface
+description: YOJSU 壁纸表面不透明度、暗度、日夜分离和布局专属 surface
 createTime: 2026/10/24 00:00:00
 permalink: /theme/global/transparency/
 copyright:
@@ -15,7 +15,7 @@ copyright:
 
 <Badge text="透明度作用于界面表面" type="tip" /> <Badge text="暗度作用于背景" type="info" /> <Badge text="Circle 无专属卡面" type="warning" />
 
-FinaSU 将背景图片或视频与前景 surface 分开绘制。“不透明度”不是把壁纸本身调淡，而是调整前景卡片与容器的 alpha；“暗度”才是在背景上叠加黑色遮罩。
+YOJSU 将背景图片或视频与前景 surface 分开绘制。“不透明度”不是把壁纸本身调淡，而是调整前景卡片与容器的 alpha；“暗度”才是在背景上叠加黑色遮罩。
 
 ## 主壁纸
 
@@ -126,7 +126,7 @@ Grid 工作卡支持日夜不透明度，但当前注册表没有日夜暗度；
 ::::
 
 :::: collapse 想在 Circle 上设置工作卡图片
-当前 FinaSU CircleUI 没有该 surface。应切换到 Grid、Focus 或 Dashboard，或使用页面背景。
+当前 YOJSU CircleUI 没有该 surface。应切换到 Grid、Focus 或 Dashboard，或使用页面背景。
 ::::
 
 :::::

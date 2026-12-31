@@ -1,6 +1,6 @@
 ---
 title: Built-In 内核集成
-description: 把 FinaSU 驱动、preinit 与信任证书组合进目标内核镜像
+description: 把 YOJSU 驱动、preinit 与信任证书组合进目标内核镜像
 createTime: 2026/10/25 00:00:00
 permalink: /developer/builtin-integration/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="CONFIG_KSU=y" type="tip" /> <Badge text="必须匹配签名" type="warning" /> <Badge text="先备份启动镜像" type="danger" />
 
-Built-In 把 FinaSU 驱动直接编入目标内核镜像，而不是作为 `kernelsu.ko` 在启动后加载。它和 LKM 使用同一份驱动源码和管理器接口；==Built-In 还可以在编译期选择 Tracepoint 或 SUSFS Inline syscall 后端==，区别还包括启动镜像位置和故障恢复路径。
+Built-In 把 YOJSU 驱动直接编入目标内核镜像，而不是作为 `kernelsu.ko` 在启动后加载。它和 LKM 使用同一份驱动源码和管理器接口；==Built-In 还可以在编译期选择 Tracepoint 或 SUSFS Inline syscall 后端==，区别还包括启动镜像位置和故障恢复路径。
 
 :::: table Built-In 与 LKM
 
@@ -28,7 +28,7 @@ Built-In 把 FinaSU 驱动直接编入目标内核镜像，而不是作为 `kern
 
 ::::
 
-已有 Root 的切换流程不在本文重复。先按[切换到 FinaSU](/guide/switch/kernelsu/)确认旧驱动在哪里，再选择 LKM 或 Built-In。
+已有 Root 的切换流程不在本文重复。先按[切换到 YOJSU](/guide/switch/kernelsu/)确认旧驱动在哪里，再选择 LKM 或 Built-In。
 
 ## 前置条件
 
@@ -49,7 +49,7 @@ Kconfig 的硬依赖是：
 | 选项 | 原因 |
 | --- | --- |
 | `CONFIG_KSU=y` | 把驱动编入内核 |
-| `CONFIG_KPROBES=y` | FinaSU 的硬依赖；Tracepoint 后端和保留的 kprobe 功能需要 |
+| `CONFIG_KPROBES=y` | YOJSU 的硬依赖；Tracepoint 后端和保留的 kprobe 功能需要 |
 | `CONFIG_EXT4_FS=y` | 驱动依赖 `ext4_unregister_sysfs` |
 | `CONFIG_HEADERS_INSTALL=y` | 安装目标 UAPI 头，用于编译 preinit runner |
 
@@ -87,17 +87,17 @@ Tracepoint 是默认后端。SUSFS Inline 只支持 ARM64 Built-In：它不注�
 ```sh
 cd /path/to/kernel-source
 
-# 使用当前 FinaSU checkout
-/path/to/FinaSU/kernel/setup.sh --dir /path/to/FinaSU
+# 使用当前 YOJSU checkout
+/path/to/YOJSU/kernel/setup.sh --dir /path/to/YOJSU
 
 # 或让脚本自己 clone/更新
-/path/to/FinaSU/kernel/setup.sh
+/path/to/YOJSU/kernel/setup.sh
 ```
 
 清理脚本对内核树做的接入修改：
 
 ```sh
-/path/to/FinaSU/kernel/setup.sh --cleanup
+/path/to/YOJSU/kernel/setup.sh --cleanup
 ```
 
 ::: warning 清理不是恢复任意厂商修改
@@ -118,7 +118,7 @@ scripts/config --enable EXT4_FS
 scripts/config --enable HEADERS_INSTALL
 ```
 
-然后使用该内核原本的构建命令，并附加 FinaSU 参数：
+然后使用该内核原本的构建命令，并附加 YOJSU 参数：
 
 ```sh
 make ... \
@@ -145,7 +145,7 @@ make ... \
 
 4. **生成可刷入镜像**
 
-   使用设备原本的镜像打包方式。FinaSU 不规定特殊刷写器，`AnyKernel3`、`magiskboot` 或厂商工具都只是封装内核镜像。
+   使用设备原本的镜像打包方式。YOJSU 不规定特殊刷写器，`AnyKernel3`、`magiskboot` 或厂商工具都只是封装内核镜像。
 
 5. **先在可恢复设备上验证**
 
@@ -207,13 +207,13 @@ Built-In 内核使用的 UAPI 必须同时提供给：
 
 ## 版本字符串
 
-内核构建会尝试从 FinaSU checkout 的 Git 信息生成完整版本字符串，并通过 UAPI 提供给管理器。若构建树没有 `kernel/` 所在的 Git 元数据，版本会退化为未知值。
+内核构建会尝试从 YOJSU checkout 的 Git 信息生成完整版本字符串，并通过 UAPI 提供给管理器。若构建树没有 `kernel/` 所在的 Git 元数据，版本会退化为未知值。
 
 版本字符串只标识驱动来源，不表示 Built-In/LKM、preinit、late-load、SUSFS 状态或 Hook 类型；这些由 `GET_INFO` 的能力标志单独报告。
 
 ## SUSFS 集成
 
-FinaSU 仓库不包含 SUSFS 的内核实现。要启用内核集成版 SUSFS，必须给目标内核应用与其版本严格匹配的 SUSFS 补丁，并在 FinaSU 构建中开启：
+YOJSU 仓库不包含 SUSFS 的内核实现。要启用内核集成版 SUSFS，必须给目标内核应用与其版本严格匹配的 SUSFS 补丁，并在 YOJSU 构建中开启：
 
 ```text
 CONFIG_KSU=y
@@ -227,7 +227,7 @@ CONFIG_THREAD_INFO_IN_TASK=y
 CONFIG_KSU_HOOK_SUSFS_INLINE=y
 ```
 
-此时匹配的内核补丁必须直接调用 FinaSU 的入口。构建会运行 `kernel/tools/check_susfs_inline.sh` 检查实际参与构建的内核源码；缺少 `ksu_handle_*`、出现旧钩子名或 `CONFIG_KSU_MANUAL_HOOK` 冲突时构建直接失败。
+此时匹配的内核补丁必须直接调用 YOJSU 的入口。构建会运行 `kernel/tools/check_susfs_inline.sh` 检查实际参与构建的内核源码；缺少 `ksu_handle_*`、出现旧钩子名或 `CONFIG_KSU_MANUAL_HOOK` 冲突时构建直接失败。
 
 | 路径 | 直接入口 |
 | --- | --- |
@@ -240,9 +240,9 @@ CONFIG_KSU_HOOK_SUSFS_INLINE=y
 | reboot / supercall | `ksu_handle_sys_reboot` |
 | setresuid | `ksu_handle_setresuid` |
 
-本仓库提供 SUSFS 接入点、SELinux 辅助符号和配置层；`fs/susfs.c`、`include/linux/susfs.h` 与各内核版本的路径钩子来自外部 SUSFS 项目。不能把一个内核版本的补丁直接用于另一个版本，也不能把 FinaSU 的驱动侧接口当作完整 SUSFS 实现。
+本仓库提供 SUSFS 接入点、SELinux 辅助符号和配置层；`fs/susfs.c`、`include/linux/susfs.h` 与各内核版本的路径钩子来自外部 SUSFS 项目。不能把一个内核版本的补丁直接用于另一个版本，也不能把 YOJSU 的驱动侧接口当作完整 SUSFS 实现。
 
-外部还有一种 `susfs-lkm` 方案：它把 SUSFS 侧实现做成可加载内核模块，可由内核模块加载器管理，或封装为 Magisk/FinaSU 模块交付。它和目标内核源码集成版在可见功能、钩子覆盖范围与兼容性上可能有差距；能力仍取决于具体 `susfs-lkm` 版本和内核。不要把它描述成与内核补丁版完全等价。
+外部还有一种 `susfs-lkm` 方案：它把 SUSFS 侧实现做成可加载内核模块，可由内核模块加载器管理，或封装为 Magisk/YOJSU 模块交付。它和目标内核源码集成版在可见功能、钩子覆盖范围与兼容性上可能有差距；能力仍取决于具体 `susfs-lkm` 版本和内核。不要把它描述成与内核补丁版完全等价。
 
 ::: warning SUSFS 不是普通内置能力
 
@@ -291,4 +291,4 @@ Inline 初始化失败时，内核仍报告选定的 Hook 类型，但不会设�
 - [Built-In 安装](/guide/install/built-in/)：面向安装者的分区、刷写与恢复流程。
 - [SuperCall 与 UAPI](/developer/supercall/)：驱动 FD、ioctl 权限与 ABI 同步。
 - [SUSFS](/builtin/susfs/)：源码集成、Hook 类型与 SUSFS-LKM 的边界。
-- [构建 FinaSU](/developer/build/)：LKM、载荷、APK 与最终发布流程。
+- [构建 YOJSU](/developer/build/)：LKM、载荷、APK 与最终发布流程。

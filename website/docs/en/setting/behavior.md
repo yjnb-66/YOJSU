@@ -154,7 +154,7 @@ For navigation details, see [Navigation](/en/setting/navigation/) and [Floating 
 
 ## Legacy SU Command Support
 
-Legacy SU compatibility lets apps request Root through `/system/bin/su` instead of only using FinaSU's own authorization interface.
+Legacy SU compatibility lets apps request Root through `/system/bin/su` instead of only using YOJSU's own authorization interface.
 
 :::: code-tabs
 
@@ -222,7 +222,7 @@ Once enabled, a computer or a debugging tool may connect to the WebView debuggin
 
 ## Automatic Jailbreak
 
-Automatic jailbreak can only be configured in Jailbreak mode (late load). When it detects Permissive SELinux at boot, it tries to gain root through Magica automatically and load FinaSU.
+Automatic jailbreak can only be configured in Jailbreak mode (late load). When it detects Permissive SELinux at boot, it tries to gain root through Magica automatically and load YOJSU.
 
 The conditions for use are:
 
@@ -334,7 +334,7 @@ For detailed configuration, see [Module Cards & Banners](/en/setting/module-card
 
   A soft reboot mainly reloads userspace and cannot replace the kernel or the boot image. A driver update requires reinstalling it in the way that matches your deployment and then doing a full reboot.
 
-- **After turning off legacy SU, is FinaSU authorization still valid?**
+- **After turning off legacy SU, is YOJSU authorization still valid?**
 
   Root authorization is still managed by the kernel, but older apps that rely on `/system/bin/su` may no longer be able to call it. The two are not the same switch.
 

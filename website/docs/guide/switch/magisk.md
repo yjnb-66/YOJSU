@@ -1,6 +1,6 @@
 ---
 title: 从 Magisk 切换
-description: 从 Magisk 永久 Root 迁移到 FinaSU LKM、内置内核或越狱模式
+description: 从 Magisk 永久 Root 迁移到 YOJSU LKM、内置内核或越狱模式
 createTime: 2026/10/24 00:00:00
 permalink: /guide/switch/magisk/
 copyright:
@@ -14,17 +14,17 @@ copyright:
 
 <Badge text="永久 Root" type="tip" /> <Badge text="先还原原厂镜像" type="danger" />
 
-Magisk 与 FinaSU 都会接管启动链和模块注入，不能同时保留。使用 Magisk 的人通常已经有永久 Root，因此最常见的路线是切换到 **FinaSU LKM**；内置内核适合愿意自行编译内核的用户；越狱只在无法或不想永久修改启动分区时考虑。
+Magisk 与 YOJSU 都会接管启动链和模块注入，不能同时保留。使用 Magisk 的人通常已经有永久 Root，因此最常见的路线是切换到 **YOJSU LKM**；内置内核适合愿意自行编译内核的用户；越狱只在无法或不想永久修改启动分区时考虑。
 
-::: danger FinaSU 不会直接接管 Magisk 修补过的镜像
+::: danger YOJSU 不会直接接管 Magisk 修补过的镜像
 
-FinaSU 的启动镜像修补会拒绝 Magisk 已修补的 ramdisk，并报出 `Cannot work with Magisk patched image`。切换时必须先还原与当前系统匹配的原厂启动镜像，不能把 FinaSU 直接叠在 Magisk 补丁上。
+YOJSU 的启动镜像修补会拒绝 Magisk 已修补的 ramdisk，并报出 `Cannot work with Magisk patched image`。切换时必须先还原与当前系统匹配的原厂启动镜像，不能把 YOJSU 直接叠在 Magisk 补丁上。
 
 :::
 
 ::: tip 最短路线
 
-备份 → 在 Magisk 中还原原厂镜像 → 重启确认没有 Root → 安装 FinaSU → 用原厂 `boot` 或 `init_boot` 修补 → 刷入同一个分区 → 重启验证 **LKM**。
+备份 → 在 Magisk 中还原原厂镜像 → 重启确认没有 Root → 安装 YOJSU → 用原厂 `boot` 或 `init_boot` 修补 → 刷入同一个分区 → 重启验证 **LKM**。
 
 :::
 
@@ -46,13 +46,13 @@ Magisk 通过修补启动镜像的 ramdisk 提供 Root。设备有独立 `init_b
 
 ::: warning 不要刷错分区
 
-`boot.img` 不能刷进 `init_boot`，反之亦然。只刷另一个分区不会移除 Magisk 的修改，还可能让设备无法启动。分区布局以 Magisk 或 FinaSU 安装页显示为准。
+`boot.img` 不能刷进 `init_boot`，反之亦然。只刷另一个分区不会移除 Magisk 的修改，还可能让设备无法启动。分区布局以 Magisk 或 YOJSU 安装页显示为准。
 
 :::
 
 ### 还原原厂分区
 
-优先使用 Magisk 的“还原原厂镜像”，并保留 Magisk 应用直到 FinaSU 验证完成。如果已经无法还原，使用与当前系统完全匹配的原厂镜像手动刷回。A/B 设备只处理当前槽位，保留另一个可启动槽位。
+优先使用 Magisk 的“还原原厂镜像”，并保留 Magisk 应用直到 YOJSU 验证完成。如果已经无法还原，使用与当前系统完全匹配的原厂镜像手动刷回。A/B 设备只处理当前槽位，保留另一个可启动槽位。
 
 ::: code-tabs
 
@@ -83,7 +83,7 @@ fastboot flash init_boot_a init_boot.img
 1. 打开 Magisk 的卸载/还原页面，查看它准备还原的分区。
 2. 执行 `adb shell getprop ro.boot.slot_suffix` 确认当前槽位；输出为空表示不是 A/B 设备。
 3. 仍然不确定时，刷回与当前系统匹配的原厂 `boot`；如果设备存在 `init_boot`，也刷回原厂 `init_boot`。
-4. 刷完后重启，确认 Magisk 已经不能再提供 Root，再继续安装 FinaSU。
+4. 刷完后重启，确认 Magisk 已经不能再提供 Root，再继续安装 YOJSU。
 
 :::
 
@@ -92,14 +92,14 @@ fastboot flash init_boot_a init_boot.img
 ```mermaid
 flowchart TD
     A["Magisk 永久 Root"] --> B{"目标部署方式"}
-    B -->|"LKM（推荐）"| C["还原原厂 boot/init_boot<br/>用 FinaSU 修补并刷入"]
+    B -->|"LKM（推荐）"| C["还原原厂 boot/init_boot<br/>用 YOJSU 修补并刷入"]
     B -->|"Built-In（进阶）"| D["还原原厂 boot<br/>重编并刷入完整内核"]
     B -->|"越狱（少用）"| E["不修改启动分区<br/>查看越狱指南"]
 ```
 
-## 路径一：Magisk → FinaSU LKM（推荐）
+## 路径一：Magisk → YOJSU LKM（推荐）
 
-LKM 不替换 Linux 内核，只把 FinaSU 的 `kernelsu.ko` 放入启动镜像的 ramdisk。它适合绝大多数 Magisk 用户，也是迁移成本最低的永久 Root 方案。
+LKM 不替换 Linux 内核，只把 YOJSU 的 `kernelsu.ko` 放入启动镜像的 ramdisk。它适合绝大多数 Magisk 用户，也是迁移成本最低的永久 Root 方案。
 
 ::: steps
 
@@ -115,13 +115,13 @@ LKM 不替换 Linux 内核，只把 FinaSU 的 `kernelsu.ko` 放入启动镜像�
 
    重启后确认 Magisk 不再能授权。若 Root 仍然存在，说明还原的分区或槽位不对，先解决再继续。
 
-4. **安装 FinaSU 管理器**
+4. **安装 YOJSU 管理器**
 
-   安装官方 FinaSU APK。此时设备没有 Root，属于正常的中间状态。
+   安装官方 YOJSU APK。此时设备没有 Root，属于正常的中间状态。
 
 5. **修补原厂镜像**
 
-   在 FinaSU 中选择 **安装与刷写 → 选择文件并修补**，使用原厂 `boot` 或 `init_boot`。管理器会根据设备自动选择 LKM 的目标分区：
+   在 YOJSU 中选择 **安装与刷写 → 选择文件并修补**，使用原厂 `boot` 或 `init_boot`。管理器会根据设备自动选择 LKM 的目标分区：
 
    - 设备有 `init_boot` 且 KMI 不是 `android12-*`：通常修补 `init_boot`。
    - 没有 `init_boot`，或 KMI 是 `android12-*`：修补 `boot`。
@@ -137,7 +137,7 @@ LKM 不替换 Linux 内核，只把 FinaSU 的 `kernelsu.ko` 放入启动镜像�
 
 :::
 
-::: timeline Magisk 到 FinaSU LKM
+::: timeline Magisk 到 YOJSU LKM
 
 - 备份 boot/init_boot 与模块
   time=准备 type=tip
@@ -145,7 +145,7 @@ LKM 不替换 Linux 内核，只把 FinaSU 的 `kernelsu.ko` 放入启动镜像�
 - 卸载 Magisk，刷回原厂镜像
   time=还原
 
-- 安装 FinaSU，修补原厂镜像
+- 安装 YOJSU，修补原厂镜像
   time=替换
 
 - 刷入对应分区并重启
@@ -156,15 +156,15 @@ LKM 不替换 Linux 内核，只把 FinaSU 的 `kernelsu.ko` 放入启动镜像�
 
 :::
 
-::: tip 为什么不能直接用 Magisk 的 Root 刷 FinaSU
+::: tip 为什么不能直接用 Magisk 的 Root 刷 YOJSU
 
-FinaSU 的启动镜像修补会检查 ramdisk 是否已经由 Magisk 修补；检测到后直接拒绝。即使 Magisk 能授权 Root，也不能绕过这个检查。必须使用原厂启动镜像。
+YOJSU 的启动镜像修补会检查 ramdisk 是否已经由 Magisk 修补；检测到后直接拒绝。即使 Magisk 能授权 Root，也不能绕过这个检查。必须使用原厂启动镜像。
 
 :::
 
-## 路径二：Magisk → FinaSU Built-In（进阶）
+## 路径二：Magisk → YOJSU Built-In（进阶）
 
-内置构建把驱动编进 Linux 内核，适合需要内置驱动或自行维护内核的用户。它不是把 FinaSU 模块放进 Magisk 的 ramdisk。
+内置构建把驱动编进 Linux 内核，适合需要内置驱动或自行维护内核的用户。它不是把 YOJSU 模块放进 Magisk 的 ramdisk。
 
 ::: steps
 
@@ -176,9 +176,9 @@ FinaSU 的启动镜像修补会检查 ramdisk 是否已经由 Magisk 修补；�
 
    使用与设备系统版本匹配的内核源码，先移除 Magisk 或其他 Root 方案的启动修改。
 
-3. **接入 FinaSU 并构建**
+3. **接入 YOJSU 并构建**
 
-   按[内核集成](/developer/builtin-integration/)启用 `CONFIG_KSU=y`，并编入与 FinaSU 管理器匹配的证书。
+   按[内核集成](/developer/builtin-integration/)启用 `CONFIG_KSU=y`，并编入与 YOJSU 管理器匹配的证书。
 
 4. **刷入完整内核**
 
@@ -192,7 +192,7 @@ FinaSU 的启动镜像修补会检查 ramdisk 是否已经由 Magisk 修补；�
 
 ::: danger 不要把内置内核和 Magisk 叠在一起
 
-Magisk 的 ramdisk 修改、FinaSU 的内置驱动和其他 Root 方案同时存在时，会争抢启动流程。刷入 FinaSU 内核前先还原原厂 `boot`。
+Magisk 的 ramdisk 修改、YOJSU 的内置驱动和其他 Root 方案同时存在时，会争抢启动流程。刷入 YOJSU 内核前先还原原厂 `boot`。
 
 :::
 
@@ -204,22 +204,22 @@ Magisk 用户通常已经有永久 Root，不需要走越狱。只有在无法�
 
 ## 模块、Zygisk 与数据
 
-::: table Magisk 内容在 FinaSU 下的处理
+::: table Magisk 内容在 YOJSU 下的处理
 
 | 内容 | 是否保留 | 建议 |
 | --- | --- | --- |
 | `/data/adb/modules` | 文件通常保留 | 先停用，再逐个启用兼容模块 |
 | Magisk 模块脚本 | 不保证兼容 | 依赖 `magisk`、`magiskpolicy` 等接口的脚本可能失败 |
 | Zygisk 模块 | 需要 Zygisk 提供者 | 使用内置 [FolkZygisk](/builtin/folkzygisk/) 或其他兼容提供者，只保留一个 |
-| Magisk DenyList / Shamiko | 不能按原方式使用 | 改用 FinaSU 的隐藏与 App Profile 配置 |
-| `/data/adb/magisk` | 不再需要 | 确认 FinaSU 正常后再清理 |
-| Magisk Root 授权 | 不迁移 | 在 FinaSU 中重新授权 |
+| Magisk DenyList / Shamiko | 不能按原方式使用 | 改用 YOJSU 的隐藏与 App Profile 配置 |
+| `/data/adb/magisk` | 不再需要 | 确认 YOJSU 正常后再清理 |
+| Magisk Root 授权 | 不迁移 | 在 YOJSU 中重新授权 |
 
 :::
 
 ::: warning 不要直接复制 Magisk 的状态文件
 
-`magisk.db`、DenyList 配置和 Magisk 的模块数据库不是 FinaSU 的格式。复制它们不会恢复 Root 授权，反而可能造成冲突。只迁移模块文件，并在新管理器中重新配置。
+`magisk.db`、DenyList 配置和 Magisk 的模块数据库不是 YOJSU 的格式。复制它们不会恢复 Root 授权，反而可能造成冲突。只迁移模块文件，并在新管理器中重新配置。
 
 :::
 
@@ -233,7 +233,7 @@ Magisk 用户通常已经有永久 Root，不需要走越狱。只有在无法�
 
 2. **确认管理器身份**
 
-   FinaSU 应能读取版本、授权应用和管理模块。若显示未安装或无法授权，检查签名与 UAPI 是否匹配。
+   YOJSU 应能读取版本、授权应用和管理模块。若显示未安装或无法授权，检查签名与 UAPI 是否匹配。
 
 3. **测试 Root**
 
@@ -259,7 +259,7 @@ Magisk 用户通常已经有永久 Root，不需要走越狱。只有在无法�
 
 - **刷回后 Root 仍然存在**
 
-  检查是否刷错分区或槽位，或设备上还有另一套 Root。不要在两套 Root 共存时继续安装 FinaSU。
+  检查是否刷错分区或槽位，或设备上还有另一套 Root。不要在两套 Root 共存时继续安装 YOJSU。
 
 - **更新后无法开机**
 
@@ -267,13 +267,13 @@ Magisk 用户通常已经有永久 Root，不需要走越狱。只有在无法�
 
 - **模块没有挂载**
 
-  确认模块支持 FinaSU 的挂载方式，并检查 Folk Mount 的提供方。依赖 Magisk 专有接口的模块可能无法使用。
+  确认模块支持 YOJSU 的挂载方式，并检查 Folk Mount 的提供方。依赖 Magisk 专有接口的模块可能无法使用。
 
 - **Zygisk 模块不工作**
 
   确认 FolkZygisk 已启用，或只保留一个兼容的外部 Zygisk 提供者；切换提供者后通常需要重启。
 
-- **FinaSU 显示未安装**
+- **YOJSU 显示未安装**
 
   检查启动镜像是否刷入当前槽位、KMI 是否匹配，以及管理器签名是否被内核信任。
 
@@ -283,16 +283,16 @@ Magisk 用户通常已经有永久 Root，不需要走越狱。只有在无法�
 
 ::: chat title="从 Magisk 切换问答"
 {用户}
-可以保留 Magisk，再安装 FinaSU 吗？
+可以保留 Magisk，再安装 YOJSU 吗？
 
 {.}
 不可以。两套启动链修改和 Root 管理会冲突。切换前要还原 Magisk 修补的启动镜像。
 
 {用户}
-能用 Magisk 给 FinaSU 授权后直接安装吗？
+能用 Magisk 给 YOJSU 授权后直接安装吗？
 
 {.}
-不能用 FinaSU 直接修补 Magisk 已修补的镜像，工具会拒绝。需要先还原原厂 `boot` 或 `init_boot`，再使用 FinaSU 修补。
+不能用 YOJSU 直接修补 Magisk 已修补的镜像，工具会拒绝。需要先还原原厂 `boot` 或 `init_boot`，再使用 YOJSU 修补。
 
 {用户}
 Magisk 模块还能继续用吗？
@@ -304,13 +304,13 @@ Magisk 模块还能继续用吗？
 Zygisk 模块怎么办？
 
 {.}
-使用 FinaSU 内置的 FolkZygisk，或一个兼容的外部 Zygisk 提供者；只能保留一个活动实现。
+使用 YOJSU 内置的 FolkZygisk，或一个兼容的外部 Zygisk 提供者；只能保留一个活动实现。
 
 {用户}
 需要先卸载 Magisk 应用吗？
 
 {.}
-先还原原厂启动镜像并确认 Root 已移除。FinaSU 验证正常后，再卸载 Magisk 应用和清理 `/data/adb/magisk`。
+先还原原厂启动镜像并确认 Root 已移除。YOJSU 验证正常后，再卸载 Magisk 应用和清理 `/data/adb/magisk`。
 
 {用户}
 Magisk 用户需要越狱吗？

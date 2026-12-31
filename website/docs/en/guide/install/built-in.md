@@ -1,6 +1,6 @@
 ---
 title: Built-In
-description: Build the FinaSU driver into the kernel, flash the complete kernel image and verify the result
+description: Build the YOJSU driver into the kernel, flash the complete kernel image and verify the result
 createTime: 2026/10/24 00:00:00
 permalink: /en/guide/install/built-in/
 copyright:
@@ -14,13 +14,13 @@ copyright:
 
 <Badge text="Advanced" type="warning" /> <Badge text="Replaces the kernel" type="danger" />
 
-Built-In compiles the FinaSU driver directly into the Linux kernel instead of placing it in the ramdisk. It suits users who need a built-in driver, SUSFS, or who already maintain a custom kernel. The result is a complete kernel image, which the Manager cannot install for you with "Direct install".
+Built-In compiles the YOJSU driver directly into the Linux kernel instead of placing it in the ramdisk. It suits users who need a built-in driver, SUSFS, or who already maintain a custom kernel. The result is a complete kernel image, which the Manager cannot install for you with "Direct install".
 
 A built-in kernel can be distributed by the kernel author as a complete `boot` image, or packaged as an AnyKernel3 ZIP and flashed on the device.
 
 ::: tip Already Rooted?
 
-If the device is already rooted by Magisk, KernelSU or one of its forks, or by APatch/KernelPatch, do not keep stacking FinaSU inside the kernel. Read the matching switching guide first:
+If the device is already rooted by Magisk, KernelSU or one of its forks, or by APatch/KernelPatch, do not keep stacking YOJSU inside the kernel. Read the matching switching guide first:
 
 - [Switching from Magisk](/en/guide/switch/magisk/)
 - [Switching from KernelSU](/en/guide/switch/kernelsu/)
@@ -32,7 +32,7 @@ If the device is already rooted by Magisk, KernelSU or one of its forks, or by A
 
 ```mermaid
 flowchart LR
-    A["Device kernel source"] --> B["Add FinaSU"]
+    A["Device kernel source"] --> B["Add YOJSU"]
     B --> C["Enable CONFIG_KSU=y"]
     C --> D["Embed the Manager certificate"]
     D --> E["Build the complete kernel image"]
@@ -84,7 +84,7 @@ Use the device kernel maintainer's compiler, DDK or CI environment. Different co
 ::: field Manager certificate
 @type `Required`
 @default `Matches the APK`
-The kernel must embed the certificate size and SHA-256 matching the target FinaSU Manager. When the signature differs, the Manager cannot obtain Manager identity.
+The kernel must embed the certificate size and SHA-256 matching the target YOJSU Manager. When the signature differs, the Manager cannot obtain Manager identity.
 :::
 
 ::: field Bootloop rescue image
@@ -113,7 +113,7 @@ Do not enable two KernelSU drivers in the same kernel.
 
 ::: tip SUSFS
 
-The SUSFS kernel implementation is not in the FinaSU repository. Apply only the SUSFS patch matching the target kernel version and enable `CONFIG_KSU_SUSFS`. The current SUSFS integration usually requires `CONFIG_KSU=y` and may also require `CONFIG_THREAD_INFO_IN_TASK=y`. `CONFIG_KSU_SUSFS` enables only the feature layer; select `CONFIG_KSU_HOOK_SUSFS_INLINE` separately for the ARM64 Built-In-only direct entry path.
+The SUSFS kernel implementation is not in the YOJSU repository. Apply only the SUSFS patch matching the target kernel version and enable `CONFIG_KSU_SUSFS`. The current SUSFS integration usually requires `CONFIG_KSU=y` and may also require `CONFIG_THREAD_INFO_IN_TASK=y`. `CONFIG_KSU_SUSFS` enables only the feature layer; select `CONFIG_KSU_HOOK_SUSFS_INLINE` separately for the ARM64 Built-In-only direct entry path.
 
 :::
 
@@ -123,10 +123,10 @@ Run the integration script at the root of the target kernel source, then build t
 
 ::: code-tabs
 
-@tab Integrate FinaSU
+@tab Integrate YOJSU
 
 ```sh
-./kernel/setup.sh --dir /path/to/FinaSU
+./kernel/setup.sh --dir /path/to/YOJSU
 scripts/config --enable KSU
 scripts/config --enable KPROBES
 scripts/config --enable KALLSYMS_ALL
@@ -171,7 +171,7 @@ make ... KSU_REQUIRE_PREINIT=1
 - Prepare matching kernel source and toolchain
   time=Prepare type=tip
 
-- Clean up old root integration and add FinaSU
+- Clean up old root integration and add YOJSU
   time=Integrate
 
 - Embed the certificate and build the complete kernel
@@ -224,7 +224,7 @@ AnyKernel3 is a general on-device boot image installation format; it is neither 
 
 2. **Replace the contents from the ZIP**
 
-   The scripts in the package replace the kernel, ramdisk or other boot contents with the files the author provides. For Built-In, the ZIP should already contain a kernel with the FinaSU driver built in.
+   The scripts in the package replace the kernel, ramdisk or other boot contents with the files the author provides. For Built-In, the ZIP should already contain a kernel with the YOJSU driver built in.
 
 3. **Repack and write to the partition**
 
@@ -232,13 +232,13 @@ AnyKernel3 is a general on-device boot image installation format; it is neither 
 
 4. **Reboot and verify**
 
-   Reboot after flashing; the home screen should show **Built-In**. If it still shows LKM or not installed, check whether the ZIP really contains a FinaSU kernel rather than an ordinary LKM package.
+   Reboot after flashing; the home screen should show **Built-In**. If it still shows LKM or not installed, check whether the ZIP really contains a YOJSU kernel rather than an ordinary LKM package.
 
 :::
 
-::: warning FinaSU Only Checks the ZIP and Does Not Guarantee Kernel Compatibility
+::: warning YOJSU Only Checks the ZIP and Does Not Guarantee Kernel Compatibility
 
-The FinaSU Manager runs the AnyKernel3 install script with root privileges but only checks the ZIP format and structure. It does not override the slot choice inside the package, and it does not fix the partition or update `ksud` after flashing. A script that exits successfully only means the installer reported no error; it does not prove the device will boot.
+The YOJSU Manager runs the AnyKernel3 install script with root privileges but only checks the ZIP format and structure. It does not override the slot choice inside the package, and it does not fix the partition or update `ksud` after flashing. A script that exits successfully only means the installer reported no error; it does not prove the device will boot.
 
 :::
 
@@ -250,7 +250,7 @@ Scripts in an AnyKernel3 package run with root privileges and may already have w
 
 ## Install a Matching Manager
 
-The built-in driver verifies the Manager signature. Install the FinaSU APK whose certificate matches the one used for the kernel build; when the signature differs, the Manager may not obtain Manager identity or root.
+The built-in driver verifies the Manager signature. Install the YOJSU APK whose certificate matches the one used for the kernel build; when the signature differs, the Manager may not obtain Manager identity or root.
 
 After rebooting, confirm:
 
@@ -267,7 +267,7 @@ A custom-signed build must update the Manager certificate size and SHA-256 when 
 
 ## System OTA
 
-A system OTA replaces the kernel. After an OTA you must rebuild and flash a FinaSU kernel matching the new system; you cannot keep using the old kernel image. On an A/B device that has not rebooted since the OTA, confirm the kernel build for the new system is ready before deciding how to flash.
+A system OTA replaces the kernel. After an OTA you must rebuild and flash a YOJSU kernel matching the new system; you cannot keep using the old kernel image. On an A/B device that has not rebooted since the OTA, confirm the kernel build for the new system is ready before deciding how to flash.
 
 ::: danger A Kernel Version Mismatch Can Prevent Boot
 
@@ -299,7 +299,7 @@ A system OTA usually does not delete `/data/adb`, but old modules can still brea
 
 - **The home screen still shows LKM or not installed**
 
-  Confirm you flashed a complete kernel rather than an `init_boot` patched by LKM; check whether the kernel really contains the FinaSU driver.
+  Confirm you flashed a complete kernel rather than an `init_boot` patched by LKM; check whether the kernel really contains the YOJSU driver.
 
 - **The Manager opens but cannot authorize**
 
@@ -307,7 +307,7 @@ A system OTA usually does not delete `/data/adb`, but old modules can still brea
 
 - **It asks to update the Manager or the kernel**
 
-  This is a UAPI mismatch. Install a matching Manager version, or rebuild the matching kernel; see [Updating FinaSU](/en/guide/update/).
+  This is a UAPI mismatch. Install a matching Manager version, or rebuild the matching kernel; see [Updating YOJSU](/en/guide/update/).
 
 - **Missing preinit or UAPI headers**
 
@@ -315,15 +315,15 @@ A system OTA usually does not delete `/data/adb`, but old modules can still brea
 
 - **Modules do not mount**
 
-  Check whether the module supports FinaSU's mounting method and whether the kernel configuration meets the module's requirements.
+  Check whether the module supports YOJSU's mounting method and whether the kernel configuration meets the module's requirements.
 
 - **The device will not boot after flashing AnyKernel3**
 
-  The ZIP may not support the current device or kernel version, or it may not contain a FinaSU built-in kernel. Restore the stock `boot` and do not keep stacking other unknown packages.
+  The ZIP may not support the current device or kernel version, or it may not contain a YOJSU built-in kernel. Restore the stock `boot` and do not keep stacking other unknown packages.
 
 - **The device will not boot after an OTA**
 
-  Do not keep using the old kernel. Restore the stock `boot` and rebuild a FinaSU kernel matching the new system.
+  Do not keep using the old kernel. Restore the stock `boot` and rebuild a YOJSU kernel matching the new system.
 
 - **SUSFS status or hook type is abnormal**
 
@@ -362,7 +362,7 @@ They must match. The kernel verifies the Manager certificate; when they differ, 
 Do I need to rebuild after an OTA?
 
 {.}
-Usually yes. An OTA replaces the kernel, so you need to rebuild and flash a FinaSU kernel matching the new system.
+Usually yes. An OTA replaces the kernel, so you need to rebuild and flash a YOJSU kernel matching the new system.
 
 {User}
 Is AnyKernel3 an LKM?
@@ -374,7 +374,7 @@ No. AnyKernel3 is only a packaging format for flashing boot images on the device
 What if I already have Magisk/KernelSU/APatch?
 
 {.}
-Read the matching switching guide, remove the old kernel patches and then build FinaSU; do not stack them directly.
+Read the matching switching guide, remove the old kernel patches and then build YOJSU; do not stack them directly.
 :::
 
 ## Related Pages
@@ -383,7 +383,7 @@ Read the matching switching guide, remove the old kernel patches and then build 
 - [LKM installation](/en/guide/install/lkm/)
 - [Jailbreak mode installation](/en/guide/install/jailbreak/)
 - [Kernel Integration](/en/developer/builtin-integration/)
-- [Updating FinaSU](/en/guide/update/)
+- [Updating YOJSU](/en/guide/update/)
 - [Switching from Magisk](/en/guide/switch/magisk/)
 - [Switching from KernelSU](/en/guide/switch/kernelsu/)
 - [Switching from APatch](/en/guide/switch/apatch/)

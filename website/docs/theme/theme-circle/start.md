@@ -38,7 +38,7 @@ flowchart TD
 | 状态卡 | 运行中、未安装或不支持；版本与运行模式 |
 | 计数 | 超级用户数量、已启用模块数量 |
 | 系统信息 | 管理器、内核、完整版本、钩子类型、设备、SELinux、Seccomp 与可选能力 |
-| 底部 | 了解 FinaSU、传统支持、自定义或隐藏 |
+| 底部 | 了解 YOJSU、传统支持、自定义或隐藏 |
 
 ::::
 
@@ -56,7 +56,7 @@ flowchart TD
 
 ::::: field-group
 
-:::: field FinaSU
+:::: field YOJSU
 @type `circle`
 在“设置 → 外观 → 布局 → 首页布局”中选择 CircleUI。
 ::::

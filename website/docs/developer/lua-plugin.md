@@ -57,7 +57,7 @@ hello-plugin.zip
 local function greeting()
   local name = get_config("name")
   if name == "" then
-    name = "FinaSU"
+    name = "YOJSU"
   end
   return "Hello, " .. name .. "!\n"
 end
@@ -110,9 +110,9 @@ hello-plugin/
 宿主的锁、暂存和放行记录位于：
 
 ```text
-/data/adb/ksu/plugin_locks/finasu/
-/data/adb/ksu/plugin_stage/finasu/
-/data/adb/ksu/plugin_state/finasu/
+/data/adb/ksu/plugin_locks/yojsu/
+/data/adb/ksu/plugin_stage/yojsu/
+/data/adb/ksu/plugin_state/yojsu/
 ```
 
 这些路径由宿主管理，插件不应读取、篡改或依赖其内部文件名。
@@ -130,7 +130,7 @@ hello-plugin/
 | `description` | string | 否 | 主要说明 |
 | `descriptions` | object | 否 | 按语言代码保存说明；管理器按系统语言（`zh-CN`、`zh_CN`、`zh` 依次匹配）优先显示，未命中时回退到 `description` |
 | `license` | string | 否 | 许可证文本 |
-| `min_version` | number | 否 | 要求的最低 FinaSU host versionCode |
+| `min_version` | number | 否 | 要求的最低 YOJSU host versionCode |
 | `depends` | string[] | 否 | 依赖的插件 ID |
 | `entry` | string | 否 | 入口文件名，默认 `main.lua` |
 | `config` | object[] | 否 | 配置控件声明 |
@@ -283,7 +283,7 @@ end
 
 插件被安装或启用时，宿主记录当前包内容指纹。自动启动阶段只运行指纹匹配的插件：
 
-- 从未在 FinaSU 中安装或启用的插件不会被自动运行。
+- 从未在 YOJSU 中安装或启用的插件不会被自动运行。
 - 插件代码文件被外部修改后，指纹失效，自动阶段拒绝运行。
 - 重新安装或重新启用会登记当前包指纹。
 - `config.json`、日志和 `disable` 属于运行状态，不参与指纹。
@@ -398,17 +398,17 @@ ksud plugin config --id hello_plugin delete mode
 
 ## 与 FolkPatch 的兼容边界
 
-插件目录、`plugin.json`、Lua 回调表和部分 CLI 形状与 FolkPatch 生态相近，因此简单插件通常可以迁移。但 FinaSU 的实现不是 FolkPatch API 的完整副本：
+插件目录、`plugin.json`、Lua 回调表和部分 CLI 形状与 FolkPatch 生态相近，因此简单插件通常可以迁移。但 YOJSU 的实现不是 FolkPatch API 的完整副本：
 
 :::: table 不要照搬的接口
 
-| 接口 | FinaSU 状态 |
+| 接口 | YOJSU 状态 |
 | --- | --- |
 | `save_text` / `read_text` | 不提供；使用 `write_file` / `read_file` |
 | `getConfig` / `setConfig` | 不提供；使用 `get_config` / `set_config` |
 | `install_module` | 不提供 |
 | `modules` 全局表 | 不提供 |
-| Lua 5.4 专属行为 | 不作为兼容保证；FinaSU 使用 Lua 5.5 |
+| Lua 5.4 专属行为 | 不作为兼容保证；YOJSU 使用 Lua 5.5 |
 | 原生 `io` / `os` | 不作为稳定契约；使用本文 API |
 
 ::::
@@ -468,7 +468,7 @@ ksud plugin config --id hello_plugin delete mode
 插件能在 `io.open` 和 `write_file` 之间任选吗？
 
 {.}
-不要依赖原生 `io`。使用 `write_file` / `read_file`，它们有明确的大小和错误语义，也是 FinaSU 的兼容接口。
+不要依赖原生 `io`。使用 `write_file` / `read_file`，它们有明确的大小和错误语义，也是 YOJSU 的兼容接口。
 ::::
 
 ## 相关页面

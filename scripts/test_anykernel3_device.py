@@ -19,11 +19,11 @@ def main():
         return subprocess.run(["adb", "-s", args.serial, *command],
                               text=True, capture_output=True, timeout=60)
 
-    package = adb("shell", "pm", "path", "me.yuki.fina")
+    package = adb("shell", "pm", "path", "yojyu.ovo")
     package.check_returncode()
     base = package.stdout.strip().splitlines()[0].removeprefix("package:")
     daemon = str(Path(base).parent / "lib/arm64/libksud.so")
-    remote = "/data/local/tmp/finasu-anykernel-safe-test.zip"
+    remote = "/data/local/tmp/yojsu-anykernel-safe-test.zip"
     # Only creates files inside POSTINSTALL. No block devices, mounts, boot
     # images, property changes, reboot commands or downloaded code.
     script = '''#!/system/bin/sh

@@ -55,7 +55,7 @@ class WebDavBackupStorage(
     }
 
     override suspend fun open(relativePath: String): Result<BackupContent> = backupResult {
-        val target = File.createTempFile("finasu-restore-", ".tmp")
+        val target = File.createTempFile("yojsu-restore-", ".tmp")
         try {
             val response = transport.getToFile(resolve(relativePath), target)
             if (!response.isSuccessful) {

@@ -60,7 +60,7 @@ fun BootSlotSourceCoui(
         item(key = "provenance") {
             val provenance = listOfNotNull(
                 stringResource(R.string.boot_slot_source_hint),
-                facts?.readAt?.let { "${facts.parser ?: "finasu-boot-facts"} · $it" },
+                facts?.readAt?.let { "${facts.parser ?: "yojsu-boot-facts"} · $it" },
             ).joinToString("\n")
             SegmentedListItem(
                 headlineContent = { Text(stringResource(R.string.boot_slot_original)) },

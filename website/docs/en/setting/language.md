@@ -1,6 +1,6 @@
 ---
 title: Language
-description: Languages supported by the FinaSU Manager and how to switch instantly
+description: Languages supported by the YOJSU Manager and how to switch instantly
 createTime: 2026/10/24 00:00:00
 permalink: /en/setting/language/
 copyright:
@@ -14,7 +14,7 @@ copyright:
 
 <Badge text="20 options" type="tip" /> <Badge text="Instant switching" type="warning" />
 
-"App language" selects the language used by the FinaSU Manager interface. Switching is a hot update: after you choose a language, the current interface is rebuilt and the language resources load immediately. You do not need to exit the Manager, let alone reboot the device.
+"App language" selects the language used by the YOJSU Manager interface. Switching is a hot update: after you choose a language, the current interface is rebuilt and the language resources load immediately. You do not need to exit the Manager, let alone reboot the device.
 
 ::: info Changes the Manager interface only
 

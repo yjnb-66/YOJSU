@@ -1,8 +1,8 @@
 {
-  "name": "finasu-docs",
+  "name": "yojsu-docs",
   "type": "module",
   "version": "1.0.0",
-  "description": "FinaSU documentation",
+  "description": "YOJSU documentation",
   "packageManager": "pnpm@12.15.0",
   "author": "LyraVoid",
   "license": "MIT",

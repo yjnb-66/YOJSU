@@ -1,7 +1,7 @@
 ---
 title: 背景音乐
 icon: material-symbols:headphones
-description: FinaSU 管理器背景音乐的启用、播放生命周期、音量、循环与主题打包
+description: YOJSU 管理器背景音乐的启用、播放生命周期、音量、循环与主题打包
 createTime: 2026/10/24 00:00:00
 permalink: /theme/global/music/
 copyright:
@@ -15,7 +15,7 @@ copyright:
 
 <Badge text="仅管理器前台播放" type="tip" /> <Badge text="使用实际文件名" type="warning" /> <Badge text="不属于系统媒体控制" type="info" />
 
-背景音乐由 FinaSU 管理器的 `MediaPlayer` 播放，只在应用处于前台时继续。离开应用后停止播放，返回应用时按“手动播放”或“自动播放”状态恢复。
+背景音乐由 YOJSU 管理器的 `MediaPlayer` 播放，只在应用处于前台时继续。离开应用后停止播放，返回应用时按“手动播放”或“自动播放”状态恢复。
 
 ## 设置项
 

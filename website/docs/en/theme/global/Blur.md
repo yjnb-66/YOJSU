@@ -1,7 +1,7 @@
 ---
 title: Background Blur
 icon: material-symbols:blur-on
-description: The UI, import and runtime range of FinaSU wallpaper blur, and how it differs from video backgrounds
+description: The UI, import and runtime range of YOJSU wallpaper blur, and how it differs from video backgrounds
 createTime: 2026/10/24 00:00:00
 permalink: /en/theme/global/blur/
 copyright:

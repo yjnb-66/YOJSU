@@ -1,7 +1,7 @@
 ---
 title: Video Background
 icon: material-symbols:movie
-description: FinaSU video background formats, crop and loop, volume, foreground lifecycle and theme resources
+description: YOJSU video background formats, crop and loop, volume, foreground lifecycle and theme resources
 createTime: 2026/10/24 00:00:00
 permalink: /en/theme/global/video/
 copyright:

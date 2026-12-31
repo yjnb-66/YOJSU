@@ -15,17 +15,17 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, Command as Process, Stdio};
 use std::time::{Duration, Instant};
 
-pub const MODULE_ID: &str = "finasu-sui";
+pub const MODULE_ID: &str = "yojsu-sui";
 const MODULES: &str = "/data/adb/modules";
-const MODULE_DIR: &str = "/data/adb/modules/finasu-sui";
+const MODULE_DIR: &str = "/data/adb/modules/yojsu-sui";
 const STATE_DIR: &str = "/data/adb/ksu/sui";
 const STATE: &str = "/data/adb/ksu/sui/state.json";
 const BOOT_MARKER: &str = "/data/adb/ksu/sui/boot";
 const DAEMON_LOG: &str = "/data/adb/ksu/sui/daemon.log";
 const WATCHDOG_LOCK: &str = "/data/adb/ksu/sui/watchdog.lock";
 const MANAGER_IDENTITY: &str = "/data/adb/ksu/sui/manager.json";
-/// Only the FinaSU manager may manage Sui; the signed package is the one the kernel trusts.
-const MANAGER_PACKAGES: [&str; 2] = ["me.yuki.fina", "me.yuki.fina.pr"];
+/// Only the YOJSU manager may manage Sui; the signed package is the one the kernel trusts.
+const MANAGER_PACKAGES: [&str; 2] = ["yojyu.ovo", "yojyu.ovo.pr"];
 const DAEMON_READY_TIMEOUT: Duration = Duration::from_secs(120);
 /// The zygote may only map and execute libraries labelled this way, and the injected processes
 /// have to read the dex and metadata below the module directory.
@@ -52,7 +52,7 @@ pub enum Command {
     Disable,
     /// Reinstall the payload from the embedded assets
     Repair,
-    /// Record the FinaSU manager identity that Sui may trust for management
+    /// Record the YOJSU manager identity that Sui may trust for management
     RegisterManager,
     /// Keep the Sui daemons alive while Sui stays enabled
     Watchdog,
@@ -245,9 +245,9 @@ fn adb_data_type() -> String {
 
 fn module_prop(manifest: &Manifest) -> String {
     format!(
-        "id={MODULE_ID}\nname=Sui (FinaSU)\nversion=v{}\nversionCode={}\n\
-         author=Sui Contributors, FinaSU\n\
-         description=Sui built into FinaSU: Shizuku API for apps that support it. \
+        "id={MODULE_ID}\nname=Sui (YOJSU)\nversion=v{}\nversionCode={}\n\
+         author=Sui Contributors, YOJSU\n\
+         description=Sui built into YOJSU: Shizuku API for apps that support it. \
          Requires a working Zygisk provider.\n",
         manifest.version, manifest.version_code
     )
@@ -314,8 +314,8 @@ fn publish(payload: &Payload, disabled: bool) -> Result<()> {
     fs::create_dir_all(MODULES)?;
     let pid = std::process::id();
     let target = PathBuf::from(MODULE_DIR);
-    let incoming = Path::new(MODULES).join(format!(".finasu-sui.new.{pid}"));
-    let outgoing = Path::new(MODULES).join(format!(".finasu-sui.old.{pid}"));
+    let incoming = Path::new(MODULES).join(format!(".yojsu-sui.new.{pid}"));
+    let outgoing = Path::new(MODULES).join(format!(".yojsu-sui.old.{pid}"));
     if incoming.exists() {
         fs::remove_dir_all(&incoming)?;
     }
@@ -738,7 +738,7 @@ fn uninstall(purge: bool) -> Result<()> {
             }
         }
         let removed =
-            Path::new(MODULES).join(format!(".finasu-sui.removed.{}", std::process::id()));
+            Path::new(MODULES).join(format!(".yojsu-sui.removed.{}", std::process::id()));
         fs::rename(module, &removed).context("Detach the Sui module directory")?;
         fs::remove_dir_all(&removed)?;
     }
@@ -785,7 +785,7 @@ fn manager_package() -> Result<&'static str> {
             return Ok(package);
         }
     }
-    bail!("No FinaSU manager package is installed")
+    bail!("No YOJSU manager package is installed")
 }
 
 fn manager_uid(package: &str) -> Result<u32> {

@@ -305,6 +305,14 @@ pub fn on_services() {
         warn!("FolkZygisk health check failed: {e:#}");
     }
     run_stage("service", ScriptWait::NoWait);
+    // The manager's built-in hook environment lives outside the module tree. Run its service
+    // script (AOT reset, built-in Zygisk enable, auto-detect helper) like a module service.
+    let hookenv_service = std::path::Path::new("/data/adb/ksu/hookenv/service.sh");
+    if hookenv_service.is_file()
+        && let Err(e) = crate::module::exec_script(hookenv_service, crate::module::ScriptWait::NoWait)
+    {
+        warn!("Hook environment service failed: {e:#}");
+    }
     if let Err(e) = crate::sui::services() {
         warn!("Sui health check failed: {e:#}");
     }

@@ -97,6 +97,7 @@ object HookEnvManager {
                 set -e
                 rm -rf $hook
                 mkdir -p $hook/zygisk $hook/webroot
+                chmod 755 $hook $hook/zygisk $hook/webroot
                 cp -f $from/*.sh $hook/
                 cp -f $from/module.prop $hook/module.prop
                 cp -f $from/webroot/*.sh $hook/webroot/
@@ -114,7 +115,12 @@ object HookEnvManager {
             """.trimIndent()
             val lines = runRoot(script)
             check(lines.any { it.trim() == "HOOK_DEPLOYED" }) { "hook environment deploy failed" }
-            val enable = execKsudResult("zygisk enable")
+            var enable = execKsudResult("zygisk enable")
+            if (!enable.isSuccess) {
+                // The engine may not be installed yet on a fresh manager setup.
+                execKsudResult("zygisk install-engine")
+                enable = execKsudResult("zygisk enable")
+            }
             if (!enable.isSuccess) {
                 error(
                     enable.err.joinToString("\n")

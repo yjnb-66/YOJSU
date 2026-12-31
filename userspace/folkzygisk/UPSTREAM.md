@@ -58,6 +58,13 @@ instructions. YOJSU modifications below date from 2026-10-11, last updated
 - Readiness is published only after init tracing and both event listeners are
   registered. ksud must still provide runtime directory ownership/labeling,
   single-monitor locking, bounded readiness waiting and liveness validation.
+- Added a built-in hook environment payload for the manager's 防查 feature. zygiskd
+  loads `/data/adb/ksu/hookenv/zygisk/<abi>.so` when present and treats it as the module
+  `../ksu/hookenv`; the relative id keeps the existing `/data/adb/modules/%s` path builders
+  (module.prop lookup in the loader, library path and module dir) resolving to the
+  manager-owned directory, so no installed KernelSU module is required. The engine still
+  honors a `disable` marker in that directory.
+
 
 The ksud startup guard is now wired to post-fs-data with a two-second readiness
 budget, current-boot attempt journal and a three-failed-boot latch. Safe mode
@@ -71,13 +78,6 @@ enable feature. Changes affect the next boot, never restart zygote automatically
 Startup clears stale runtime artifacts while preserving and checking the monitor
 lock inode, detaches the child session and cgroup before exec, and applies the
 built-in SELinux policy. Socket binding removes the stale socket under that lock.
-
-- Added a built-in hook environment payload for the manager's 防查 feature. zygiskd
-  loads `/data/adb/ksu/hookenv/zygisk/<abi>.so` when present and treats it as the module
-  `../ksu/hookenv`; the relative id keeps the existing `/data/adb/modules/%s` path builders
-  (module.prop lookup in the loader, library path and module dir) resolving to the
-  manager-owned directory, so no installed KernelSU module is required. The engine still
-  honors a `disable` marker in that directory.
 
 ## Native build
 

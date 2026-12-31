@@ -18,9 +18,9 @@ import me.weishu.kernelsu.data.themestore.ThemeStoreMode
 
 @Immutable
 data class SettingsUiState(
-    val checkUpdate: Boolean = true,
-    val checkPatchUpdate: Boolean = true,
-    val checkModuleUpdate: Boolean = true,
+    val checkUpdate: Boolean = false,
+    val checkPatchUpdate: Boolean = false,
+    val checkModuleUpdate: Boolean = false,
     val githubMirror: Boolean = false,
     val autoSafeMode: Boolean? = null,
     val autoSafeModeBusy: Boolean = true,

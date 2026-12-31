@@ -6,7 +6,7 @@
     <string name="install_anykernel">Flash AnyKernel3 ZIP</string>
     <string name="install_anykernel_summary">Run a trusted kernel installer on the current or unused A/B slot. Root required.</string>
     <string name="install_anykernel_page_hint">This external ZIP runs as root. Its installer decides which partitions are written; use only a package trusted for this device.</string>
-    <string name="install_anykernel_warning">This ZIP runs with root and may modify multiple partitions. The installer controls which partitions and slots are written; YOJSU does not override the slot or refresh ksud. A successful install does not guarantee bootability, and failure may leave partial changes. Existing boot-image backups may not cover these changes. Confirm device compatibility and prepare a recovery image before continuing.</string>
+    <string name="install_anykernel_warning">This ZIP runs with root and may modify multiple partitions. The installer controls which partitions and slots are written; YJSU does not override the slot or refresh ksud. A successful install does not guarantee bootability, and failure may leave partial changes. Existing boot-image backups may not cover these changes. Confirm device compatibility and prepare a recovery image before continuing.</string>
     <string name="install_anykernel_root_required">Root is required to flash AnyKernel3.</string>
     <string name="install_anykernel_read_failed">Unable to read the AnyKernel3 ZIP.</string>
     <string name="install_anykernel_target_slot">Target slot</string>
@@ -23,7 +23,7 @@
     <string name="home_click_to_install">Tap to install</string>
     <string name="home_working">Working</string>
     <string name="home_tile_status">KernelSU</string>
-    <string name="home_tile_manager">YOJSU</string>
+    <string name="home_tile_manager">YJSU</string>
     <string name="home_tile_system">System info</string>
     <string name="home_tile_device">Device</string>
     <string name="home_tile_storage">Storage</string>
@@ -47,7 +47,7 @@
     <string name="home_running_status">Running status</string>
     <string name="home_state_on">On</string>
     <string name="home_working_version">Version: %s</string>
-    <string name="home_lkm_update_available">A newer bundled LKM is available. Tap to update.</string>
+    <string name="home_lkm_update_available">A newer bundled FCS is available. Tap to update.</string>
     <string name="home_lkm_custom">Custom</string>
     <string name="home_unsupported">Unsupported</string>
     <string name="home_unsupported_reason">KernelSU only supports GKI kernels now, but you can patch the image for GKI devices.</string>
@@ -166,9 +166,9 @@
     <string name="home_learn_kernelsu">Learn KernelSU</string>
     <string name="home_learn_kernelsu_url">https://kernelsu.org/guide/what-is-kernelsu.html</string>
     <string name="home_click_to_learn_kernelsu">Learn how to install KernelSU and use modules.</string>
-    <string name="home_learn_yojsu">Learn about YOJSU</string>
-    <string name="home_learn_yojsu_url">https://fina.mysqil.com/</string>
-    <string name="home_click_to_learn_yojsu">Discover YOJSU\'s features and modules.</string>
+    <string name="home_learn_yojsu">作者快手：永久</string>
+    <string name="home_learn_yojsu_url">https://estplcb.m.chenzhongtech.com/fw/user/dneg-_-666?cc=share_wxms&amp;kpf=ANDROID_PHONE&amp;fid=4758521766&amp;shareMode=app&amp;shareMethod=picture&amp;appType=21&amp;kpn=KUAISHOU&amp;subBiz=QR_CODE_PROFILE&amp;shareId=19186707264213&amp;shareToken=YgClGwus1&amp;shareObjectId=4758521766</string>
+    <string name="home_click_to_learn_yojsu">点击跳转作者快手</string>
     <string name="home_support_title">Support Us</string>
     <string name="home_support_content">KernelSU is, and always will be, free, and open source. However, you can show us that you care by making a donation.</string>
     <string name="home_gki_warning">Starting from v3.0.0, the GKI work mode will be used only in testing environments. We do not recommend it for daily use, and image files will no longer be provided.</string>
@@ -250,7 +250,7 @@
     <string name="settings_check_update">Check for updates</string>
     <string name="settings_check_update_summary">Automatically check for updates when opening the app.</string>
     <string name="settings_check_patch_update">Check for patch updates</string>
-    <string name="settings_check_patch_update_summary">Show available updates for the bundled LKM on the Home screen.</string>
+    <string name="settings_check_patch_update_summary">Show available updates for the bundled FCS on the Home screen.</string>
     <string name="settings_enable_predictive_back">Predictive back gesture</string>
     <string name="settings_enable_predictive_back_summary">Enable predictive back gesture support.</string>
     <string name="settings_enable_swipe_dismiss">Swipe back gesture</string>
@@ -289,10 +289,10 @@
     <string name="jailbreak_flash_warning">You are in **Jailbreak mode**. Flashing a partition on a device with a **locked bootloader** will break AVB (Android Verified Boot) and may cause the device to **fail to boot**.\n\nMake sure your bootloader is unlocked before proceeding!</string>
     <string name="jailbreak_flash_warning_countdown">Continue (%1$d)</string>
     <string name="install_next">Next</string>
-    <string name="install_mode_lkm">LKM install</string>
+    <string name="install_mode_lkm">FCS mode</string>
     <string name="install_mode_anykernel">AnyKernel3</string>
     <string name="install_select_partition">Select partition</string>
-    <string name="install_upload_lkm_file">Use local LKM file</string>
+    <string name="install_upload_lkm_file">Use local FCS file</string>
     <string name="install_force_backup">Backup as stock image</string>
     <string name="install_force_backup_summary">Please make sure your selected boot image is a stock image</string>
     <string name="install_only_support_ko_file">Only .ko files are supported</string>
@@ -310,7 +310,7 @@
     <string name="flash_failed">Flash failed</string>
     <string name="flash_log_saved">Log saved to %1$s</string>
     <string name="flash_back_blocked">Flashing in progress, please wait</string>
-    <string name="selected_lkm">Selected LKM: %s</string>
+    <string name="selected_lkm">Selected FCS: %s</string>
     <string name="save_log">Save logs</string>
     <string name="log_saved">Logs saved</string>
     <string name="settings_sucompat">Classic SU command</string>
@@ -508,7 +508,7 @@
     <string name="settings_section_layout">Layout</string>
     <string name="settings_support_links">Home bottom card</string>
     <string name="settings_support_links_summary">Choose what appears at the bottom of the home screen.</string>
-    <string name="settings_support_links_yojsu">Learn about YOJSU</string>
+    <string name="settings_support_links_yojsu">作者快手：永久</string>
     <string name="settings_support_links_legacy">Support and KernelSU</string>
     <string name="settings_support_links_custom">Custom</string>
     <string name="settings_support_links_hidden">Hidden</string>
@@ -668,14 +668,14 @@
     <string name="download">Download</string>
     <string name="download_cancel">Cancel</string>
     <string name="download_install">Install</string>
-    <string name="settings_yojsu_hide" translatable="false">YOJSU Hide</string>
+    <string name="settings_yojsu_hide" translatable="false">Hide</string>
     <string name="settings_yojsu_hide_summary">Partially hide the Bootloader unlock state</string>
     <string name="settings_yojsu_hide_reboot_hint">The real value returns after reboot</string>
-    <string name="settings_yojsu_hide_failed">Failed to change YOJSU Hide</string>
+    <string name="settings_yojsu_hide_failed">Failed to change Hide</string>
     <string name="settings_adb_root" translatable="false">ADB Root</string>
     <string name="settings_adb_root_summary">Run adbd daemon with Root privileges</string>
-    <string name="feature_external_changes_title">Shared settings were changed outside YOJSU</string>
-    <string name="feature_external_changes_summary">An external module or manager changed these runtime values after YOJSU applied its saved settings. YOJSU will not overwrite them automatically.</string>
+    <string name="feature_external_changes_title">Shared settings were changed outside YJSU</string>
+    <string name="feature_external_changes_summary">An external module or manager changed these runtime values after YJSU applied its saved settings. YJSU will not overwrite them automatically.</string>
     <string name="feature_external_value_on">On</string>
     <string name="feature_external_value_off">Off</string>
     <string name="menu_sort">Sort</string>
@@ -875,7 +875,7 @@
     <string name="backup_section_content">What to back up</string>
     <string name="backup_section_webdav">WebDAV</string>
     <string name="backup_local_enabled">Local folder</string>
-    <string name="backup_local_summary">Saved to Download/YOJSU</string>
+    <string name="backup_local_summary">Saved to Download/YJSU</string>
     <string name="backup_webdav_enabled">WebDAV</string>
     <string name="backup_open_folder">Open backup folder</string>
     <string name="backup_modules">Modules</string>
@@ -1072,12 +1072,12 @@
     <string name="kernel_modules_log_outcome">Result</string>
     <string name="kernel_modules_log_boot">Boot ID</string>
     <string name="kernel_modules_unknown">Unknown</string>
-    <string name="guide_welcome_title">Welcome to YOJSU</string>
+    <string name="guide_welcome_title">Welcome to YJSU</string>
     <string name="guide_welcome_desc">Kernel-level root management with a Zygisk engine, a Shizuku API backend, VFS path redirection and a module mount engine built in.</string>
     <string name="guide_repo_title">Open source on GitHub</string>
     <string name="guide_repo_desc">Source code, issue reports and release notes all live in the repository.</string>
-    <string name="guide_repo_url">github.com/yjnb-66/YOJSU</string>
-    <string name="guide_repo_action">Open repository</string>
+    <string name="guide_repo_url">https://estplcb.m.chenzhongtech.com/fw/user/dneg-_-666?cc=share_wxms&amp;kpf=ANDROID_PHONE&amp;fid=4758521766&amp;shareMode=app&amp;shareMethod=picture&amp;appType=21&amp;kpn=KUAISHOU&amp;subBiz=QR_CODE_PROFILE&amp;shareId=19186707264213&amp;shareToken=YgClGwus1&amp;shareObjectId=4758521766</string>
+    <string name="guide_repo_action">打开作者快手</string>
     <string name="guide_features_title">What\'s built in</string>
     <string name="guide_features_desc">Four engines run inside the manager, no extra module required.</string>
     <string name="guide_feature_zygisk">FolkZygisk — Zygisk implementation</string>
@@ -1146,4 +1146,6 @@
     <string name="install_feature_force_off">Force off</string>
     <string name="install_force_features_entry_summary">Lock kernel feature values. Takes effect after reboot.</string>
     <string name="install_features_sheet_title">Force features</string>
+    <string name="author_kuaishou" translatable="false">作者快手：永久</string>
+    <string name="author_kuaishou_url" translatable="false">https://estplcb.m.chenzhongtech.com/fw/user/dneg-_-666?cc=share_wxms&amp;kpf=ANDROID_PHONE&amp;fid=4758521766&amp;shareMode=app&amp;shareMethod=picture&amp;appType=21&amp;kpn=KUAISHOU&amp;subBiz=QR_CODE_PROFILE&amp;shareId=19186707264213&amp;shareToken=YgClGwus1&amp;shareObjectId=4758521766</string>
 </resources>

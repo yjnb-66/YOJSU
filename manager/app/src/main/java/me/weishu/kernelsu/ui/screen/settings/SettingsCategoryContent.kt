@@ -112,33 +112,6 @@ fun GeneralCategoryContent(uiState: SettingsUiState, actions: SettingsScreenActi
             content = listOf(
                 {
                     SettingsSwitch(
-                        icon = Icons.Filled.SystemUpdate,
-                        title = stringResource(id = R.string.settings_check_update),
-                        summary = stringResource(id = R.string.settings_check_update_summary),
-                        checked = uiState.checkUpdate,
-                        onCheckedChange = actions.onSetCheckUpdate
-                    )
-                },
-                {
-                    SettingsSwitch(
-                        icon = Icons.Filled.SystemUpdateAlt,
-                        title = stringResource(R.string.settings_check_patch_update),
-                        summary = stringResource(R.string.settings_check_patch_update_summary),
-                        checked = uiState.checkPatchUpdate,
-                        onCheckedChange = actions.onSetCheckPatchUpdate,
-                    )
-                },
-                {
-                    SettingsSwitch(
-                        icon = Icons.Filled.SystemUpdateAlt,
-                        title = stringResource(id = R.string.settings_module_check_update),
-                        summary = stringResource(id = R.string.settings_check_update_summary),
-                        checked = uiState.checkModuleUpdate,
-                        onCheckedChange = actions.onSetCheckModuleUpdate
-                    )
-                },
-                {
-                    SettingsSwitch(
                         icon = Icons.Filled.Speed,
                         title = stringResource(id = R.string.settings_github_mirror),
                         summary = stringResource(id = R.string.settings_github_mirror_summary),

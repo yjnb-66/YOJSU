@@ -264,14 +264,6 @@ private fun LkmInstallContent(
                 onClick = actions.onShowForceFeatures,
             )
         }
-        item(visible = uiState.advancedOptionsShown && uiState.canForceBackup) {
-            SegmentedSwitchItem(
-                title = stringResource(R.string.install_force_backup),
-                summary = stringResource(R.string.install_force_backup_summary),
-                checked = uiState.forceBackup,
-                onCheckedChange = actions.onSelectForceBackup,
-            )
-        }
         item(visible = uiState.advancedOptionsShown) {
             SegmentedSwitchItem(
                 title = stringResource(R.string.allow_shell),

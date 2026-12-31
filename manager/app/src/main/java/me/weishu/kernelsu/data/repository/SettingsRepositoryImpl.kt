@@ -90,16 +90,16 @@ class SettingsRepositoryImpl : SettingsRepository {
     }
 
     override var checkUpdate: Boolean
-        get() = prefs.getBoolean("check_update", true)
-        set(value) = prefs.edit { putBoolean("check_update", value) }
+        get() = false
+        set(value) { }
 
     override var checkPatchUpdate: Boolean
-        get() = prefs.getBoolean(KEY_CHECK_PATCH_UPDATE, true)
-        set(value) = prefs.edit { putBoolean(KEY_CHECK_PATCH_UPDATE, value) }
+        get() = false
+        set(value) { }
 
     override var checkModuleUpdate: Boolean
-        get() = prefs.getBoolean("module_check_update", true)
-        set(value) = prefs.edit { putBoolean("module_check_update", value) }
+        get() = false
+        set(value) { }
 
     override var githubMirror: Boolean
         get() = prefs.getBoolean("github_mirror", false)

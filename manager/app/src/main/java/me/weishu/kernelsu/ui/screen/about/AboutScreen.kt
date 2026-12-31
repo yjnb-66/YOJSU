@@ -14,16 +14,13 @@ import me.weishu.kernelsu.ui.navigation3.LocalNavigator
 fun AboutScreen(onShowGuide: () -> Unit) {
     val navigator = LocalNavigator.current
     val uriHandler = LocalUriHandler.current
-    val htmlString = stringResource(
-        id = R.string.about_source_code,
-        "<b><a href=\"https://github.com/yjnb-66/YOJSU\">GitHub</a></b>",
-        "<b><a href=\"https://t.me/YOJSU\">Telegram</a></b>"
-    )
+    val authorLabel = stringResource(R.string.author_kuaishou)
+    val authorUrl = stringResource(R.string.author_kuaishou_url)
     val state = AboutUiState(
         title = stringResource(R.string.about),
         appName = stringResource(R.string.app_name),
         versionName = BuildConfig.VERSION_NAME,
-        links = extractLinks(htmlString),
+        links = listOf(LinkInfo(authorLabel, authorUrl)),
     )
     val actions = AboutScreenActions(
         onBack = dropUnlessResumed { navigator.pop() },

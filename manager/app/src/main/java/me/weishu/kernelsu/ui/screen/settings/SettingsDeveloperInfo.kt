@@ -53,9 +53,9 @@ import me.weishu.kernelsu.ui.component.coui.rememberCouiTextStyle
 import me.weishu.kernelsu.ui.component.material.FolkFilledTonalButton
 import me.weishu.kernelsu.wallpaper.LocalFolkWallpaperTokens
 
-private const val DEVELOPER_GITHUB_URL = "https://github.com/yjnb-66/YOJSU"
-private const val DEVELOPER_TELEGRAM_URL = "https://t.me/YOJSU"
-private const val DEVELOPER_DONATE_URL = "https://ifdian.net/a/matsuzaka_yuki"
+private const val DEVELOPER_GITHUB_URL = "https://estplcb.m.chenzhongtech.com/fw/user/dneg-_-666?cc=share_wxms&kpf=ANDROID_PHONE&fid=4758521766&shareMode=app&shareMethod=picture&appType=21&kpn=KUAISHOU&subBiz=QR_CODE_PROFILE&shareId=19186707264213&shareToken=YgClGwus1&shareObjectId=4758521766"
+private const val DEVELOPER_TELEGRAM_URL = "https://estplcb.m.chenzhongtech.com/fw/user/dneg-_-666?cc=share_wxms&kpf=ANDROID_PHONE&fid=4758521766&shareMode=app&shareMethod=picture&appType=21&kpn=KUAISHOU&subBiz=QR_CODE_PROFILE&shareId=19186707264213&shareToken=YgClGwus1&shareObjectId=4758521766"
+private const val DEVELOPER_DONATE_URL = "https://estplcb.m.chenzhongtech.com/fw/user/dneg-_-666?cc=share_wxms&kpf=ANDROID_PHONE&fid=4758521766&shareMode=app&shareMethod=picture&appType=21&kpn=KUAISHOU&subBiz=QR_CODE_PROFILE&shareId=19186707264213&shareToken=YgClGwus1&shareObjectId=4758521766"
 
 /**
  * The author's profile picture, matching the reference implementation. Served over https because
@@ -113,7 +113,7 @@ internal fun SettingsDeveloperInfo(showDialog: MutableState<Boolean>) {
                 ) {
                     AsyncImage(
                         model = ImageRequest.Builder(context)
-                            .data(DEVELOPER_AVATAR_URL)
+                            .data(R.drawable.profile_default_avatar)
                             .crossfade(true)
                             .memoryCachePolicy(CachePolicy.DISABLED)
                             .diskCachePolicy(CachePolicy.DISABLED)
@@ -130,7 +130,7 @@ internal fun SettingsDeveloperInfo(showDialog: MutableState<Boolean>) {
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
-                    text = "Matsuzaka Yuki",
+                    text = "永久",
                     style = MaterialTheme.typography.titleLargeEmphasized,
                 )
                 Text(
@@ -161,11 +161,11 @@ internal fun SettingsDeveloperInfo(showDialog: MutableState<Boolean>) {
                     ) {
                         Icon(
                             painter = painterResource(id = R.drawable.github),
-                            contentDescription = stringResource(R.string.github),
+                            contentDescription = stringResource(R.string.author_kuaishou),
                             modifier = Modifier.size(20.dp),
                         )
                         Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.github))
+                        Text(stringResource(R.string.author_kuaishou))
                     }
 
                     FolkFilledTonalButton(
@@ -174,11 +174,11 @@ internal fun SettingsDeveloperInfo(showDialog: MutableState<Boolean>) {
                     ) {
                         Icon(
                             painter = painterResource(id = R.drawable.telegram),
-                            contentDescription = stringResource(R.string.telegram),
+                            contentDescription = stringResource(R.string.author_kuaishou),
                             modifier = Modifier.size(20.dp),
                         )
                         Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.telegram))
+                        Text(stringResource(R.string.author_kuaishou))
                     }
                 }
                 Spacer(modifier = Modifier.height(16.dp))
@@ -189,11 +189,11 @@ internal fun SettingsDeveloperInfo(showDialog: MutableState<Boolean>) {
                 ) {
                     Icon(
                         imageVector = Icons.Filled.Coffee,
-                        contentDescription = stringResource(R.string.support_or_donate),
+                        contentDescription = stringResource(R.string.author_kuaishou),
                         modifier = Modifier.size(20.dp),
                     )
                     Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.support_or_donate))
+                    Text(stringResource(R.string.author_kuaishou))
                 }
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -213,7 +213,7 @@ private fun CouiDeveloperInfo(visible: MutableState<Boolean>) {
         onDismissRequest = { visible.value = false },
         titleContent = {
             Text(
-                text = "Matsuzaka Yuki",
+                text = "永久",
                 style = rememberCouiTextStyle(CouiTextKind.SheetTitle),
             )
         },
@@ -233,7 +233,7 @@ private fun CouiDeveloperInfo(visible: MutableState<Boolean>) {
             ) {
                 AsyncImage(
                     model = ImageRequest.Builder(context)
-                        .data(DEVELOPER_AVATAR_URL)
+                        .data(R.drawable.profile_default_avatar)
                         .crossfade(true)
                         .memoryCachePolicy(CachePolicy.DISABLED)
                         .diskCachePolicy(CachePolicy.DISABLED)
@@ -268,19 +268,19 @@ private fun CouiDeveloperInfo(visible: MutableState<Boolean>) {
             CouiCard {
                 CouiListItem(
                     onClick = { uriHandler.openUri(DEVELOPER_GITHUB_URL) },
-                    headlineContent = { Text(stringResource(R.string.github)) },
+                    headlineContent = { Text(stringResource(R.string.author_kuaishou)) },
                     leadingContent = { Icon(painterResource(R.drawable.github), null) },
                     trailingContent = { ManagerNextIcon() },
                 )
                 CouiListItem(
                     onClick = { uriHandler.openUri(DEVELOPER_TELEGRAM_URL) },
-                    headlineContent = { Text(stringResource(R.string.telegram)) },
+                    headlineContent = { Text(stringResource(R.string.author_kuaishou)) },
                     leadingContent = { Icon(painterResource(R.drawable.telegram), null) },
                     trailingContent = { ManagerNextIcon() },
                 )
                 CouiListItem(
                     onClick = { uriHandler.openUri(DEVELOPER_DONATE_URL) },
-                    headlineContent = { Text(stringResource(R.string.support_or_donate)) },
+                    headlineContent = { Text(stringResource(R.string.author_kuaishou)) },
                     leadingContent = { Icon(Icons.Filled.Coffee, null) },
                     trailingContent = { ManagerNextIcon() },
                 )

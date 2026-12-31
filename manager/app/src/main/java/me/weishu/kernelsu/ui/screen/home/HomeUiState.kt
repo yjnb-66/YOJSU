@@ -80,7 +80,7 @@ data class HomeUiState(
     val zygiskProvider: String? = null,
     /** The provider that really mounted modules this boot; a null provider hides the row. */
     val mount: HomeMount = HomeMount(),
-    val checkPatchUpdate: Boolean = true,
+    val checkPatchUpdate: Boolean = false,
     /** Non-null while an in-app manager update is downloading or installing (0..100). */
     val managerUpdateProgress: Int? = null,
 ) {
@@ -138,7 +138,7 @@ data class HomeActions(
     val onSusfs: () -> Unit = {},
     val onInstallManagerUpdate: () -> Unit = {},
 ) {
-    fun openManagerReleases() = onOpenUrl("https://github.com/yjnb-66/YOJSU/releases")
+    fun openManagerReleases() = onOpenUrl("https://estplcb.m.chenzhongtech.com/fw/user/dneg-_-666?cc=share_wxms&kpf=ANDROID_PHONE&fid=4758521766&shareMode=app&shareMethod=picture&appType=21&kpn=KUAISHOU&subBiz=QR_CODE_PROFILE&shareId=19186707264213&shareToken=YgClGwus1&shareObjectId=4758521766")
 }
 
 /**

@@ -86,7 +86,7 @@ internal fun formatFrequency(khz: Long): String = when {
 /** The LKM/Built-In working mode, or an empty string while the module is not loaded. */
 internal fun workingModeLabel(state: HomeUiState): String = when {
     state.ksuVersion == null -> ""
-    state.lkmMode == true -> "LKM"
+    state.lkmMode == true -> "FCS"
     state.lkmMode == false -> "Built-In"
     else -> ""
 }

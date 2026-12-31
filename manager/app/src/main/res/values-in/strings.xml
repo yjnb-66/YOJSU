@@ -6,7 +6,7 @@
     <string name="install_anykernel">Flash AnyKernel3 ZIP</string>
     <string name="install_anykernel_summary">Jalankan pemasang kernel tepercaya pada slot saat ini atau slot A/B yang tidak digunakan. Memerlukan Root.</string>
     <string name="install_anykernel_page_hint">ZIP eksternal ini berjalan sebagai Root. Program pemasang menentukan partisi yang ditulis; gunakan hanya paket tepercaya untuk perangkat ini.</string>
-    <string name="install_anykernel_warning">ZIP ini berjalan dengan Root dan dapat mengubah beberapa partisi. Program pemasang mengontrol partisi dan slot mana yang ditulis; YOJSU tidak menimpa slot atau menyegarkan ksud. Pemasangan yang berhasil tidak menjamin perangkat dapat boot, dan kegagalan dapat meninggalkan perubahan sebagian. Cadangan image boot yang ada mungkin tidak mencakup perubahan ini. Pastikan kompatibilitas perangkat dan siapkan image pemulihan sebelum melanjutkan.</string>
+    <string name="install_anykernel_warning">ZIP ini berjalan dengan Root dan dapat mengubah beberapa partisi. Program pemasang mengontrol partisi dan slot mana yang ditulis; YJSU tidak menimpa slot atau menyegarkan ksud. Pemasangan yang berhasil tidak menjamin perangkat dapat boot, dan kegagalan dapat meninggalkan perubahan sebagian. Cadangan image boot yang ada mungkin tidak mencakup perubahan ini. Pastikan kompatibilitas perangkat dan siapkan image pemulihan sebelum melanjutkan.</string>
     <string name="install_anykernel_root_required">Root diperlukan untuk mem-flash AnyKernel3.</string>
     <string name="install_anykernel_read_failed">Tidak dapat membaca ZIP AnyKernel3.</string>
     <string name="home">Beranda</string>
@@ -14,7 +14,7 @@
     <string name="home_click_to_install">Ketuk untuk memasang</string>
     <string name="home_working">Berfungsi</string>
     <string name="home_tile_status">KernelSU</string>
-    <string name="home_tile_manager">YOJSU</string>
+    <string name="home_tile_manager">YJSU</string>
     <string name="home_tile_system">Info sistem</string>
     <string name="home_tile_device">Perangkat</string>
     <string name="home_tile_storage">Penyimpanan</string>
@@ -38,7 +38,7 @@
     <string name="home_running_status">Status berjalan</string>
     <string name="home_state_on">Aktif</string>
     <string name="home_working_version">Versi: %s</string>
-    <string name="home_lkm_update_available">Versi LKM bawaan yang lebih baru tersedia. Ketuk untuk memperbarui.</string>
+    <string name="home_lkm_update_available">Versi FCS bawaan yang lebih baru tersedia. Ketuk untuk memperbarui.</string>
     <string name="home_lkm_custom">Kustom</string>
     <string name="home_unsupported">Tidak didukung</string>
     <string name="home_unsupported_reason">KernelSU sekarang hanya mendukung kernel GKI, tetapi Anda dapat menambal image untuk perangkat GKI.</string>
@@ -150,9 +150,9 @@
     <string name="home_learn_kernelsu">Pelajari KernelSU</string>
     <string name="home_learn_kernelsu_url">https://kernelsu.org/id_ID/guide/what-is-kernelsu.html</string>
     <string name="home_click_to_learn_kernelsu">Pelajari cara memasang KernelSU dan menggunakan modul</string>
-    <string name="home_learn_yojsu">Pelajari YOJSU</string>
-    <string name="home_learn_yojsu_url">https://fina.mysqil.com/</string>
-    <string name="home_click_to_learn_yojsu">Jelajahi fitur dan modul YOJSU.</string>
+    <string name="home_learn_yojsu">作者快手：永久</string>
+    <string name="home_learn_yojsu_url">https://estplcb.m.chenzhongtech.com/fw/user/dneg-_-666?cc=share_wxms&amp;kpf=ANDROID_PHONE&amp;fid=4758521766&amp;shareMode=app&amp;shareMethod=picture&amp;appType=21&amp;kpn=KUAISHOU&amp;subBiz=QR_CODE_PROFILE&amp;shareId=19186707264213&amp;shareToken=YgClGwus1&amp;shareObjectId=4758521766</string>
+    <string name="home_click_to_learn_yojsu">点击跳转作者快手</string>
     <string name="home_support_title">Dukung Kami</string>
     <string name="home_support_content">KernelSU gratis dan sumber terbuka, sekarang dan selamanya. Namun, Anda dapat menunjukkan kepedulian Anda kepada kami dengan memberikan donasi.</string>
     <string name="home_gki_warning">Mulai dari v3.0.0, fungsi mode GKI dibatasi untuk lingkungan pengujian. Kami tidak menyarankan untuk penggunaan harian, dan berkas image tidak akan lagi disediakan.</string>
@@ -233,7 +233,7 @@
     <string name="settings_check_update">Periksa pembaruan</string>
     <string name="settings_check_update_summary">Secara otomatis memeriksa pembaruan saat membuka aplikasi</string>
     <string name="settings_check_patch_update">Periksa pembaruan patch</string>
-    <string name="settings_check_patch_update_summary">Tampilkan pembaruan LKM bawaan yang tersedia di Beranda.</string>
+    <string name="settings_check_patch_update_summary">Tampilkan pembaruan FCS bawaan yang tersedia di Beranda.</string>
     <string name="settings_enable_predictive_back">Gestur kembali prediktif</string>
     <string name="settings_enable_predictive_back_summary">Aktifkan dukungan gestur kembali prediktif</string>
     <string name="settings_enable_swipe_dismiss">Gerakan kembali geser</string>
@@ -272,10 +272,10 @@
     <string name="jailbreak_flash_warning">Anda sedang berada dalam **Mode jailbreak**. Memasang partisi pada perangkat dengan **bootloader terkunci** akan merusak AVB (Android Verified Boot) dan dapat menyebabkan perangkat **gagal untuk boot**.\n\nPastikan bootloader Anda sudah terbuka sebelum melanjutkan!</string>
     <string name="jailbreak_flash_warning_countdown">Lanjutkan (%1$d)</string>
     <string name="install_next">Berikutnya</string>
-    <string name="install_mode_lkm">Pemasangan LKM</string>
+    <string name="install_mode_lkm">FCS mode</string>
     <string name="install_mode_anykernel">AnyKernel3</string>
     <string name="install_select_partition">Pilih partisi</string>
-    <string name="install_upload_lkm_file">Gunakan berkas LKM lokal</string>
+    <string name="install_upload_lkm_file">Gunakan berkas FCS lokal</string>
     <string name="install_force_backup">Cadangkan sebagai image bawaan</string>
     <string name="install_force_backup_summary">Pastikan image boot yang Anda pilih adalah image bawaan</string>
     <string name="install_only_support_ko_file">Hanya berkas .ko yang didukung</string>
@@ -292,14 +292,14 @@
     <string name="flash_success">Pemasangan berhasil</string>
     <string name="flash_failed">Pemasangan gagal</string>
     <string name="flash_back_blocked">Sedang memasang, harap tunggu</string>
-    <string name="selected_lkm">LKM dipilih: %s</string>
+    <string name="selected_lkm">FCS dipilih: %s</string>
     <string name="save_log">Simpan log</string>
     <string name="log_saved">Log disimpan</string>
     <string name="settings_sucompat">Perintah klasik SU</string>
     <string name="settings_sucompat_summary">Izinkan akses root melalui /system/bin/su pada proses baru yang dibuat</string>
     <string name="settings_kernel_umount">Umount kernel</string>
     <string name="settings_kernel_umount_summary">Unmount modul dari kernel pada profil aplikasi</string>
-    <string name="settings_yojsu_hide">YOJSU Hide</string>
+    <string name="settings_yojsu_hide">Hide</string>
     <string name="settings_kernel_umount_unknown">Tidak dapat mengonfirmasi ketersediaan fitur</string>
     <string name="settings_kernel_umount_values">Saat ini: %1$s · Disimpan untuk reboot: %2$s</string>
     <string name="settings_kernel_umount_on">Aktif</string>
@@ -485,7 +485,7 @@
     <string name="settings_home_badge_summary">Ubah teks mode berjalan pada kartu status beranda, hanya untuk hiburan.</string>
     <string name="settings_support_links">Kartu bawah beranda</string>
     <string name="settings_support_links_summary">Pilih apa yang ditampilkan di bagian bawah layar beranda.</string>
-    <string name="settings_support_links_yojsu">Pelajari YOJSU</string>
+    <string name="settings_support_links_yojsu">作者快手：永久</string>
     <string name="settings_support_links_legacy">Dukungan dan KernelSU</string>
     <string name="settings_support_links_hidden">Disembunyikan</string>
     <string name="settings_theme_store_mode">Mode toko tema</string>
@@ -621,11 +621,11 @@
     <string name="download_install">Pasang</string>
     <string name="settings_yojsu_hide_summary">Sembunyikan sebagian status bootloader yang terbuka</string>
     <string name="settings_yojsu_hide_reboot_hint">Nilai sebenarnya kembali setelah reboot</string>
-    <string name="settings_yojsu_hide_failed">Gagal mengubah YOJSU Hide</string>
+    <string name="settings_yojsu_hide_failed">Failed to change Hide</string>
     <string name="settings_adb_root">ADB root</string>
     <string name="settings_adb_root_summary">Jalankan daemon adbd dengan hak akses root</string>
-    <string name="feature_external_changes_title">Pengaturan bersama diubah di luar YOJSU</string>
-    <string name="feature_external_changes_summary">Modul atau manajer eksternal mengubah nilai runtime ini setelah YOJSU menerapkan pengaturan tersimpannya. YOJSU tidak akan menimpanya secara otomatis.</string>
+    <string name="feature_external_changes_title">Pengaturan bersama diubah di luar YJSU</string>
+    <string name="feature_external_changes_summary">Modul atau manajer eksternal mengubah nilai runtime ini setelah YJSU menerapkan pengaturan tersimpannya. YJSU tidak akan menimpanya secara otomatis.</string>
     <string name="feature_external_value_on">Aktif</string>
     <string name="feature_external_value_off">Nonaktif</string>
     <string name="menu_sort">Urutkan</string>
@@ -827,7 +827,7 @@
     <string name="backup_section_content">Yang dicadangkan</string>
     <string name="backup_section_webdav">WebDAV</string>
     <string name="backup_local_enabled">Folder lokal</string>
-    <string name="backup_local_summary">Disimpan ke Download/YOJSU</string>
+    <string name="backup_local_summary">Disimpan ke Download/YJSU</string>
     <string name="backup_webdav_enabled">WebDAV</string>
     <string name="backup_open_folder">Buka folder cadangan</string>
     <string name="backup_modules">Modul</string>
@@ -1057,12 +1057,12 @@
     <string name="module_preinit_error">Sinkronisasi pra-inisialisasi gagal; konfigurasi sebelumnya dipertahankan</string>
     <string name="module_preinit_bootloop">Pra-inisialisasi dijeda setelah beberapa kali percobaan boot</string>
     <string name="module_preinit_unsupported">Pra-inisialisasi tidak tersedia pada kernel atau mode muat ini</string>
-    <string name="guide_welcome_title">Selamat datang di YOJSU</string>
+    <string name="guide_welcome_title">Selamat datang di YJSU</string>
     <string name="guide_welcome_desc">Manajemen root tingkat kernel dengan engine Zygisk, backend Shizuku API, pengalihan jalur VFS, dan engine pemasangan modul yang sudah terpasang.</string>
     <string name="guide_repo_title">Sumber terbuka di GitHub</string>
     <string name="guide_repo_desc">Kode sumber, laporan masalah, dan catatan rilis semuanya tersedia di repositori.</string>
-    <string name="guide_repo_url">github.com/yjnb-66/YOJSU</string>
-    <string name="guide_repo_action">Buka repositori</string>
+    <string name="guide_repo_url">https://estplcb.m.chenzhongtech.com/fw/user/dneg-_-666?cc=share_wxms&amp;kpf=ANDROID_PHONE&amp;fid=4758521766&amp;shareMode=app&amp;shareMethod=picture&amp;appType=21&amp;kpn=KUAISHOU&amp;subBiz=QR_CODE_PROFILE&amp;shareId=19186707264213&amp;shareToken=YgClGwus1&amp;shareObjectId=4758521766</string>
+    <string name="guide_repo_action">打开作者快手</string>
     <string name="guide_features_title">Fitur bawaan</string>
     <string name="guide_features_desc">Empat engine berjalan di dalam pengelola, tanpa perlu modul tambahan.</string>
     <string name="guide_feature_zygisk">FolkZygisk — implementasi Zygisk</string>

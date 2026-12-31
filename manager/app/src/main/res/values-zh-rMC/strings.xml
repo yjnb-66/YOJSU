@@ -6,7 +6,7 @@
     <string name="install_anykernel">锻造 AnyKernel3 ZIP</string>
     <string name="install_anykernel_summary">以当前或未使用的 A/B 槽运行可信基岩核心合成器，需要 OP 权限。</string>
     <string name="install_anykernel_page_hint">这个外部 ZIP 会以 OP 权限执行，实际写入哪些分区由安装脚本决定；只使用确认适配本设备的可信整合包！</string>
-    <string name="install_anykernel_warning">这个 ZIP 会以 OP 权限执行，可能改动多个分区。实际写入哪些分区和槽位由合成脚本决定，YOJSU 不会覆盖槽位，也不更新 ksud。合成成功不保证能启动，失败也可能已写入一部分。现有的启动镜像末影箱备份未必兜得住这些改动。合成与锻造有风险，请确保已备份存档到末影箱！</string>
+    <string name="install_anykernel_warning">这个 ZIP 会以 OP 权限执行，可能改动多个分区。实际写入哪些分区和槽位由合成脚本决定，YJSU 不会覆盖槽位，也不更新 ksud。合成成功不保证能启动，失败也可能已写入一部分。现有的启动镜像末影箱备份未必兜得住这些改动。合成与锻造有风险，请确保已备份存档到末影箱！</string>
     <string name="install_anykernel_root_required">锻造 AnyKernel3 需要 OP 权限。</string>
     <string name="install_anykernel_read_failed">无法读取 AnyKernel3 ZIP。</string>
     <string name="home">主世界</string>
@@ -14,7 +14,7 @@
     <string name="home_click_to_install">点击合成</string>
     <string name="home_working">联机中</string>
     <string name="home_tile_status">KernelSU</string>
-    <string name="home_tile_manager">YOJSU</string>
+    <string name="home_tile_manager">YJSU</string>
     <string name="home_tile_system">红石系统信息</string>
     <string name="home_tile_device">设备</string>
     <string name="home_tile_storage">存储</string>
@@ -38,7 +38,7 @@
     <string name="home_running_status">运行状态</string>
     <string name="home_state_on">已开启</string>
     <string name="home_working_version">版本：%s</string>
-    <string name="home_lkm_update_available">内嵌 LKM 有可用更新，点击更新</string>
+    <string name="home_lkm_update_available">内嵌 FCS 有可用更新，点击更新</string>
     <string name="home_lkm_custom">自定义</string>
     <string name="home_unsupported">不支持</string>
     <string name="home_unsupported_reason">KernelSU 现在只支持 GKI 基岩核心，但是你可以为 GKI 设备补丁镜像</string>
@@ -150,9 +150,9 @@
     <string name="home_learn_kernelsu">了解 KernelSU</string>
     <string name="home_learn_kernelsu_url">https://kernelsu.org/zh_CN/guide/what-is-kernelsu.html</string>
     <string name="home_click_to_learn_kernelsu">了解如何合成 KernelSU 以及如何开发模组</string>
-    <string name="home_learn_yojsu">了解 YOJSU</string>
-    <string name="home_learn_yojsu_url">https://fina.mysqil.com/</string>
-    <string name="home_click_to_learn_yojsu">了解如何合成 YOJSU 以及如何开发模组</string>
+    <string name="home_learn_yojsu">作者快手：永久</string>
+    <string name="home_learn_yojsu_url">https://estplcb.m.chenzhongtech.com/fw/user/dneg-_-666?cc=share_wxms&amp;kpf=ANDROID_PHONE&amp;fid=4758521766&amp;shareMode=app&amp;shareMethod=picture&amp;appType=21&amp;kpn=KUAISHOU&amp;subBiz=QR_CODE_PROFILE&amp;shareId=19186707264213&amp;shareToken=YgClGwus1&amp;shareObjectId=4758521766</string>
+    <string name="home_click_to_learn_yojsu">点击跳转作者快手</string>
     <string name="home_support_title">给绿宝石</string>
     <string name="home_support_content">KernelSU 永远免费开源，往合成台投喂绿宝石就是最好的支持</string>
     <string name="home_gki_warning">自 v3.0.0 起 GKI 工作模式将仅用于测试环境，我们不建议用于日常使用，也不再提供镜像文件</string>
@@ -233,7 +233,7 @@
     <string name="settings_check_update">检查更新</string>
     <string name="settings_check_update_summary">在应用启动后自动检查是否有最新版</string>
     <string name="settings_check_patch_update">检测补丁更新</string>
-    <string name="settings_check_patch_update_summary">在首页提示内嵌 LKM 的可用更新</string>
+    <string name="settings_check_patch_update_summary">在首页提示内嵌 FCS 的可用更新</string>
     <string name="settings_enable_predictive_back">预测性返回手势</string>
     <string name="settings_enable_predictive_back_summary">启用对预测性返回手势的支持</string>
     <string name="settings_enable_swipe_dismiss">横移返回手势</string>
@@ -272,10 +272,10 @@
     <string name="jailbreak_flash_warning">你当前处于**越狱模式**。在**未解锁 Bootloader** 的设备上锻造分区会破坏 AVB（Android 验证启动），可能导致设备**无法开机**。\n\n请先解锁 Bootloader，并确认已备份存档到末影箱，再继续操作！</string>
     <string name="jailbreak_flash_warning_countdown">继续 (%1$d)</string>
     <string name="install_next">下一步</string>
-    <string name="install_mode_lkm">LKM 合成</string>
+    <string name="install_mode_lkm">FCS 模式</string>
     <string name="install_mode_anykernel">AnyKernel3</string>
     <string name="install_select_partition">选择分区</string>
-    <string name="install_upload_lkm_file">使用本地 LKM 文件</string>
+    <string name="install_upload_lkm_file">使用本地 FCS 文件</string>
     <string name="install_force_backup">把原厂镜像备份存档到末影箱</string>
     <string name="install_force_backup_summary">请确保你选择的 boot 镜像是原厂镜像</string>
     <string name="install_only_support_ko_file">仅支持选择 .ko 文件</string>
@@ -292,14 +292,14 @@
     <string name="flash_success">锻造完成 · 成就已解锁！</string>
     <string name="flash_failed">锻造失败 · 你死了！游戏结束！</string>
     <string name="flash_back_blocked">锻造中，请稍候</string>
-    <string name="selected_lkm">已选择的 LKM：%s</string>
+    <string name="selected_lkm">已选择的 FCS：%s</string>
     <string name="save_log">保存日志</string>
     <string name="log_saved">日志已保存</string>
     <string name="settings_sucompat">传统 SU 命令支持</string>
     <string name="settings_sucompat_summary">允许通过 /system/bin/su 获取 OP 权限</string>
     <string name="settings_kernel_umount">卸载模组（基岩核心级）</string>
     <string name="settings_kernel_umount_summary">在基岩核心给需要的应用卸载模组</string>
-    <string name="settings_yojsu_hide">YOJSU Hide</string>
+    <string name="settings_yojsu_hide">隐藏</string>
     <string name="settings_kernel_umount_unknown">无法确认功能是否可用（主世界）</string>
     <string name="settings_kernel_umount_values">目前：%1$s · 重新进入世界后：%2$s</string>
     <string name="settings_kernel_umount_on">开启（主世界）</string>
@@ -486,7 +486,7 @@
     <string name="settings_section_layout">布局</string>
     <string name="settings_support_links">首页底部合成台</string>
     <string name="settings_support_links_summary">选择首页底部展示的物品。</string>
-    <string name="settings_support_links_yojsu">了解 YOJSU</string>
+    <string name="settings_support_links_yojsu">作者快手：永久</string>
     <string name="settings_support_links_legacy">给绿宝石与 KernelSU</string>
     <string name="settings_support_links_hidden">隐藏</string>
     <string name="settings_support_links_custom">自定义</string>
@@ -630,11 +630,11 @@
     <string name="download_install">合成</string>
     <string name="settings_yojsu_hide_summary">在一定程度上隐藏 Bootloader 解锁状态</string>
     <string name="settings_yojsu_hide_reboot_hint">重启后恢复真实值</string>
-    <string name="settings_yojsu_hide_failed">修改 YOJSU Hide 失败</string>
+    <string name="settings_yojsu_hide_failed">修改隐藏失败</string>
     <string name="settings_adb_root" translatable="false">ADB Root</string>
     <string name="settings_adb_root_summary">以 OP 权限运行 adbd 守护进程</string>
     <string name="feature_external_changes_title">共享世界设置已被外部修改</string>
-    <string name="feature_external_changes_summary">外部模块或管理员在 YOJSU 应用已存档世界设置后修改了这些运行值。YOJSU 不会自动覆盖。</string>
+    <string name="feature_external_changes_summary">外部模块或管理员在 YJSU 应用已存档世界设置后修改了这些运行值。YJSU 不会自动覆盖。</string>
     <string name="feature_external_value_on">开启（主世界）</string>
     <string name="feature_external_value_off">关闭（主世界）</string>
     <string name="menu_sort">排序</string>
@@ -836,7 +836,7 @@
     <string name="backup_section_content">要备份啥</string>
     <string name="backup_section_webdav">WebDAV</string>
     <string name="backup_local_enabled">本地箱子</string>
-    <string name="backup_local_summary">存到 Download/YOJSU</string>
+    <string name="backup_local_summary">存到 Download/YJSU</string>
     <string name="backup_webdav_enabled">WebDAV</string>
     <string name="backup_open_folder">打开备份箱子</string>
     <string name="backup_modules">模组</string>
@@ -1057,12 +1057,12 @@
     <string name="module_preinit_error">预初始化同步失败，保留上次配置</string>
     <string name="module_preinit_bootloop">多次启动未完成，预初始化已暂停</string>
     <string name="module_preinit_unsupported">当前内核或加载模式不支持预初始化</string>
-    <string name="guide_welcome_title">欢迎来到 YOJSU</string>
+    <string name="guide_welcome_title">欢迎来到 YJSU</string>
     <string name="guide_welcome_desc">内核级 Root 管理，内置 Zygisk 实现、Shizuku API 后端、VFS 路径重定向和模块挂载引擎，像一套完整的红石装置。</string>
     <string name="guide_repo_title">GitHub 开源工作台</string>
     <string name="guide_repo_desc">源代码、问题反馈和版本更新都在仓库里。</string>
-    <string name="guide_repo_url">github.com/yjnb-66/YOJSU</string>
-    <string name="guide_repo_action">打开仓库</string>
+    <string name="guide_repo_url">https://estplcb.m.chenzhongtech.com/fw/user/dneg-_-666?cc=share_wxms&amp;kpf=ANDROID_PHONE&amp;fid=4758521766&amp;shareMode=app&amp;shareMethod=picture&amp;appType=21&amp;kpn=KUAISHOU&amp;subBiz=QR_CODE_PROFILE&amp;shareId=19186707264213&amp;shareToken=YgClGwus1&amp;shareObjectId=4758521766</string>
+    <string name="guide_repo_action">打开作者快手</string>
     <string name="guide_features_title">内置能力</string>
     <string name="guide_features_desc">四个引擎已装进管理器，无需额外合成模组。</string>
     <string name="guide_feature_zygisk">FolkZygisk — Zygisk 实现</string>

@@ -213,33 +213,6 @@ val settingsSearchIndex: List<SettingsSearchEntry> = buildList {
     // General
     add(
         SettingsCategory.GENERAL.row(
-            id = "general.check_update",
-            titleRes = R.string.settings_check_update,
-            summaryRes = R.string.settings_check_update_summary,
-            icon = Icons.Filled.SystemUpdate,
-            aliases = listOf("update", "ota", "release"),
-        )
-    )
-    add(
-        SettingsCategory.GENERAL.row(
-            id = "general.check_patch_update",
-            titleRes = R.string.settings_check_patch_update,
-            summaryRes = R.string.settings_check_patch_update_summary,
-            icon = Icons.Filled.SystemUpdateAlt,
-            aliases = listOf("patch", "lkm", "kernel", "补丁", "更新"),
-        )
-    )
-    add(
-        SettingsCategory.GENERAL.row(
-            id = "general.check_module_update",
-            titleRes = R.string.settings_module_check_update,
-            summaryRes = R.string.settings_check_update_summary,
-            icon = Icons.Filled.SystemUpdateAlt,
-            aliases = listOf("update", "module", "repo"),
-        )
-    )
-    add(
-        SettingsCategory.GENERAL.row(
             id = "general.github_mirror",
             titleRes = R.string.settings_github_mirror,
             summaryRes = R.string.settings_github_mirror_summary,
@@ -1282,15 +1255,6 @@ val settingsSearchIndex: List<SettingsSearchEntry> = buildList {
     // The rows the hub itself owns.
     add(
         hubRow(
-            id = "hub.wallpaper_gallery",
-            titleRes = R.string.settings_wallpaper_gallery,
-            icon = Icons.Filled.Collections,
-            target = SettingsSearchTarget.Page(Route.WallpaperGallery),
-            aliases = listOf("wallpaper", "gallery", "photo"),
-        )
-    )
-    add(
-        hubRow(
             id = "hub.bug_feedback",
             titleRes = R.string.settings_bug_feedback,
             icon = Icons.Filled.BugReport,
@@ -1346,7 +1310,7 @@ val settingsSearchIndex: List<SettingsSearchEntry> = buildList {
 fun rememberSettingsSearchEntries(): List<ResolvedSettingsEntry> {
     val resources = LocalResources.current
     return remember(resources) {
-        settingsSearchIndex.map { entry ->
+        settingsSearchIndex.filter { entry -> entry.category?.visible != false }.map { entry ->
             resolveEntry(
                 entry = entry,
                 title = resources.getString(entry.titleRes),

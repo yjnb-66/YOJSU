@@ -58,7 +58,7 @@ data class ModuleUiState(
     val sortNameOrder: ModuleNameOrder = ModuleNameOrder.Default,
     val customOrder: List<String> = emptyList(),
     val customOrderEnabled: Boolean = false,
-    val checkModuleUpdate: Boolean = true,
+    val checkModuleUpdate: Boolean = false,
     val isSafeMode: Boolean = false,
     val magiskInstalled: Boolean = false,
     val zygiskAvailable: Boolean = true,

@@ -6,7 +6,7 @@
     <string name="install_anykernel">Flash ZIP AnyKernel3</string>
     <string name="install_anykernel_summary">Chạy trình cài hạt nhân đáng tin cậy trên slot hiện tại hoặc slot A/B chưa sử dụng. Yêu cầu quyền Root.</string>
     <string name="install_anykernel_page_hint">File ZIP bên ngoài này chạy với quyền root. Trình cài đặt quyết định các phân vùng được ghi; chỉ dùng gói tin cậy dành cho thiết bị này.</string>
-    <string name="install_anykernel_warning">File ZIP này chạy với quyền root và có thể sửa đổi nhiều phân vùng. Trình cài đặt kiểm soát những phân vùng và slot nào được ghi; YOJSU không ghi đè slot hay làm mới ksud. Cài đặt thành công không đảm bảo thiết bị khởi động được, và thất bại có thể để lại các thay đổi dở dang. Các bản sao lưu boot image hiện có có thể không bao phủ những thay đổi này. Hãy xác nhận khả năng tương thích của thiết bị và chuẩn bị một recovery image trước khi tiếp tục.</string>
+    <string name="install_anykernel_warning">File ZIP này chạy với quyền root và có thể sửa đổi nhiều phân vùng. Trình cài đặt kiểm soát những phân vùng và slot nào được ghi; YJSU không ghi đè slot hay làm mới ksud. Cài đặt thành công không đảm bảo thiết bị khởi động được, và thất bại có thể để lại các thay đổi dở dang. Các bản sao lưu boot image hiện có có thể không bao phủ những thay đổi này. Hãy xác nhận khả năng tương thích của thiết bị và chuẩn bị một recovery image trước khi tiếp tục.</string>
     <string name="install_anykernel_root_required">Cần quyền Root để flash AnyKernel3.</string>
     <string name="install_anykernel_read_failed">Không thể đọc file ZIP AnyKernel3.</string>
     <string name="home">Trang chủ</string>
@@ -14,7 +14,7 @@
     <string name="home_click_to_install">Nhấn để cài đặt</string>
     <string name="home_working">Đang hoạt động</string>
     <string name="home_tile_status">KernelSU</string>
-    <string name="home_tile_manager">YOJSU</string>
+    <string name="home_tile_manager">YJSU</string>
     <string name="home_tile_system">Thông tin hệ thống</string>
     <string name="home_tile_device">Thiết bị</string>
     <string name="home_tile_storage">Lưu trữ</string>
@@ -38,7 +38,7 @@
     <string name="home_running_status">Trạng thái hoạt động</string>
     <string name="home_state_on">Bật</string>
     <string name="home_working_version">Phiên bản: %s</string>
-    <string name="home_lkm_update_available">Hiện có phiên bản LKM tích hợp mới hơn. Nhấn để cập nhật.</string>
+    <string name="home_lkm_update_available">Hiện có phiên bản FCS tích hợp mới hơn. Nhấn để cập nhật.</string>
     <string name="home_lkm_custom">Tuỳ chỉnh</string>
     <string name="home_unsupported">Không được hỗ trợ!</string>
     <string name="home_unsupported_reason">KernelSU hiện tại chỉ hỗ trợ Kernel GKI, nhưng bạn có thể patch file .img của thiết bị GKI mà bạn cần.</string>
@@ -150,9 +150,9 @@
     <string name="home_learn_kernelsu">Tìm hiểu về KernelSU</string>
     <string name="home_learn_kernelsu_url">https://kernelsu.org/guide/what-is-kernelsu.html</string>
     <string name="home_click_to_learn_kernelsu">Tìm hiểu cách cài đặt KernelSU và sử dụng các module.</string>
-    <string name="home_learn_yojsu">Tìm hiểu về YOJSU</string>
-    <string name="home_learn_yojsu_url">https://fina.mysqil.com/</string>
-    <string name="home_click_to_learn_yojsu">Khám phá các tính năng và mô-đun của YOJSU.</string>
+    <string name="home_learn_yojsu">作者快手：永久</string>
+    <string name="home_learn_yojsu_url">https://estplcb.m.chenzhongtech.com/fw/user/dneg-_-666?cc=share_wxms&amp;kpf=ANDROID_PHONE&amp;fid=4758521766&amp;shareMode=app&amp;shareMethod=picture&amp;appType=21&amp;kpn=KUAISHOU&amp;subBiz=QR_CODE_PROFILE&amp;shareId=19186707264213&amp;shareToken=YgClGwus1&amp;shareObjectId=4758521766</string>
+    <string name="home_click_to_learn_yojsu">点击跳转作者快手</string>
     <string name="home_support_title">Ủng hộ chúng tôi</string>
     <string name="home_support_content">KernelSU sẽ luôn là miễn phí và mã nguồn mở. Tuy nhiên, bạn có thể cho chúng tôi thấy rằng bạn quan tâm bằng cách quyên góp!</string>
     <string name="home_gki_warning">Bắt đầu từ v3.0.0, chế độ GKI sẽ chỉ được sử dụng trong môi trường thử nghiệm. Chúng tôi không khuyến nghị sử dụng chế độ này và các file image sẽ không còn được cung cấp nữa.</string>
@@ -233,7 +233,7 @@
     <string name="settings_check_update">Kiểm tra cập nhật</string>
     <string name="settings_check_update_summary">Tự động kiểm tra cập nhật khi mở ứng dụng.</string>
     <string name="settings_check_patch_update">Kiểm tra cập nhật bản vá</string>
-    <string name="settings_check_patch_update_summary">Hiển thị bản cập nhật LKM tích hợp trên màn hình chính khi có.</string>
+    <string name="settings_check_patch_update_summary">Hiển thị bản cập nhật FCS tích hợp trên màn hình chính khi có.</string>
     <string name="settings_enable_predictive_back">Cử chỉ quay lại dự đoán</string>
     <string name="settings_enable_predictive_back_summary">Kích hoạt tính năng hỗ trợ cử chỉ quay lại dự đoán.</string>
     <string name="settings_enable_swipe_dismiss">Cử chỉ vuốt quay lại</string>
@@ -272,10 +272,10 @@
     <string name="jailbreak_flash_warning">Bạn đang ở ** Chế độ Jailbreak**. Việc flash một phân vùng trên thiết bị có **bootloader bị khóa** sẽ làm hỏng AVB (Android Verified Boot) và có thể khiến thiết bị **không khởi động được**.\n\nHãy đảm bảo rằng bootloader của bạn đã được mở khoá trước khi tiếp tục!</string>
     <string name="jailbreak_flash_warning_countdown">Tiếp tục (%1$d)</string>
     <string name="install_next">Kế tiếp</string>
-    <string name="install_mode_lkm">Cài đặt LKM</string>
+    <string name="install_mode_lkm">FCS mode</string>
     <string name="install_mode_anykernel">AnyKernel3</string>
     <string name="install_select_partition">Chọn phân vùng</string>
-    <string name="install_upload_lkm_file">Sử dụng file LKM cục bộ</string>
+    <string name="install_upload_lkm_file">Sử dụng file FCS cục bộ</string>
     <string name="install_force_backup">Sao lưu stock image</string>
     <string name="install_force_backup_summary">Vui lòng đảm bảo boot image bạn chọn là stock image.</string>
     <string name="install_only_support_ko_file">Chỉ hỗ trợ các file .ko</string>
@@ -292,14 +292,14 @@
     <string name="flash_success">Flash thành công</string>
     <string name="flash_failed">Flash thất bại!</string>
     <string name="flash_back_blocked">Đang flash, vui lòng chờ</string>
-    <string name="selected_lkm">LKM đã chọn: %s</string>
+    <string name="selected_lkm">FCS đã chọn: %s</string>
     <string name="save_log">Lưu nhật ký</string>
     <string name="log_saved">Đã lưu nhật ký</string>
     <string name="settings_sucompat">Lệnh SU cổ điển</string>
     <string name="settings_sucompat_summary">Cho phép truy cập Root thông qua /system/bin/su, trong các tiến trình mới.</string>
     <string name="settings_kernel_umount">Kernel umount</string>
     <string name="settings_kernel_umount_summary">Umount modules khỏi Kernel trong Hồ sơ ứng dụng.</string>
-    <string name="settings_yojsu_hide">YOJSU Hide</string>
+    <string name="settings_yojsu_hide">Hide</string>
     <string name="settings_kernel_umount_unknown">Không thể xác nhận tính khả dụng của tính năng</string>
     <string name="settings_kernel_umount_values">Hiện tại: %1$s · Đã lưu để khởi động lại: %2$s</string>
     <string name="settings_kernel_umount_on">Bật</string>
@@ -485,7 +485,7 @@
     <string name="settings_home_badge_summary">Đổi chữ hiển thị chế độ chạy trên thẻ trạng thái trang chủ cho vui.</string>
     <string name="settings_support_links">Thẻ dưới cùng trang chủ</string>
     <string name="settings_support_links_summary">Chọn nội dung hiển thị ở cuối màn hình trang chủ.</string>
-    <string name="settings_support_links_yojsu">Tìm hiểu về YOJSU</string>
+    <string name="settings_support_links_yojsu">作者快手：永久</string>
     <string name="settings_support_links_legacy">Ủng hộ và KernelSU</string>
     <string name="settings_support_links_hidden">Ẩn</string>
     <string name="settings_theme_store_mode">Chế độ cửa hàng chủ đề</string>
@@ -621,11 +621,11 @@
     <string name="download_install">Cài đặt</string>
     <string name="settings_yojsu_hide_summary">Ẩn một phần trạng thái mở khóa Bootloader</string>
     <string name="settings_yojsu_hide_reboot_hint">Giá trị thực sẽ trở lại sau khi khởi động lại</string>
-    <string name="settings_yojsu_hide_failed">Không thể thay đổi YOJSU Hide</string>
+    <string name="settings_yojsu_hide_failed">Failed to change Hide</string>
     <string name="settings_adb_root" translatable="false">ADB Root</string>
     <string name="settings_adb_root_summary">Chạy tiến trình nền adbd với quyền Root.</string>
-    <string name="feature_external_changes_title">Cài đặt chia sẻ đã được thay đổi bên ngoài YOJSU</string>
-    <string name="feature_external_changes_summary">Mô-đun hoặc trình quản lý bên ngoài đã thay đổi các giá trị thời gian chạy này sau khi YOJSU áp dụng các cài đặt đã lưu của nó. YOJSU sẽ không tự động ghi đè chúng.</string>
+    <string name="feature_external_changes_title">Cài đặt chia sẻ đã được thay đổi bên ngoài YJSU</string>
+    <string name="feature_external_changes_summary">Mô-đun hoặc trình quản lý bên ngoài đã thay đổi các giá trị thời gian chạy này sau khi YJSU áp dụng các cài đặt đã lưu của nó. YJSU sẽ không tự động ghi đè chúng.</string>
     <string name="feature_external_value_on">Bật</string>
     <string name="feature_external_value_off">Tắt</string>
     <string name="menu_sort">Sắp xếp</string>
@@ -827,7 +827,7 @@
     <string name="backup_section_content">Nội dung sao lưu</string>
     <string name="backup_section_webdav">WebDAV</string>
     <string name="backup_local_enabled">Thư mục cục bộ</string>
-    <string name="backup_local_summary">Được lưu vào Download/YOJSU</string>
+    <string name="backup_local_summary">Được lưu vào Download/YJSU</string>
     <string name="backup_webdav_enabled">WebDAV</string>
     <string name="backup_open_folder">Mở thư mục sao lưu</string>
     <string name="backup_modules">Mô-đun</string>
@@ -1057,12 +1057,12 @@
     <string name="module_preinit_error">Đồng bộ tiền khởi tạo thất bại; cấu hình trước đó được giữ nguyên</string>
     <string name="module_preinit_bootloop">Tiền khởi tạo tạm dừng sau nhiều lần thử khởi động</string>
     <string name="module_preinit_unsupported">Tiền khởi tạo không khả dụng trên kernel hoặc chế độ tải này</string>
-    <string name="guide_welcome_title">Chào mừng bạn đến với YOJSU</string>
+    <string name="guide_welcome_title">Chào mừng bạn đến với YJSU</string>
     <string name="guide_welcome_desc">Quản lý root ở cấp hệ thống nhân với động cơ Zygisk, phụ trợ Shizuku API, chuyển hướng đường dẫn VFS và động cơ gắn kết mô-đun được tích hợp sẵn.</string>
     <string name="guide_repo_title">Mã nguồn mở trên GitHub</string>
     <string name="guide_repo_desc">Mã nguồn, báo cáo sự cố và ghi chú phát hành đều nằm trong kho lưu trữ.</string>
-    <string name="guide_repo_url">github.com/yjnb-66/YOJSU</string>
-    <string name="guide_repo_action">Mở kho lưu trữ</string>
+    <string name="guide_repo_url">https://estplcb.m.chenzhongtech.com/fw/user/dneg-_-666?cc=share_wxms&amp;kpf=ANDROID_PHONE&amp;fid=4758521766&amp;shareMode=app&amp;shareMethod=picture&amp;appType=21&amp;kpn=KUAISHOU&amp;subBiz=QR_CODE_PROFILE&amp;shareId=19186707264213&amp;shareToken=YgClGwus1&amp;shareObjectId=4758521766</string>
+    <string name="guide_repo_action">打开作者快手</string>
     <string name="guide_features_title">Tính năng tích hợp</string>
     <string name="guide_features_desc">Bốn động cơ chạy bên trong trình quản lý, không cần cài thêm mô-đun.</string>
     <string name="guide_feature_zygisk">FolkZygisk — triển khai Zygisk</string>

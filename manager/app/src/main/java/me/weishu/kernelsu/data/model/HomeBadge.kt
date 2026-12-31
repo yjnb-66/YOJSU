@@ -2,7 +2,7 @@ package me.weishu.kernelsu.data.model
 
 enum class HomeBadge(val label: String? = null) {
     Automatic,
-    Lkm("LKM"),
+    Lkm("FCS"),
     Gki("GKI"),
     NonGki("N-GKI"),
     Oki("OKI"),

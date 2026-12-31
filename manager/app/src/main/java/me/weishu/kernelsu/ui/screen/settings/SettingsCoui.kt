@@ -62,7 +62,7 @@ import me.weishu.kernelsu.ui.screen.settings.search.SettingsHubAction
 import me.weishu.kernelsu.ui.screen.settings.search.SettingsSearchTarget
 import me.weishu.kernelsu.ui.util.resolveDeviceName
 
-private const val BUG_FEEDBACK_URL = "https://github.com/yjnb-66/YOJSU/issues/new/choose"
+private const val BUG_FEEDBACK_URL = "https://estplcb.m.chenzhongtech.com/fw/user/dneg-_-666?cc=share_wxms&kpf=ANDROID_PHONE&fid=4758521766&shareMode=app&shareMethod=picture&appType=21&kpn=KUAISHOU&subBiz=QR_CODE_PROFILE&shareId=19186707264213&shareToken=YgClGwus1&shareObjectId=4758521766"
 
 @Composable
 fun SettingPagerCoui(
@@ -138,7 +138,7 @@ fun SettingPagerCoui(
                 onAvatarClick = { showProfileEditor.value = true },
             )
 
-            val entries = SettingsCategory.entries.map { category ->
+            val entries = SettingsCategory.visibleEntries.map { category ->
                 SettingsCategoryEntry(category) { actions.onOpenCategory(category.key) }
             }
             SettingsCategoryGridCoui(
@@ -150,14 +150,6 @@ fun SettingPagerCoui(
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 13.dp),
                 couiDividerStartIndent = settingsDividerStartIndent,
                 content = listOf(
-                    {
-                        SegmentedListItem(
-                            onClick = actions.onOpenGallery,
-                            headlineContent = { Text(stringResource(id = R.string.settings_wallpaper_gallery)) },
-                            leadingContent = { Icon(CouiIconMapping.photo, null) },
-                            trailingContent = { ManagerNextIcon() },
-                        )
-                    },
                     {
                         SegmentedListItem(
                             onClick = { uriHandler.openUri(BUG_FEEDBACK_URL) },
@@ -178,9 +170,11 @@ fun SettingPagerCoui(
                         SendLogListItem(snackBarHost)
                     },
                     {
+                        val authorLabel = stringResource(id = R.string.author_kuaishou)
+                        val authorUrl = stringResource(id = R.string.author_kuaishou_url)
                         SegmentedListItem(
-                            onClick = actions.onOpenAbout,
-                            headlineContent = { Text(stringResource(id = R.string.about)) },
+                            onClick = { uriHandler.openUri(authorUrl) },
+                            headlineContent = { Text(authorLabel) },
                             leadingContent = { Icon(CouiIconMapping.infoOutlined, null) },
                             trailingContent = { ManagerNextIcon() },
                         )

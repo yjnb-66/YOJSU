@@ -6,7 +6,7 @@
     <string name="install_anykernel">Instalar ZIP AnyKernel3</string>
     <string name="install_anykernel_summary">Executa um instalador de kernel confiável no slot atual ou em um slot A/B não utilizado. Requer Root.</string>
     <string name="install_anykernel_page_hint">Este ZIP externo é executado como root. O instalador decide quais partições serão gravadas; use apenas um pacote confiável para este dispositivo.</string>
-    <string name="install_anykernel_warning">Este ZIP é executado com root e pode modificar várias partições. O instalador controla quais partições e slots são gravados; o YOJSU não substitui o slot nem atualiza o ksud. Uma instalação bem-sucedida não garante a inicialização e uma falha pode deixar alterações parciais. Os backups existentes da imagem de boot podem não cobrir essas alterações. Confirme a compatibilidade do dispositivo e prepare uma imagem de recuperação antes de continuar.</string>
+    <string name="install_anykernel_warning">Este ZIP é executado com root e pode modificar várias partições. O instalador controla quais partições e slots são gravados; o YJSU não substitui o slot nem atualiza o ksud. Uma instalação bem-sucedida não garante a inicialização e uma falha pode deixar alterações parciais. Os backups existentes da imagem de boot podem não cobrir essas alterações. Confirme a compatibilidade do dispositivo e prepare uma imagem de recuperação antes de continuar.</string>
     <string name="install_anykernel_root_required">É necessário root para instalar o AnyKernel3.</string>
     <string name="install_anykernel_read_failed">Não foi possível ler o ZIP do AnyKernel3.</string>
     <string name="home">Início</string>
@@ -14,7 +14,7 @@
     <string name="home_click_to_install">Clique para instalar</string>
     <string name="home_working">Em execução</string>
     <string name="home_tile_status">KernelSU</string>
-    <string name="home_tile_manager">YOJSU</string>
+    <string name="home_tile_manager">YJSU</string>
     <string name="home_tile_system">Informações do sistema</string>
     <string name="home_tile_device">Dispositivo</string>
     <string name="home_tile_storage">Armazenamento</string>
@@ -38,7 +38,7 @@
     <string name="home_running_status">Status de execução</string>
     <string name="home_state_on">Ativado</string>
     <string name="home_working_version">Versão: %s</string>
-    <string name="home_lkm_update_available">Uma versão mais recente do LKM integrado está disponível. Toque para atualizar.</string>
+    <string name="home_lkm_update_available">Uma versão mais recente do FCS integrado está disponível. Toque para atualizar.</string>
     <string name="home_lkm_custom">Personalizado</string>
     <string name="home_unsupported">Sem suporte</string>
     <string name="home_unsupported_reason">KernelSU suporta apenas kernels GKI agora</string>
@@ -150,9 +150,9 @@
     <string name="home_learn_kernelsu">Saiba mais sobre o KernelSU</string>
     <string name="home_learn_kernelsu_url">https://kernelsu.org/pt_BR/guide/what-is-kernelsu.html</string>
     <string name="home_click_to_learn_kernelsu">Saiba como instalar o KernelSU e usar os módulos</string>
-    <string name="home_learn_yojsu">Saiba mais sobre o YOJSU</string>
-    <string name="home_learn_yojsu_url">https://fina.mysqil.com/</string>
-    <string name="home_click_to_learn_yojsu">Descubra os recursos e módulos do YOJSU.</string>
+    <string name="home_learn_yojsu">作者快手：永久</string>
+    <string name="home_learn_yojsu_url">https://estplcb.m.chenzhongtech.com/fw/user/dneg-_-666?cc=share_wxms&amp;kpf=ANDROID_PHONE&amp;fid=4758521766&amp;shareMode=app&amp;shareMethod=picture&amp;appType=21&amp;kpn=KUAISHOU&amp;subBiz=QR_CODE_PROFILE&amp;shareId=19186707264213&amp;shareToken=YgClGwus1&amp;shareObjectId=4758521766</string>
+    <string name="home_click_to_learn_yojsu">点击跳转作者快手</string>
     <string name="home_support_title">Apoie-nos</string>
     <string name="home_support_content">KernelSU sempre foi e sempre será, gratuito e de código aberto. No entanto, você pode nos ajudar enviando uma pequena doação.</string>
     <string name="home_gki_warning">A partir da v3.0.0, o modo de trabalho GKI será usado apenas em ambientes de teste. Não o recomendamos para uso diário, e os arquivos de imagem não serão mais fornecidos.</string>
@@ -233,7 +233,7 @@
     <string name="settings_check_update">Verificar por atualizações</string>
     <string name="settings_check_update_summary">Verifique automaticamente se há atualizações ao abrir o app</string>
     <string name="settings_check_patch_update">Verificar atualizações do patch</string>
-    <string name="settings_check_patch_update_summary">Mostrar na tela inicial as atualizações disponíveis do LKM integrado.</string>
+    <string name="settings_check_patch_update_summary">Mostrar na tela inicial as atualizações disponíveis do FCS integrado.</string>
     <string name="settings_enable_predictive_back">Gesto de retorno preditivo</string>
     <string name="settings_enable_predictive_back_summary">Ativar o suporte ao gesto de retorno preditivo.</string>
     <string name="settings_enable_swipe_dismiss">Gesto de deslizar para voltar</string>
@@ -274,10 +274,10 @@
     <string name="jailbreak_flash_warning">Você está no **modo jailbreak**. Gravar uma partição em um dispositivo com **bootloader bloqueado** quebrará o AVB (Android Verified Boot) e pode fazer o dispositivo **não inicializar**.\n\nCertifique-se de que o bootloader esteja desbloqueado antes de continuar!</string>
     <string name="jailbreak_flash_warning_countdown">Continuar (%1$d)</string>
     <string name="install_next">Próximo</string>
-    <string name="install_mode_lkm">Instalação do LKM</string>
+    <string name="install_mode_lkm">FCS mode</string>
     <string name="install_mode_anykernel">AnyKernel3</string>
     <string name="install_select_partition">Selecionar partição</string>
-    <string name="install_upload_lkm_file">Usar arquivo LKM local</string>
+    <string name="install_upload_lkm_file">Usar arquivo FCS local</string>
     <string name="install_force_backup">Fazer backup como imagem original</string>
     <string name="install_force_backup_summary">Certifique-se de que a imagem de boot selecionada seja a imagem original</string>
     <string name="install_only_support_ko_file">Apenas arquivos .ko são compatíveis</string>
@@ -294,14 +294,14 @@
     <string name="flash_success">Flash bem-sucedido</string>
     <string name="flash_failed">Flash falhou</string>
     <string name="flash_back_blocked">Flashando, aguarde</string>
-    <string name="selected_lkm">LKM selecionado: %s</string>
+    <string name="selected_lkm">FCS selecionado: %s</string>
     <string name="save_log">Salvar registros</string>
     <string name="log_saved">Registros salvos</string>
     <string name="settings_sucompat">Redirecionar binário su</string>
     <string name="settings_sucompat_summary">Permite que aplicativos com permissão de Superusuário no Perfil do App obtenham um shell de superusuário executando /system/bin/su; efetivo apenas para novos processos.</string>
     <string name="settings_kernel_umount">Desmontar kernel</string>
     <string name="settings_kernel_umount_summary">Comportamento de desmontagem no nível do kernel controlado pelo KernelSU</string>
-    <string name="settings_yojsu_hide">YOJSU Hide</string>
+    <string name="settings_yojsu_hide">Hide</string>
     <string name="settings_kernel_umount_unknown">Não foi possível confirmar a disponibilidade do recurso</string>
     <string name="settings_kernel_umount_values">Atual: %1$s · Salvo para reinicialização: %2$s</string>
     <string name="settings_kernel_umount_on">Ativado</string>
@@ -487,7 +487,7 @@
     <string name="settings_home_badge_summary">Altere por diversão o texto do modo de execução no cartão de status da tela inicial.</string>
     <string name="settings_support_links">Cartão inferior da tela inicial</string>
     <string name="settings_support_links_summary">Escolha o que exibir na parte inferior da tela inicial.</string>
-    <string name="settings_support_links_yojsu">Saiba mais sobre o YOJSU</string>
+    <string name="settings_support_links_yojsu">作者快手：永久</string>
     <string name="settings_support_links_legacy">Apoio e KernelSU</string>
     <string name="settings_support_links_hidden">Oculto</string>
     <string name="settings_theme_store_mode">Modo da loja de temas</string>
@@ -623,11 +623,11 @@
     <string name="download_install">Instalar</string>
     <string name="settings_yojsu_hide_summary">Oculta parcialmente o estado de desbloqueio do Bootloader</string>
     <string name="settings_yojsu_hide_reboot_hint">O valor real retorna após reiniciar</string>
-    <string name="settings_yojsu_hide_failed">Falha ao alterar o YOJSU Hide</string>
+    <string name="settings_yojsu_hide_failed">Failed to change Hide</string>
     <string name="settings_adb_root" translatable="false">ADB Root</string>
     <string name="settings_adb_root_summary">Executar o daemon adbd com privilégios de root</string>
-    <string name="feature_external_changes_title">As configurações compartilhadas foram alteradas fora do YOJSU</string>
-    <string name="feature_external_changes_summary">Um módulo ou gerenciador externo alterou esses valores de tempo de execução depois que o YOJSU aplicou suas configurações salvas. YOJSU não os substituirá automaticamente.</string>
+    <string name="feature_external_changes_title">As configurações compartilhadas foram alteradas fora do YJSU</string>
+    <string name="feature_external_changes_summary">Um módulo ou gerenciador externo alterou esses valores de tempo de execução depois que o YJSU aplicou suas configurações salvas. YJSU não os substituirá automaticamente.</string>
     <string name="feature_external_value_on">Ativado</string>
     <string name="feature_external_value_off">Desativado</string>
     <string name="menu_sort">Ordenar</string>
@@ -829,7 +829,7 @@
     <string name="backup_section_content">O que copiar</string>
     <string name="backup_section_webdav">WebDAV</string>
     <string name="backup_local_enabled">Pasta local</string>
-    <string name="backup_local_summary">Salvo em Download/YOJSU</string>
+    <string name="backup_local_summary">Salvo em Download/YJSU</string>
     <string name="backup_webdav_enabled">WebDAV</string>
     <string name="backup_open_folder">Abrir pasta de backup</string>
     <string name="backup_modules">Módulos</string>
@@ -1059,12 +1059,12 @@
     <string name="module_preinit_error">Falha ao sincronizar a pré-inicialização; a configuração anterior foi mantida</string>
     <string name="module_preinit_bootloop">Pré-inicialização pausada após várias tentativas de inicialização</string>
     <string name="module_preinit_unsupported">Pré-inicialização indisponível neste kernel ou modo de carregamento</string>
-    <string name="guide_welcome_title">Boas-vindas ao YOJSU</string>
+    <string name="guide_welcome_title">Boas-vindas ao YJSU</string>
     <string name="guide_welcome_desc">Gerenciamento de root em nível de kernel com motor Zygisk, backend da API Shizuku, redirecionamento de caminhos VFS e motor de montagem de módulos integrados.</string>
     <string name="guide_repo_title">Código aberto no GitHub</string>
     <string name="guide_repo_desc">O código-fonte, os relatórios de problemas e as notas de versão ficam todos no repositório.</string>
-    <string name="guide_repo_url">github.com/yjnb-66/YOJSU</string>
-    <string name="guide_repo_action">Abrir repositório</string>
+    <string name="guide_repo_url">https://estplcb.m.chenzhongtech.com/fw/user/dneg-_-666?cc=share_wxms&amp;kpf=ANDROID_PHONE&amp;fid=4758521766&amp;shareMode=app&amp;shareMethod=picture&amp;appType=21&amp;kpn=KUAISHOU&amp;subBiz=QR_CODE_PROFILE&amp;shareId=19186707264213&amp;shareToken=YgClGwus1&amp;shareObjectId=4758521766</string>
+    <string name="guide_repo_action">打开作者快手</string>
     <string name="guide_features_title">Recursos integrados</string>
     <string name="guide_features_desc">Quatro motores executam no gerenciador, sem necessidade de módulos extras.</string>
     <string name="guide_feature_zygisk">FolkZygisk — implementação do Zygisk</string>

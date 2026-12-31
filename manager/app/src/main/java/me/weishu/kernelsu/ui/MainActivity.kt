@@ -528,6 +528,7 @@ open class MainActivity : FragmentActivity() {
                             .trackNavPointer(navOriginState)
                     ) {
                         MainBackground(navDisplay)
+                        me.weishu.kernelsu.ui.component.FloatingMascot()
                     }
                     guidePage?.let { page ->
                         FirstRunGuide(

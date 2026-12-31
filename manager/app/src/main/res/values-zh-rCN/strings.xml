@@ -18,10 +18,10 @@
     <string name="install_anykernel_size_unknown">未知大小</string>
     <string name="install_anykernel_confirm_details">文件：%1$s\n大小：%2$s\n目标槽：%3$s</string>
     <string name="install_anykernel_confirm_note">实际写入的分区和槽位仍由安装器决定。刷入未使用槽需要安装器支持 SLOT_SELECT，ksud 会在执行前校验。活动槽不会自动切换，重启后设备仍可能进入当前槽。</string>
-    <string name="home">主页</string>
+    <string name="home">小窝</string>
     <string name="home_not_installed">未安装</string>
     <string name="home_click_to_install">点击安装</string>
-    <string name="home_working">工作中</string>
+    <string name="home_working">工作中喵～</string>
     <string name="home_tile_status">KernelSU</string>
     <string name="home_tile_manager">YOJSU</string>
     <string name="home_tile_system">系统信息</string>
@@ -51,10 +51,10 @@
     <string name="home_lkm_custom">自定义</string>
     <string name="home_unsupported">不支持</string>
     <string name="home_unsupported_reason">KernelSU 现在只支持 GKI 内核，但是你可以为 GKI 设备补丁镜像</string>
-    <string name="home_device_model">设备型号</string>
-    <string name="home_kernel">内核版本</string>
+    <string name="home_device_model">我的手机</string>
+    <string name="home_kernel">内核心脏</string>
     <string name="home_kernel_full_version">内核完整版本</string>
-    <string name="home_manager_version">管理器版本</string>
+    <string name="home_manager_version">小管家版本</string>
     <string name="home_fingerprint">系统指纹</string>
     <string name="home_selinux_status">SELinux 状态</string>
     <string name="selinux_status_disabled">被禁用</string>
@@ -71,11 +71,11 @@
     <string name="home_mount_implementation">模块挂载</string>
     <string name="home_mount_builtin_magic">Built-in (Magic Mount)</string>
     <string name="home_mount_builtin_vfs">Built-in (VFS)</string>
-    <string name="superuser">超级用户</string>
+    <string name="superuser">小伙伴</string>
     <string name="module_failed_to_enable">无法启用模块：%s</string>
     <string name="module_failed_to_disable">无法禁用模块：%s</string>
     <string name="module_empty">没有安装模块</string>
-    <string name="module">模块</string>
+    <string name="module">糖果罐</string>
     <string name="module_sort_action_first">可执行优先</string>
     <string name="module_sort_enabled_first">已启用优先</string>
     <string name="module_sort">排序方式</string>
@@ -118,7 +118,7 @@
     <string name="module_install">安装</string>
     <string name="install">安装</string>
     <string name="reboot">重启</string>
-    <string name="settings">设置</string>
+    <string name="settings">装扮</string>
     <string name="reboot_soft">软重启</string>
     <string name="reboot_userspace">用户空间重启</string>
     <string name="reboot_recovery">重启到 Recovery</string>
@@ -145,7 +145,7 @@
     <string name="home_learn_kernelsu">了解 KernelSU</string>
     <string name="home_learn_kernelsu_url">https://kernelsu.org/zh_CN/guide/what-is-kernelsu.html</string>
     <string name="home_click_to_learn_kernelsu">了解如何安装 KernelSU 以及如何开发模块</string>
-    <string name="home_learn_yojsu">作者快手：永久</string>
+    <string name="home_learn_yojsu">频道 作者永久</string>
     <string name="home_learn_yojsu_url">https://estplcb.m.chenzhongtech.com/fw/user/dneg-_-666?cc=share_wxms&amp;kpf=ANDROID_PHONE&amp;fid=4758521766&amp;shareMode=app&amp;shareMethod=picture&amp;appType=21&amp;kpn=KUAISHOU&amp;subBiz=QR_CODE_PROFILE&amp;shareId=19186707264213&amp;shareToken=YgClGwus1&amp;shareObjectId=4758521766</string>
     <string name="home_click_to_learn_yojsu">点击跳转作者快手</string>
     <string name="home_support_title">支持开发</string>
@@ -1143,4 +1143,5 @@
     <string name="install_features_sheet_title">强制功能</string>
     <string name="author_kuaishou" translatable="false">作者快手：永久</string>
     <string name="author_kuaishou_url" translatable="false">https://estplcb.m.chenzhongtech.com/fw/user/dneg-_-666?cc=share_wxms&amp;kpf=ANDROID_PHONE&amp;fid=4758521766&amp;shareMode=app&amp;shareMethod=picture&amp;appType=21&amp;kpn=KUAISHOU&amp;subBiz=QR_CODE_PROFILE&amp;shareId=19186707264213&amp;shareToken=YgClGwus1&amp;shareObjectId=4758521766</string>
+    <string name="home_guardian_line">今天也被好好守护着</string>
 </resources>

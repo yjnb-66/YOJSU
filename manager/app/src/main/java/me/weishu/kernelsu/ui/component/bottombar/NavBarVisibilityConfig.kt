@@ -34,7 +34,7 @@ object NavBarVisibilityConfig {
     )
 
     fun isVisible(destination: BottomBarDestination): Boolean = when (destination) {
-        BottomBarDestination.Plugin -> prefs.getBoolean(KEY_PLUGIN, true)
+        BottomBarDestination.Plugin -> prefs.getBoolean(KEY_PLUGIN, false)
         BottomBarDestination.SuperUser -> prefs.getBoolean(KEY_SUPERUSER, true)
         BottomBarDestination.Module -> prefs.getBoolean(KEY_MODULE, true)
         else -> true

@@ -1,5 +1,6 @@
 package me.weishu.kernelsu.ui.screen.home
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -23,6 +24,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.itos.coui.button.Button as CouiButton
@@ -184,63 +187,131 @@ internal fun StatusCard(
             }
         }
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(if (isCouiHomeSkin()) 20.dp else 24.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                statusIcon,
-                contentDescription = statusTitle,
-                modifier = Modifier.size(if (isCouiHomeSkin()) 28.dp else 24.dp),
-            )
-            Spacer(Modifier.width(20.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = statusTitle,
-                        style = FolkType.Title
-                    )
-                    if (ksuActive && state.isSafeMode) {
-                        Spacer(Modifier.width(8.dp))
-                        StatusTag(
-                            label = stringResource(id = R.string.safe_mode),
-                            contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                            backgroundColor = MaterialTheme.colorScheme.errorContainer
+        if (isCouiHomeSkin()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(20.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    statusIcon,
+                    contentDescription = statusTitle,
+                    modifier = Modifier.size(28.dp),
+                )
+                Spacer(Modifier.width(20.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = statusTitle,
+                            style = FolkType.Title
                         )
+                        if (ksuActive && state.isSafeMode) {
+                            Spacer(Modifier.width(8.dp))
+                            StatusTag(
+                                label = stringResource(id = R.string.safe_mode),
+                                contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                                backgroundColor = MaterialTheme.colorScheme.errorContainer
+                            )
+                        }
+                        if (ksuActive && state.isLateLoadMode) {
+                            Spacer(Modifier.width(8.dp))
+                            StatusTag(
+                                label = stringResource(id = R.string.jailbreak_mode),
+                                contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                                backgroundColor = MaterialTheme.colorScheme.errorContainer
+                            )
+                        }
                     }
-                    if (ksuActive && state.isLateLoadMode) {
-                        Spacer(Modifier.width(8.dp))
-                        StatusTag(
-                            label = stringResource(id = R.string.jailbreak_mode),
-                            contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                            backgroundColor = MaterialTheme.colorScheme.errorContainer
+                    Spacer(Modifier.height(4.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = statusSummary,
+                            modifier = Modifier.weight(1f, fill = false),
+                            style = FolkType.Summary,
+                            color = LocalWallpaperSupportingColor.current
+                                ?: MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                        if (state.showCustomLkmBadge) {
+                            Spacer(Modifier.width(8.dp))
+                            StatusTag(
+                                label = stringResource(R.string.home_lkm_custom),
+                                contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                                backgroundColor = MaterialTheme.colorScheme.tertiaryContainer,
+                            )
+                        }
                     }
                 }
-                Spacer(Modifier.height(4.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                if (statusTrailing != null) {
+                    Spacer(Modifier.width(16.dp))
+                    statusTrailing()
+                }
+            }
+        } else {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(20.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = statusTitle,
+                            style = FolkType.Title,
+                        )
+                        if (ksuActive && state.isSafeMode) {
+                            Spacer(Modifier.width(8.dp))
+                            StatusTag(
+                                label = stringResource(id = R.string.safe_mode),
+                                contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                                backgroundColor = MaterialTheme.colorScheme.errorContainer,
+                            )
+                        }
+                        if (ksuActive && state.isLateLoadMode) {
+                            Spacer(Modifier.width(8.dp))
+                            StatusTag(
+                                label = stringResource(id = R.string.jailbreak_mode),
+                                contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                                backgroundColor = MaterialTheme.colorScheme.errorContainer,
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(4.dp))
                     Text(
                         text = statusSummary,
-                        modifier = Modifier.weight(1f, fill = false),
                         style = FolkType.Summary,
-                        color = LocalWallpaperSupportingColor.current
-                            ?: MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = stringResource(R.string.home_guardian_line),
+                        style = FolkType.Summary,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     if (state.showCustomLkmBadge) {
-                        Spacer(Modifier.width(8.dp))
+                        Spacer(Modifier.height(6.dp))
                         StatusTag(
                             label = stringResource(R.string.home_lkm_custom),
                             contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
                             backgroundColor = MaterialTheme.colorScheme.tertiaryContainer,
                         )
                     }
+                    if (badge != null) {
+                        Spacer(Modifier.height(10.dp))
+                        HomeModeBadge(badge)
+                    } else if (statusTrailing != null) {
+                        Spacer(Modifier.height(10.dp))
+                        statusTrailing()
+                    }
                 }
-            }
-            if (statusTrailing != null) {
-                Spacer(Modifier.width(16.dp))
-                statusTrailing()
+                Spacer(Modifier.width(8.dp))
+                Image(
+                    painter = painterResource(R.drawable.home_mascot),
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.height(120.dp),
+                )
             }
         }
     }

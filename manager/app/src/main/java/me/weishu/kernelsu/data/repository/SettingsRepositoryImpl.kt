@@ -31,6 +31,7 @@ import me.weishu.kernelsu.data.model.SupportLinksStyle
 import me.weishu.kernelsu.data.modulestore.StoreSourceKind
 import me.weishu.kernelsu.data.themestore.ThemeStoreMode
 import me.weishu.kernelsu.ksuApp
+import me.weishu.kernelsu.ui.theme.SakuraColors
 import me.weishu.kernelsu.magica.BootCompletedReceiver
 import me.weishu.kernelsu.ui.util.execKsud
 import me.weishu.kernelsu.ui.util.execKsudResult
@@ -106,11 +107,11 @@ class SettingsRepositoryImpl : SettingsRepository {
         set(value) = prefs.edit { putBoolean("github_mirror", value) }
 
     override var themeMode: Int
-        get() = prefs.getInt("color_mode", 0)
+        get() = prefs.getInt("color_mode", 1)
         set(value) = prefs.edit { putInt("color_mode", value) }
 
     override var keyColor: Int
-        get() = prefs.getInt("key_color", 0)
+        get() = prefs.getInt("key_color", SakuraColors.SeedArgb)
         set(value) = prefs.edit { putInt("key_color", value) }
 
     override var colorStyle: String

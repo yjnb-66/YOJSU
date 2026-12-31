@@ -1,5 +1,7 @@
 package me.weishu.kernelsu.ui.screen.settings
 
+import me.weishu.kernelsu.ui.theme.SakuraColors
+
 import androidx.compose.runtime.Immutable
 import com.materialkolor.PaletteStyle
 import com.materialkolor.dynamiccolor.ColorSpec
@@ -24,8 +26,8 @@ data class SettingsUiState(
     val githubMirror: Boolean = false,
     val autoSafeMode: Boolean? = null,
     val autoSafeModeBusy: Boolean = true,
-    val themeMode: Int = 0,
-    val keyColor: Int = 0,
+    val themeMode: Int = 1,
+    val keyColor: Int = SakuraColors.SeedArgb,
     val colorStyle: String = PaletteStyle.TonalSpot.name,
     val colorSpec: String = ColorSpec.SpecVersion.SPEC_2025.name,
     val enablePredictiveBack: Boolean = false,

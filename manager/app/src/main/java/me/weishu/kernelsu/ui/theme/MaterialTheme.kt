@@ -188,6 +188,12 @@ fun MaterialKernelSUTheme(
                 LocalRippleConfiguration provides rippleConfiguration,
                 LocalWallpaperDim provides renderDim,
                 LocalFolkWallpaperTokens provides wallpaperTokens,
+                LocalSakuraBackground provides (
+                    skin == UiSkin.MATERIAL &&
+                        !wallpaperActive &&
+                        preview == null &&
+                        appSettings.keyColor == SakuraColors.SeedArgb
+                    ),
             ) {
                 if (preview == null) MonetColorsProvider.UpdateCss(colorScheme)
                 if (skin == UiSkin.COUI) {

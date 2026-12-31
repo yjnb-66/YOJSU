@@ -68,8 +68,10 @@ fun ColorSpec.SpecVersion.effectiveFor(style: PaletteStyle): ColorSpec.SpecVersi
 
 object ThemeController {
     fun getAppSettings(repo: SettingsRepository = SettingsRepositoryImpl()): AppSettings {
-        val colorMode = ColorMode.fromValue(repo.themeMode)
-        val keyColor = repo.keyColor
+        // YOJSU: the sakura pink light theme is the fixed look of this build; the appearance
+        // screen is removed, so stale preferences must not bring another palette back.
+        val colorMode = ColorMode.LIGHT
+        val keyColor = SakuraColors.SeedArgb
         val paletteStyleStr = repo.colorStyle
         val paletteStyle = try {
             PaletteStyle.valueOf(paletteStyleStr)
@@ -89,7 +91,7 @@ object ThemeController {
             else -> 0.0
         }
         return AppSettings(colorMode, keyColor, paletteStyle, colorSpec,
-            repo.useSystemDynamicColor, repo.colorGenerationMode, contrast)
+            false, repo.colorGenerationMode, contrast)
     }
 }
 

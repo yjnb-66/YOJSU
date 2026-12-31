@@ -59,6 +59,10 @@ fun rememberKernelSUColorScheme(
     generationMode: String = "custom",
 ): ColorScheme {
     val context = LocalContext.current
+    // YOJSU sakura palette: the default key colour selects the hand-tuned pink scheme.
+    if (seedColor == Color(SakuraColors.SeedArgb)) {
+        return sakuraColorScheme(isDark, isAmoled)
+    }
     if (generationMode == "classic" && seedColor == Color.Unspecified) {
         return (if (isDark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context))
             .withSemanticError(isDark).amoledBackground(isAmoled)

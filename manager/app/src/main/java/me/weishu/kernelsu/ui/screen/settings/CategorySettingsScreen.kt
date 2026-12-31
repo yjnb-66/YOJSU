@@ -143,6 +143,7 @@ private fun CategoryContent(
         SettingsCategory.AUTHENTICATION -> AuthenticationSettingsContent()
         SettingsCategory.MULTIMEDIA -> MultimediaCategoryContent()
         SettingsCategory.BACKUP -> BackupSettingsContent()
+        SettingsCategory.ANTICHECK -> AntiCheckCategoryContent()
         SettingsCategory.APPEARANCE, null -> Unit
     }
 }

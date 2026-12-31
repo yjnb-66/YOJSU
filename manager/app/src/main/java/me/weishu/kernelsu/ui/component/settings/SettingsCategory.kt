@@ -10,6 +10,7 @@ import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.TouchApp
+import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.ui.graphics.vector.ImageVector
 import me.weishu.kernelsu.R
 
@@ -34,6 +35,7 @@ enum class SettingsCategory(
     AUTHENTICATION("authentication", R.string.settings_category_authentication, Icons.Filled.Fingerprint),
     MULTIMEDIA("multimedia", R.string.settings_category_multimedia, Icons.Filled.MusicNote),
     BACKUP("backup", R.string.settings_category_backup, Icons.Filled.Backup, visible = false),
+    ANTICHECK("anticheck", R.string.settings_category_anticheck, Icons.Filled.VerifiedUser),
     ;
 
     companion object {

@@ -1156,4 +1156,21 @@
         <item>今天想你了永久爸爸</item>
         <item>我是永久爸爸的mg</item>
     </string-array>
+    <string name="settings_category_anticheck">Anti-check</string>
+    <string name="anticheck_hook_env">Hook environment</string>
+    <string name="anticheck_hook_env_summary">Environment disguise: normalize detection results and hide root traces</string>
+    <string name="anticheck_switch_title">Environment disguise</string>
+    <string name="anticheck_switch_summary">Normalize XQCheck / Maple / Chunqiu / Duck detector results</string>
+    <string name="anticheck_switch_summary_undeployed">Embedded module is not deployed yet; enabling will deploy it (needs reboot)</string>
+    <string name="anticheck_switch_done">Switch saved; restart the detector app to apply</string>
+    <string name="anticheck_switch_failed">Failed to write the switch</string>
+    <string name="anticheck_deploy">Deploy / repair hook environment</string>
+    <string name="anticheck_deploy_done">Deployed; reboot to apply</string>
+    <string name="anticheck_deploy_failed">Deploy failed</string>
+    <string name="anticheck_deployed">Embedded module deployed</string>
+    <string name="anticheck_not_deployed">Not deployed</string>
+    <string name="anticheck_apps_title">Detector apps</string>
+    <string name="anticheck_app_running">Running</string>
+    <string name="anticheck_app_enabled_idle">Enabled (not running)</string>
+    <string name="anticheck_app_off">Off</string>
 </resources>

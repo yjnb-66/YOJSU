@@ -408,6 +408,7 @@ open class MainActivity : FragmentActivity() {
                             entryProvider = entryProvider<NavKey> {
                                 entry<Route.Main> { mainScreenEntry() }
                                 entry<Route.About> { AboutScreen(onShowGuide = { guidePage = SkinPickerPage }) }
+                                entry<Route.AntiCheckHook> { me.weishu.kernelsu.ui.screen.anticheck.AntiCheckHookScreen() }
                                 entry<Route.Sulog> { SulogScreen() }
                                 entry<Route.Susfs> { me.weishu.kernelsu.ui.screen.SusfsScreen() }
                                 entry<Route.UtsView> {

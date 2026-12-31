@@ -1161,13 +1161,13 @@
     <string name="anticheck_hook_env_summary">Environment disguise: normalize detection results and hide root traces</string>
     <string name="anticheck_switch_title">Environment disguise</string>
     <string name="anticheck_switch_summary">Normalize XQCheck / Maple / Chunqiu / Duck detector results</string>
-    <string name="anticheck_switch_summary_undeployed">Embedded module is not deployed yet; enabling will deploy it (needs reboot)</string>
-    <string name="anticheck_switch_done">Switch saved; restart the detector app to apply</string>
+    <string name="anticheck_switch_summary_undeployed">Hook environment is not set up yet; enabling will deploy it (needs reboot)</string>
+    <string name="anticheck_switch_done">Switch saved; reboot to apply</string>
     <string name="anticheck_switch_failed">Failed to write the switch</string>
     <string name="anticheck_deploy">Deploy / repair hook environment</string>
     <string name="anticheck_deploy_done">Deployed; reboot to apply</string>
     <string name="anticheck_deploy_failed">Deploy failed</string>
-    <string name="anticheck_deployed">Embedded module deployed</string>
+    <string name="anticheck_deployed">Deployed by the manager</string>
     <string name="anticheck_not_deployed">Not deployed</string>
     <string name="anticheck_apps_title">Detector apps</string>
     <string name="anticheck_app_running">Running</string>

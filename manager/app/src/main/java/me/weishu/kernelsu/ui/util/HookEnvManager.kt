@@ -4,19 +4,17 @@ import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.util.zip.ZipEntry
-import java.util.zip.ZipOutputStream
 
 /**
- * Embedded "Hook 环境" feature, ported from the xqguard Zygisk module.
+ * Built-in "Hook 环境" feature, ported from the xqguard Zygisk module.
  *
- * The payload ships in the manager's assets; enabling the feature deploys it as a normal module
- * through ksud (so the Zygisk engine loads it at boot) and writes the runtime switch files the
- * native hook reads from each detector app's data directory. Nothing has to be flashed by hand.
+ * The payload ships in the manager's assets and is staged in a manager-owned directory, not in
+ * the KernelSU module tree: the built-in FolkZygisk engine loads the library directly, so nothing
+ * appears in the module list. The feature writes the runtime switch files the native hook reads
+ * from each detector app's data directory.
  */
 object HookEnvManager {
-    private const val MODULE_ID = "xqguard"
-    private const val MODULE_DIR = "/data/adb/modules/$MODULE_ID"
+    private const val HOOK_DIR = "/data/adb/ksu/hookenv"
     private const val ASSET_ROOT = "xqguard"
 
     private val MODULE_FILES = listOf(
@@ -80,24 +78,48 @@ object HookEnvManager {
         return out
     }
 
-    /** Installs or refreshes the embedded module through ksud; the zygote picks it up next boot. */
+    /** Stages the payload for the built-in Zygisk engine and enables that engine for the next boot. */
     suspend fun deploy(context: Context): Result<Unit> = withContext(Dispatchers.IO) {
         runCatching {
-            val zip = File(context.cacheDir, "yojsu-hook-env.zip")
-            ZipOutputStream(zip.outputStream().buffered()).use { stream ->
-                MODULE_FILES.forEach { path ->
-                    val bytes = context.assets.open("$ASSET_ROOT/$path").use { it.readBytes() }
-                    stream.putNextEntry(ZipEntry(path))
-                    stream.write(bytes)
-                    stream.closeEntry()
+            val stage = File(context.cacheDir, "hookenv-stage")
+            stage.deleteRecursively()
+            MODULE_FILES.forEach { path ->
+                val target = File(stage, path)
+                target.parentFile?.mkdirs()
+                context.assets.open("$ASSET_ROOT/$path").use { input ->
+                    target.outputStream().use { output -> input.copyTo(output) }
                 }
             }
-            val result = execKsudResult("module install ${zip.absolutePath.shellQuote()}")
-            if (!result.isSuccess) {
+
+            val from = stage.absolutePath.shellQuote()
+            val hook = HOOK_DIR.shellQuote()
+            val script = """
+                set -e
+                rm -rf $hook
+                mkdir -p $hook/zygisk $hook/webroot
+                cp -f $from/*.sh $hook/
+                cp -f $from/module.prop $hook/module.prop
+                cp -f $from/webroot/*.sh $hook/webroot/
+                cp -f $from/zygisk/arm64-v8a.so $hook/zygisk/arm64-v8a.so
+                chmod 755 $hook/*.sh $hook/webroot/*.sh
+                chmod 644 $hook/module.prop $hook/zygisk/arm64-v8a.so
+                chown -R 0:0 $hook
+                if command -v toybox >/dev/null 2>&1; then
+                  toybox chcon -R u:object_r:ksu_file:s0 $hook 2>/dev/null || true
+                else
+                  chcon -R u:object_r:ksu_file:s0 $hook 2>/dev/null || true
+                fi
+                rm -rf /data/adb/modules/xqguard /data/adb/modules_update/xqguard
+                echo HOOK_DEPLOYED
+            """.trimIndent()
+            val lines = runRoot(script)
+            check(lines.any { it.trim() == "HOOK_DEPLOYED" }) { "hook environment deploy failed" }
+            val enable = execKsudResult("zygisk enable")
+            if (!enable.isSuccess) {
                 error(
-                    result.err.joinToString("\n")
-                        .ifBlank { result.out.joinToString("\n") }
-                        .ifBlank { "module install failed: exit ${result.code}" }
+                    enable.err.joinToString("\n")
+                        .ifBlank { enable.out.joinToString("\n") }
+                        .ifBlank { "zygisk enable failed: exit ${enable.code}" }
                 )
             }
         }
@@ -132,14 +154,14 @@ object HookEnvManager {
         runCatching { runRoot(script).any { it.trim() == "OK" } }.getOrDefault(false)
     }
 
-    /** Runs the module's own status scripts and merges their key=value output. */
+    /** Runs the status scripts staged with the payload and merges their key=value output. */
     suspend fun readStatus(): HookEnvStatus = withContext(Dispatchers.IO) {
         val script = """
             echo '##deployed'
-            [ -f $MODULE_DIR/module.prop ] && echo 1 || echo 0
+            [ -f $HOOK_DIR/module.prop ] && echo 1 || echo 0
             for s in status maple_status chunqiu_status duck_status; do
               echo "##${'$'}s"
-              [ -f $MODULE_DIR/webroot/"${'$'}s".sh ] && sh $MODULE_DIR/webroot/"${'$'}s".sh 2>/dev/null
+              [ -f $HOOK_DIR/webroot/"${'$'}s".sh ] && sh $HOOK_DIR/webroot/"${'$'}s".sh 2>/dev/null
             done
         """.trimIndent()
         val lines = runRoot(script)

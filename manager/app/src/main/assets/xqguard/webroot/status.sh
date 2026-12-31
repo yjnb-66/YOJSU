@@ -3,7 +3,7 @@
 # filenames; the target package is decoded at runtime.
 PATH=/bin:/system/bin:/vendor/bin:/system/xbin:$PATH
 set -u
-[ -f /data/adb/modules/xqguard/ksud_compat.sh ] && . /data/adb/modules/xqguard/ksud_compat.sh
+[ -f /data/adb/ksu/hookenv/ksud_compat.sh ] && . /data/adb/ksu/hookenv/ksud_compat.sh
 pkg=$(printf '\143\157\155\056\170\157\165\157\056\143\150\145\143\153')
 
 USER_ROOT="${XQ_USER_ROOT:-/data/user}"
@@ -173,7 +173,7 @@ emit_zygisk() {
   printf 'XQ_F_CALLED=%s\n' "$_xqf"
   printf 'XQ_REG=%s\n' "$_xqreg"
   _mod_disabled=0
-  [ -f /data/adb/modules/xqguard/disable ] && _mod_disabled=1
+  [ -f /data/adb/ksu/hookenv/disable ] && _mod_disabled=1
   printf 'MOD_DISABLED=%s\n' "$_mod_disabled"
   scan_target_process
   printf 'XQ_TARGET_PID=%s\n' "$XQ_TARGET_PID"

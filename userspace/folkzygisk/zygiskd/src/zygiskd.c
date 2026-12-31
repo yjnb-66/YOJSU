@@ -60,6 +60,36 @@ struct rzd_info_payload {
   #define ARCH_STR "unknown"
 #endif
 
+static void free_modules(struct Context *restrict context);
+
+/* Appends one module to the context; closes lib_fd on failure. */
+static int append_module(struct Context *restrict context, const char *name, int lib_fd) {
+  struct Module *tmp_modules = realloc(context->modules, (context->len + 1) * sizeof(struct Module));
+  if (tmp_modules == NULL) {
+    LOGE("Failed reallocating memory for modules.");
+
+    close(lib_fd);
+
+    return -1;
+  }
+  context->modules = tmp_modules;
+
+  context->modules[context->len].name = strdup(name);
+  if (context->modules[context->len].name == NULL) {
+    LOGE("Failed to strdup for the module \"%s\": %s", name, strerror(errno));
+
+    close(lib_fd);
+
+    return -1;
+  }
+
+  context->modules[context->len].lib_fd = lib_fd;
+  context->modules[context->len].companion = -1;
+  context->len++;
+
+  return 0;
+}
+
 /* WARNING: Dynamic memory based */
 static void load_modules(struct Context *restrict context) {
   context->len = 0;
@@ -68,84 +98,64 @@ static void load_modules(struct Context *restrict context) {
   DIR *dir = opendir(PATH_MODULES_DIR);
   if (dir == NULL) {
     LOGE("Failed opening modules directory: %s.", PATH_MODULES_DIR);
+  } else {
+    LOGI("Loading modules for architecture: " ARCH_STR);
 
-    return;
-  }
+    struct dirent *entry;
+    while ((entry = readdir(dir)) != NULL) {
+      if (entry->d_type != DT_DIR) continue; /* INFO: Only directories */
+      if (strcmp(entry->d_name, ".") == 0 || strcmp(entry->d_name, "..") == 0 || strcmp(entry->d_name, "rezygisk") == 0) continue;
 
-  LOGI("Loading modules for architecture: " ARCH_STR);
+      char *name = entry->d_name;
+      char so_path[PATH_MAX];
+      snprintf(so_path, PATH_MAX, "/data/adb/modules/%s/zygisk/" ARCH_STR ".so", name);
 
-  struct dirent *entry;
-  while ((entry = readdir(dir)) != NULL) {
-    if (entry->d_type != DT_DIR) continue; /* INFO: Only directories */
-    if (strcmp(entry->d_name, ".") == 0 || strcmp(entry->d_name, "..") == 0 || strcmp(entry->d_name, "rezygisk") == 0) continue;
+      if (access(so_path, R_OK) == -1) continue;
 
-    char *name = entry->d_name;
-    char so_path[PATH_MAX];
-    snprintf(so_path, PATH_MAX, "/data/adb/modules/%s/zygisk/" ARCH_STR ".so", name);
+      char disabled[PATH_MAX];
+      snprintf(disabled, PATH_MAX, "/data/adb/modules/%s/disable", name);
 
-    if (access(so_path, R_OK) == -1) continue;
+      if (access(disabled, F_OK) == 0) continue;
 
-    char disabled[PATH_MAX];
-    snprintf(disabled, PATH_MAX, "/data/adb/modules/%s/disable", name);
+      int lib_fd = open(so_path, O_RDONLY | O_CLOEXEC);
+      if (lib_fd == -1) {
+        LOGE("Failed loading module \"%s\"", name);
 
-    if (access(disabled, F_OK) == 0) continue;
-
-    int lib_fd = open(so_path, O_RDONLY | O_CLOEXEC);
-    if (lib_fd == -1) {
-      LOGE("Failed loading module \"%s\"", name);
-
-      continue;
-    }
-
-    struct Module *tmp_modules = realloc(context->modules, (context->len + 1) * sizeof(struct Module));
-    if (tmp_modules == NULL) {
-      LOGE("Failed reallocating memory for modules.");
-
-      close(lib_fd);
-
-      for (size_t i = 0; i < context->len; i++) {
-        free(context->modules[i].name);
-        if (context->modules[i].companion >= 0) close(context->modules[i].companion);
-        if (context->modules[i].lib_fd >= 0) close(context->modules[i].lib_fd);
+        continue;
       }
 
-      free(context->modules);
-      context->modules = NULL;
-      context->len = 0;
+      if (append_module(context, name, lib_fd) != 0) {
+        closedir(dir);
+        free_modules(context);
+        context->modules = NULL;
+        context->len = 0;
 
-      closedir(dir);
-
-      return;
-    }
-    context->modules = tmp_modules;
-
-    context->modules[context->len].name = strdup(name);
-    if (context->modules[context->len].name == NULL) {
-      LOGE("Failed to strdup for the module \"%s\": %s", name, strerror(errno));
-
-      close(lib_fd);
-
-      for (size_t i = 0; i < context->len; i++) {
-        free(context->modules[i].name);
-        if (context->modules[i].companion >= 0) close(context->modules[i].companion);
-        if (context->modules[i].lib_fd >= 0) close(context->modules[i].lib_fd);
+        return;
       }
-
-      free(context->modules);
-      context->modules = NULL;
-      context->len = 0;
-
-      closedir(dir);
-
-      return;
     }
 
-    context->modules[context->len].lib_fd = lib_fd;
-    context->modules[context->len].companion = -1;
-    context->len++;
+    closedir(dir);
   }
 
-  closedir(dir);
+  /* Built-in hook environment owned by the manager: not an installed module. The library is
+   * picked up from the manager directory and addressed through the relative module id so the
+   * engine's existing path builders work unchanged. */
+  char builtin_so[PATH_MAX];
+  snprintf(builtin_so, PATH_MAX, FOLKZYGISK_BUILTIN_HOOK_DIR "/zygisk/" ARCH_STR ".so");
+  if (access(builtin_so, R_OK) == 0) {
+    char builtin_disabled[PATH_MAX];
+    snprintf(builtin_disabled, PATH_MAX, FOLKZYGISK_BUILTIN_HOOK_DIR "/disable");
+    if (access(builtin_disabled, F_OK) != 0) {
+      int lib_fd = open(builtin_so, O_RDONLY | O_CLOEXEC);
+      if (lib_fd == -1) {
+        LOGE("Failed loading built-in hook environment");
+      } else if (append_module(context, FOLKZYGISK_BUILTIN_HOOK_MODULE, lib_fd) != 0) {
+        free_modules(context);
+        context->modules = NULL;
+        context->len = 0;
+      }
+    }
+  }
 }
 
 static void free_modules(struct Context *restrict context) {

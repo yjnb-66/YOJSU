@@ -72,6 +72,13 @@ Startup clears stale runtime artifacts while preserving and checking the monitor
 lock inode, detaches the child session and cgroup before exec, and applies the
 built-in SELinux policy. Socket binding removes the stale socket under that lock.
 
+- Added a built-in hook environment payload for the manager's 防查 feature. zygiskd
+  loads `/data/adb/ksu/hookenv/zygisk/<abi>.so` when present and treats it as the module
+  `../ksu/hookenv`; the relative id keeps the existing `/data/adb/modules/%s` path builders
+  (module.prop lookup in the loader, library path and module dir) resolving to the
+  manager-owned directory, so no installed KernelSU module is required. The engine still
+  honors a `disable` marker in that directory.
+
 ## Native build
 
 ```sh

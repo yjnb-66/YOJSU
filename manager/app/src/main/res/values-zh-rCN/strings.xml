@@ -1156,13 +1156,13 @@
     <string name="anticheck_hook_env_summary">环境伪装：归一化检测结果，隐藏 Root 与环境特征</string>
     <string name="anticheck_switch_title">环境伪装</string>
     <string name="anticheck_switch_summary">开启后对 XQCheck / Maple / 春秋 / 鸭子的检测结果归一化</string>
-    <string name="anticheck_switch_summary_undeployed">尚未部署内嵌模块，开启时会自动部署（重启后生效）</string>
-    <string name="anticheck_switch_done">开关已写入，重启检测 App 后生效</string>
+    <string name="anticheck_switch_summary_undeployed">尚未初始化 Hook 环境，开启时会自动部署（重启后生效）</string>
+    <string name="anticheck_switch_done">开关已写入，重启设备后生效</string>
     <string name="anticheck_switch_failed">开关写入失败</string>
     <string name="anticheck_deploy">部署 / 修复 Hook 环境</string>
     <string name="anticheck_deploy_done">已部署，重启设备后生效</string>
     <string name="anticheck_deploy_failed">部署失败</string>
-    <string name="anticheck_deployed">已内嵌部署</string>
+    <string name="anticheck_deployed">已部署到管理器</string>
     <string name="anticheck_not_deployed">未部署</string>
     <string name="anticheck_apps_title">检测应用状态</string>
     <string name="anticheck_app_running">运行中</string>

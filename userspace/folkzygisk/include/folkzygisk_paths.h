@@ -11,4 +11,11 @@
 #define FOLKZYGISK_DAEMON_BASE FOLKZYGISK_ENGINE_DIR "/bin/zygiskd"
 #define FOLKZYGISK_TRACER_BASE FOLKZYGISK_ENGINE_DIR "/bin/zygisk-ptrace"
 
+/* Manager-owned hook environment. It lives outside the module tree and is loaded by the engine
+ * as a built-in feature instead of an installed KernelSU module. The relative module id makes
+ * the /data/adb/modules/%s path builders (module.prop lookup, library path and module dir)
+ * resolve to this directory. */
+#define FOLKZYGISK_BUILTIN_HOOK_DIR "/data/adb/ksu/hookenv"
+#define FOLKZYGISK_BUILTIN_HOOK_MODULE "../ksu/hookenv"
+
 #endif

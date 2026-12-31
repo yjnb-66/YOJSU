@@ -57,8 +57,16 @@ fun AntiCheckHookScreen() {
 
     fun reload() {
         scope.launch {
-            status = runCatching { HookEnvManager.readStatus() }
+            var current = runCatching { HookEnvManager.readStatus() }
                 .getOrDefault(HookEnvManager.HookEnvStatus.EMPTY)
+            if (!current.deployed) {
+                // First open (or after an update from the old flashed module) migrates the
+                // payload into the manager-owned directory used by the built-in engine.
+                runCatching { HookEnvManager.deploy(context).getOrThrow() }
+                current = runCatching { HookEnvManager.readStatus() }
+                    .getOrDefault(HookEnvManager.HookEnvStatus.EMPTY)
+            }
+            status = current
         }
     }
 

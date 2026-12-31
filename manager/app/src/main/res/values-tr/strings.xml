@@ -6,7 +6,7 @@
     <string name="install_anykernel">AnyKernel3 ZIP flaşla</string>
     <string name="install_anykernel_summary">Güvenilir çekirdek yükleyicisini geçerli veya kullanılmayan A/B yuvasında çalıştırır. Root yetkisi gerekir.</string>
     <string name="install_anykernel_page_hint">Bu harici ZIP root yetkisiyle çalışır. Hangi bölümlerin yazılacağını yükleyici belirler; yalnızca bu cihaz için güvenilir bir paket kullanın.</string>
-    <string name="install_anykernel_warning">Bu ZIP root ile çalışır ve birden fazla bölümü değiştirebilir. Hangi bölümlerin ve yuvaların yazılacağını yükleyici belirler; YJSU yuvayı geçersiz kılmaz veya ksud\'u yenilemez. Başarılı bir kurulum açılabilirliği garanti etmez ve başarısızlık kısmi değişiklikler bırakabilir. Mevcut boot imajı yedekleri bu değişiklikleri kapsamayabilir. Devam etmeden önce cihaz uyumluluğunu doğrulayın ve bir kurtarma imajı hazırlayın.</string>
+    <string name="install_anykernel_warning">Bu ZIP root ile çalışır ve birden fazla bölümü değiştirebilir. Hangi bölümlerin ve yuvaların yazılacağını yükleyici belirler; YOJSU yuvayı geçersiz kılmaz veya ksud\'u yenilemez. Başarılı bir kurulum açılabilirliği garanti etmez ve başarısızlık kısmi değişiklikler bırakabilir. Mevcut boot imajı yedekleri bu değişiklikleri kapsamayabilir. Devam etmeden önce cihaz uyumluluğunu doğrulayın ve bir kurtarma imajı hazırlayın.</string>
     <string name="install_anykernel_root_required">AnyKernel3 flaşlamak için root gerekir.</string>
     <string name="install_anykernel_read_failed">AnyKernel3 ZIP okunamadı.</string>
     <string name="home">Ana Sayfa</string>
@@ -14,7 +14,7 @@
     <string name="home_click_to_install">Yüklemek için dokunun</string>
     <string name="home_working">Çalışıyor</string>
     <string name="home_tile_status">KernelSU</string>
-    <string name="home_tile_manager">YJSU</string>
+    <string name="home_tile_manager">YOJSU</string>
     <string name="home_tile_system">Sistem bilgisi</string>
     <string name="home_tile_device">Cihaz</string>
     <string name="home_tile_storage">Depolama</string>
@@ -626,8 +626,8 @@
     <string name="settings_yojsu_hide_failed">Failed to change Hide</string>
     <string name="settings_adb_root" translatable="false">ADB Root</string>
     <string name="settings_adb_root_summary">adbd daemonını Root ayrıcalıklarıyla çalıştır</string>
-    <string name="feature_external_changes_title">Paylaşılan ayarlar YJSU dışında değiştirildi</string>
-    <string name="feature_external_changes_summary">YJSU kayıtlı ayarlarını uyguladıktan sonra harici bir modül veya yönetici bu çalışma zamanı değerlerini değiştirdi. YJSU otomatik olarak bunların üzerine yazmayacaktır.</string>
+    <string name="feature_external_changes_title">Paylaşılan ayarlar YOJSU dışında değiştirildi</string>
+    <string name="feature_external_changes_summary">YOJSU kayıtlı ayarlarını uyguladıktan sonra harici bir modül veya yönetici bu çalışma zamanı değerlerini değiştirdi. YOJSU otomatik olarak bunların üzerine yazmayacaktır.</string>
     <string name="feature_external_value_on">Açık</string>
     <string name="feature_external_value_off">Kapalı</string>
     <string name="menu_sort">Sırala</string>
@@ -829,7 +829,7 @@
     <string name="backup_section_content">Yedeklenecekler</string>
     <string name="backup_section_webdav">WebDAV</string>
     <string name="backup_local_enabled">Yerel klasör</string>
-    <string name="backup_local_summary">Download/YJSU konumuna kaydedilir</string>
+    <string name="backup_local_summary">Download/YOJSU konumuna kaydedilir</string>
     <string name="backup_webdav_enabled">WebDAV</string>
     <string name="backup_open_folder">Yedek klasörünü aç</string>
     <string name="backup_modules">Modüller</string>
@@ -1059,7 +1059,7 @@
     <string name="module_preinit_error">Ön başlatma eşitlemesi başarısız; önceki yapılandırma korundu</string>
     <string name="module_preinit_bootloop">Yinelenen açılış denemelerinden sonra ön başlatma duraklatıldı</string>
     <string name="module_preinit_unsupported">Ön başlatma bu çekirdekte veya yükleme modunda kullanılamıyor</string>
-    <string name="guide_welcome_title">YJSU\'ya hoş geldiniz</string>
+    <string name="guide_welcome_title">YOJSU\'ya hoş geldiniz</string>
     <string name="guide_welcome_desc">Zygisk motoru, Shizuku API arka ucu, VFS yol yönlendirmesi ve modül bağlama motoru yerleşik olarak sunulan çekirdek düzeyinde root yönetimi.</string>
     <string name="guide_repo_title">GitHub\'da açık kaynak</string>
     <string name="guide_repo_desc">Kaynak kodu, sorun bildirimleri ve sürüm notlarının tümü depoda bulunur.</string>

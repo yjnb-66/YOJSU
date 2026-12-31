@@ -6,7 +6,7 @@
     <string name="install_anykernel">刷入 AnyKernel3 ZIP 喵</string>
     <string name="install_anykernel_summary">用当前或未使用的 A/B 槽位跑受信任的内核安装器喵，需要 root 权限哦</string>
     <string name="install_anykernel_page_hint">这个外部 ZIP 会以 root 权限跑喵，实际写哪些分区由安装脚本决定；只准用确认适配本机的包喵！</string>
-    <string name="install_anykernel_warning">这个 ZIP 会以 root 权限执行喵，可能会改动好几个分区。具体写哪些分区和槽位由安装脚本说了算，YJSU 不会覆盖槽位，也不会更新 ksud。装成功不保证开得了机，装失败了也可能已经写进去一部分了。现有的启动镜像备份未必兜得住这些改动。先确认设备兼容、准备好回滚镜像，再继续哦喵！</string>
+    <string name="install_anykernel_warning">这个 ZIP 会以 root 权限执行喵，可能会改动好几个分区。具体写哪些分区和槽位由安装脚本说了算，YOJSU 不会覆盖槽位，也不会更新 ksud。装成功不保证开得了机，装失败了也可能已经写进去一部分了。现有的启动镜像备份未必兜得住这些改动。先确认设备兼容、准备好回滚镜像，再继续哦喵！</string>
     <string name="install_anykernel_root_required">刷 AnyKernel3 得先有 root 权限喵！</string>
     <string name="install_anykernel_read_failed">读不了这个 AnyKernel3 ZIP 喵…</string>
     <string name="home">主页</string>
@@ -14,7 +14,7 @@
     <string name="home_click_to_install">戳一下就能装喵！</string>
     <string name="home_working">正在干活喵！</string>
     <string name="home_tile_status">KernelSU</string>
-    <string name="home_tile_manager">YJSU</string>
+    <string name="home_tile_manager">YOJSU</string>
     <string name="home_tile_system">系统信息喵</string>
     <string name="home_tile_device">设备喵</string>
     <string name="home_tile_storage">存储喵</string>
@@ -634,7 +634,7 @@
     <string name="settings_adb_root" translatable="false">ADB Root</string>
     <string name="settings_adb_root_summary">用 Root 权限跑 adbd 守护进程喵</string>
     <string name="feature_external_changes_title">共享设定已被外部修改喵</string>
-    <string name="feature_external_changes_summary">外部模块或管理器在 YJSU 应用已保存设定后修改了这些运行值。YJSU 不会自己覆盖喵。</string>
+    <string name="feature_external_changes_summary">外部模块或管理器在 YOJSU 应用已保存设定后修改了这些运行值。YOJSU 不会自己覆盖喵。</string>
     <string name="feature_external_value_on">开启喵</string>
     <string name="feature_external_value_off">关闭喵</string>
     <string name="menu_sort">排序喵</string>
@@ -836,7 +836,7 @@
     <string name="backup_section_content">备份啥喵</string>
     <string name="backup_section_webdav">WebDAV</string>
     <string name="backup_local_enabled">本地文件夹喵</string>
-    <string name="backup_local_summary">存到 Download/YJSU 喵</string>
+    <string name="backup_local_summary">存到 Download/YOJSU 喵</string>
     <string name="backup_webdav_enabled">WebDAV</string>
     <string name="backup_open_folder">打开备份文件夹喵</string>
     <string name="backup_modules">模块喵</string>
@@ -1057,7 +1057,7 @@
     <string name="module_preinit_error">预初始化同步失败了喵，先留着上次的配置</string>
     <string name="module_preinit_bootloop">试了好几次都没启动成，预初始化先歇会儿喵</string>
     <string name="module_preinit_unsupported">现在的心或者加载方式不支持预初始化喵</string>
-    <string name="guide_welcome_title">欢迎使用 YJSU 喵</string>
+    <string name="guide_welcome_title">欢迎使用 YOJSU 喵</string>
     <string name="guide_welcome_desc">内核级 Root 管理，Zygisk 实现、Shizuku API 后端、VFS 路径重定向和模块挂载引擎都已经内置好啦喵。</string>
     <string name="guide_repo_title">在 GitHub 上开源喵</string>
     <string name="guide_repo_desc">源码、问题反馈和版本更新都乖乖待在仓库里喵。</string>

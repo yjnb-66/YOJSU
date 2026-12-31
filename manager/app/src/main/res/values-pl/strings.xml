@@ -6,7 +6,7 @@
     <string name="install_anykernel">Wgraj plik ZIP AnyKernel3</string>
     <string name="install_anykernel_summary">Uruchamia zaufany instalator jądra na bieżącym lub nieużywanym slocie A/B. Wymaga uprawnień Root.</string>
     <string name="install_anykernel_page_hint">Ten zewnętrzny plik ZIP działa z uprawnieniami root. Instalator decyduje, które partycje zostaną zapisane; używaj wyłącznie pakietów zaufanych dla tego urządzenia.</string>
-    <string name="install_anykernel_warning">Ten plik ZIP działa z uprawnieniami root i może modyfikować wiele partycji. To instalator decyduje, które partycje i sloty zostaną zapisane; YJSU nie nadpisuje slotu ani nie odświeża ksud. Pomyślna instalacja nie gwarantuje możliwości uruchomienia, a niepowodzenie może pozostawić częściowe zmiany. Istniejące kopie zapasowe obrazu boot mogą nie obejmować tych zmian. Przed kontynuowaniem potwierdź zgodność urządzenia i przygotuj obraz do odzyskiwania.</string>
+    <string name="install_anykernel_warning">Ten plik ZIP działa z uprawnieniami root i może modyfikować wiele partycji. To instalator decyduje, które partycje i sloty zostaną zapisane; YOJSU nie nadpisuje slotu ani nie odświeża ksud. Pomyślna instalacja nie gwarantuje możliwości uruchomienia, a niepowodzenie może pozostawić częściowe zmiany. Istniejące kopie zapasowe obrazu boot mogą nie obejmować tych zmian. Przed kontynuowaniem potwierdź zgodność urządzenia i przygotuj obraz do odzyskiwania.</string>
     <string name="install_anykernel_root_required">Do wgrania AnyKernel3 wymagane są uprawnienia root.</string>
     <string name="install_anykernel_read_failed">Nie można odczytać pliku ZIP AnyKernel3.</string>
     <string name="home">Strona główna</string>
@@ -14,7 +14,7 @@
     <string name="home_click_to_install">Kliknij, aby zainstalować</string>
     <string name="home_working">Działa</string>
     <string name="home_tile_status">KernelSU</string>
-    <string name="home_tile_manager">YJSU</string>
+    <string name="home_tile_manager">YOJSU</string>
     <string name="home_tile_system">Informacje o systemie</string>
     <string name="home_tile_device">Urządzenie</string>
     <string name="home_tile_storage">Pamięć</string>
@@ -628,8 +628,8 @@ Przed kontynuowaniem upewnij się, że bootloader jest odblokowany!</string>
     <string name="settings_yojsu_hide_failed">Failed to change Hide</string>
     <string name="settings_adb_root" translatable="false">ADB Root</string>
     <string name="settings_adb_root_summary">Uruchamiaj demon adbd z uprawnieniami root</string>
-    <string name="feature_external_changes_title">Udostępnione ustawienia zostały zmienione poza YJSU</string>
-    <string name="feature_external_changes_summary">Zewnętrzny moduł lub menedżer zmienił te wartości środowiska wykonawczego po zastosowaniu przez YJSU zapisanych ustawień. YJSU nie nadpisze ich automatycznie.</string>
+    <string name="feature_external_changes_title">Udostępnione ustawienia zostały zmienione poza YOJSU</string>
+    <string name="feature_external_changes_summary">Zewnętrzny moduł lub menedżer zmienił te wartości środowiska wykonawczego po zastosowaniu przez YOJSU zapisanych ustawień. YOJSU nie nadpisze ich automatycznie.</string>
     <string name="feature_external_value_on">Włączone</string>
     <string name="feature_external_value_off">Wyłączone</string>
     <string name="menu_sort">Sortuj</string>
@@ -831,7 +831,7 @@ Przed kontynuowaniem upewnij się, że bootloader jest odblokowany!</string>
     <string name="backup_section_content">Co kopiować</string>
     <string name="backup_section_webdav">WebDAV</string>
     <string name="backup_local_enabled">Folder lokalny</string>
-    <string name="backup_local_summary">Zapisywane w Download/YJSU</string>
+    <string name="backup_local_summary">Zapisywane w Download/YOJSU</string>
     <string name="backup_webdav_enabled">WebDAV</string>
     <string name="backup_open_folder">Otwórz folder kopii</string>
     <string name="backup_modules">Moduły</string>
@@ -1061,7 +1061,7 @@ Przed kontynuowaniem upewnij się, że bootloader jest odblokowany!</string>
     <string name="module_preinit_error">Synchronizacja preinicjalizacji nie powiodła się; zachowano poprzednią konfigurację</string>
     <string name="module_preinit_bootloop">Preinicjalizacja wstrzymana po kilku próbach rozruchu</string>
     <string name="module_preinit_unsupported">Preinicjalizacja niedostępna w tym jądrze lub trybie ładowania</string>
-    <string name="guide_welcome_title">Witamy w YJSU</string>
+    <string name="guide_welcome_title">Witamy w YOJSU</string>
     <string name="guide_welcome_desc">Zarządzanie rootem na poziomie jądra z wbudowanym silnikiem Zygisk, backendem Shizuku API, przekierowaniem ścieżek VFS i silnikiem montowania modułów.</string>
     <string name="guide_repo_title">Otwarte źródła na GitHubie</string>
     <string name="guide_repo_desc">Kod źródłowy, zgłoszenia problemów i informacje o wydaniach znajdują się w repozytorium.</string>

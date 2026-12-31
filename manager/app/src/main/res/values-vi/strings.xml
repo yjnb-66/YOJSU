@@ -6,7 +6,7 @@
     <string name="install_anykernel">Flash ZIP AnyKernel3</string>
     <string name="install_anykernel_summary">Chạy trình cài hạt nhân đáng tin cậy trên slot hiện tại hoặc slot A/B chưa sử dụng. Yêu cầu quyền Root.</string>
     <string name="install_anykernel_page_hint">File ZIP bên ngoài này chạy với quyền root. Trình cài đặt quyết định các phân vùng được ghi; chỉ dùng gói tin cậy dành cho thiết bị này.</string>
-    <string name="install_anykernel_warning">File ZIP này chạy với quyền root và có thể sửa đổi nhiều phân vùng. Trình cài đặt kiểm soát những phân vùng và slot nào được ghi; YJSU không ghi đè slot hay làm mới ksud. Cài đặt thành công không đảm bảo thiết bị khởi động được, và thất bại có thể để lại các thay đổi dở dang. Các bản sao lưu boot image hiện có có thể không bao phủ những thay đổi này. Hãy xác nhận khả năng tương thích của thiết bị và chuẩn bị một recovery image trước khi tiếp tục.</string>
+    <string name="install_anykernel_warning">File ZIP này chạy với quyền root và có thể sửa đổi nhiều phân vùng. Trình cài đặt kiểm soát những phân vùng và slot nào được ghi; YOJSU không ghi đè slot hay làm mới ksud. Cài đặt thành công không đảm bảo thiết bị khởi động được, và thất bại có thể để lại các thay đổi dở dang. Các bản sao lưu boot image hiện có có thể không bao phủ những thay đổi này. Hãy xác nhận khả năng tương thích của thiết bị và chuẩn bị một recovery image trước khi tiếp tục.</string>
     <string name="install_anykernel_root_required">Cần quyền Root để flash AnyKernel3.</string>
     <string name="install_anykernel_read_failed">Không thể đọc file ZIP AnyKernel3.</string>
     <string name="home">Trang chủ</string>
@@ -14,7 +14,7 @@
     <string name="home_click_to_install">Nhấn để cài đặt</string>
     <string name="home_working">Đang hoạt động</string>
     <string name="home_tile_status">KernelSU</string>
-    <string name="home_tile_manager">YJSU</string>
+    <string name="home_tile_manager">YOJSU</string>
     <string name="home_tile_system">Thông tin hệ thống</string>
     <string name="home_tile_device">Thiết bị</string>
     <string name="home_tile_storage">Lưu trữ</string>
@@ -624,8 +624,8 @@
     <string name="settings_yojsu_hide_failed">Failed to change Hide</string>
     <string name="settings_adb_root" translatable="false">ADB Root</string>
     <string name="settings_adb_root_summary">Chạy tiến trình nền adbd với quyền Root.</string>
-    <string name="feature_external_changes_title">Cài đặt chia sẻ đã được thay đổi bên ngoài YJSU</string>
-    <string name="feature_external_changes_summary">Mô-đun hoặc trình quản lý bên ngoài đã thay đổi các giá trị thời gian chạy này sau khi YJSU áp dụng các cài đặt đã lưu của nó. YJSU sẽ không tự động ghi đè chúng.</string>
+    <string name="feature_external_changes_title">Cài đặt chia sẻ đã được thay đổi bên ngoài YOJSU</string>
+    <string name="feature_external_changes_summary">Mô-đun hoặc trình quản lý bên ngoài đã thay đổi các giá trị thời gian chạy này sau khi YOJSU áp dụng các cài đặt đã lưu của nó. YOJSU sẽ không tự động ghi đè chúng.</string>
     <string name="feature_external_value_on">Bật</string>
     <string name="feature_external_value_off">Tắt</string>
     <string name="menu_sort">Sắp xếp</string>
@@ -827,7 +827,7 @@
     <string name="backup_section_content">Nội dung sao lưu</string>
     <string name="backup_section_webdav">WebDAV</string>
     <string name="backup_local_enabled">Thư mục cục bộ</string>
-    <string name="backup_local_summary">Được lưu vào Download/YJSU</string>
+    <string name="backup_local_summary">Được lưu vào Download/YOJSU</string>
     <string name="backup_webdav_enabled">WebDAV</string>
     <string name="backup_open_folder">Mở thư mục sao lưu</string>
     <string name="backup_modules">Mô-đun</string>
@@ -1057,7 +1057,7 @@
     <string name="module_preinit_error">Đồng bộ tiền khởi tạo thất bại; cấu hình trước đó được giữ nguyên</string>
     <string name="module_preinit_bootloop">Tiền khởi tạo tạm dừng sau nhiều lần thử khởi động</string>
     <string name="module_preinit_unsupported">Tiền khởi tạo không khả dụng trên kernel hoặc chế độ tải này</string>
-    <string name="guide_welcome_title">Chào mừng bạn đến với YJSU</string>
+    <string name="guide_welcome_title">Chào mừng bạn đến với YOJSU</string>
     <string name="guide_welcome_desc">Quản lý root ở cấp hệ thống nhân với động cơ Zygisk, phụ trợ Shizuku API, chuyển hướng đường dẫn VFS và động cơ gắn kết mô-đun được tích hợp sẵn.</string>
     <string name="guide_repo_title">Mã nguồn mở trên GitHub</string>
     <string name="guide_repo_desc">Mã nguồn, báo cáo sự cố và ghi chú phát hành đều nằm trong kho lưu trữ.</string>

@@ -6,7 +6,7 @@
     <string name="install_anykernel">Прошить ZIP AnyKernel3</string>
     <string name="install_anykernel_summary">Запускает доверенный установщик ядра в текущем или неиспользуемом слоте A/B. Требуются права Root.</string>
     <string name="install_anykernel_page_hint">Этот внешний ZIP запускается с правами root. Установщик сам определяет записываемые разделы; используйте только доверенный пакет для этого устройства.</string>
-    <string name="install_anykernel_warning">Этот ZIP запускается с правами root и может изменить несколько разделов. Установщик сам определяет, какие разделы и слоты будут записаны; YJSU не переопределяет слот и не обновляет ksud. Успешная установка не гарантирует загрузку, а при сбое могут остаться частичные изменения. Существующие резервные копии boot-образа могут не покрывать эти изменения. Убедитесь в совместимости устройства и подготовьте образ для восстановления, прежде чем продолжать.</string>
+    <string name="install_anykernel_warning">Этот ZIP запускается с правами root и может изменить несколько разделов. Установщик сам определяет, какие разделы и слоты будут записаны; YOJSU не переопределяет слот и не обновляет ksud. Успешная установка не гарантирует загрузку, а при сбое могут остаться частичные изменения. Существующие резервные копии boot-образа могут не покрывать эти изменения. Убедитесь в совместимости устройства и подготовьте образ для восстановления, прежде чем продолжать.</string>
     <string name="install_anykernel_root_required">Для прошивки AnyKernel3 требуются права root.</string>
     <string name="install_anykernel_read_failed">Не удалось прочитать ZIP-файл AnyKernel3.</string>
     <string name="home">Главная</string>
@@ -14,7 +14,7 @@
     <string name="home_click_to_install">Нажмите, чтобы установить</string>
     <string name="home_working">Работает</string>
     <string name="home_tile_status">KernelSU</string>
-    <string name="home_tile_manager">YJSU</string>
+    <string name="home_tile_manager">YOJSU</string>
     <string name="home_tile_system">Системная информация</string>
     <string name="home_tile_device">Устройство</string>
     <string name="home_tile_storage">Хранилище</string>
@@ -626,8 +626,8 @@
     <string name="settings_yojsu_hide_failed">Failed to change Hide</string>
     <string name="settings_adb_root" translatable="false">ADB Root</string>
     <string name="settings_adb_root_summary">Запускать демон adbd с правами Root</string>
-    <string name="feature_external_changes_title">Общие настройки были изменены за пределами YJSU.</string>
-    <string name="feature_external_changes_summary">Внешний модуль или менеджер изменил эти значения времени выполнения после того, как YJSU применила сохраненные настройки. YJSU не будет перезаписывать их автоматически.</string>
+    <string name="feature_external_changes_title">Общие настройки были изменены за пределами YOJSU.</string>
+    <string name="feature_external_changes_summary">Внешний модуль или менеджер изменил эти значения времени выполнения после того, как YOJSU применила сохраненные настройки. YOJSU не будет перезаписывать их автоматически.</string>
     <string name="feature_external_value_on">Включено</string>
     <string name="feature_external_value_off">Выключено</string>
     <string name="menu_sort">Сортировка</string>
@@ -829,7 +829,7 @@
     <string name="backup_section_content">Что копировать</string>
     <string name="backup_section_webdav">WebDAV</string>
     <string name="backup_local_enabled">Локальная папка</string>
-    <string name="backup_local_summary">Сохраняется в Download/YJSU</string>
+    <string name="backup_local_summary">Сохраняется в Download/YOJSU</string>
     <string name="backup_webdav_enabled">WebDAV</string>
     <string name="backup_open_folder">Открыть папку резервных копий</string>
     <string name="backup_modules">Модули</string>
@@ -1059,7 +1059,7 @@
     <string name="module_preinit_error">Не удалось синхронизировать предынициализацию; прежняя конфигурация сохранена</string>
     <string name="module_preinit_bootloop">Предынициализация приостановлена после нескольких попыток загрузки</string>
     <string name="module_preinit_unsupported">Предынициализация недоступна в этом ядре или режиме загрузки</string>
-    <string name="guide_welcome_title">Добро пожаловать в YJSU</string>
+    <string name="guide_welcome_title">Добро пожаловать в YOJSU</string>
     <string name="guide_welcome_desc">Управление root на уровне ядра со встроенными движком Zygisk, бэкендом Shizuku API, перенаправлением путей VFS и движком монтирования модулей.</string>
     <string name="guide_repo_title">Открытый исходный код на GitHub</string>
     <string name="guide_repo_desc">Исходный код, сообщения о проблемах и примечания к выпускам находятся в репозитории.</string>

@@ -6,7 +6,7 @@
     <string name="install_anykernel">注入 AnyKernel3 ZIP</string>
     <string name="install_anykernel_summary">以当前星槽或未使用的 A/B 星槽运行可信的心之契约安装器，需要 root 权限。</string>
     <string name="install_anykernel_page_hint">此外部圣匣将以 root 施法，所改星域由安装咒式裁定；唯用确认适配本法器之圣匣。</string>
-    <string name="install_anykernel_warning">此 ZIP 将以 root 施法，可能改写多个星域分区。实际写入的分区与星槽由安装咒式决定，YJSU 不会覆盖星槽，也不更新 ksud。变身成功不保证能够苏醒，变身失败也可能留下部分改写。已有的启动镜像备份未必覆盖这些改动。请先确认法器相容性并备好回滚镜像，再继续。</string>
+    <string name="install_anykernel_warning">此 ZIP 将以 root 施法，可能改写多个星域分区。实际写入的分区与星槽由安装咒式决定，YOJSU 不会覆盖星槽，也不更新 ksud。变身成功不保证能够苏醒，变身失败也可能留下部分改写。已有的启动镜像备份未必覆盖这些改动。请先确认法器相容性并备好回滚镜像，再继续。</string>
     <string name="install_anykernel_root_required">注入 AnyKernel3 需要 root 权限。</string>
     <string name="install_anykernel_read_failed">无法读取 AnyKernel3 ZIP。</string>
     <string name="home">魔法大厅</string>
@@ -14,7 +14,7 @@
     <string name="home_click_to_install">点击觉醒</string>
     <string name="home_working">神域展开</string>
     <string name="home_tile_status">KernelSU</string>
-    <string name="home_tile_manager">YJSU</string>
+    <string name="home_tile_manager">YOJSU</string>
     <string name="home_tile_system">魔法界信息</string>
     <string name="home_tile_device">法器</string>
     <string name="home_tile_storage">星之存储</string>
@@ -625,7 +625,7 @@
     <string name="settings_adb_root" translatable="false">ADB Root</string>
     <string name="settings_adb_root_summary">以 Root 权限运行 adbd 守护进程</string>
     <string name="feature_external_changes_title">共享设定已被外部修改（魔法契约）</string>
-    <string name="feature_external_changes_summary">外部模块或魔法管理者在 YJSU 施展已铭刻设定后修改了这些运行值。YJSU 不会自动覆盖。</string>
+    <string name="feature_external_changes_summary">外部模块或魔法管理者在 YOJSU 施展已铭刻设定后修改了这些运行值。YOJSU 不会自动覆盖。</string>
     <string name="feature_external_value_on">开启（魔法契约）</string>
     <string name="feature_external_value_off">关闭（魔法契约）</string>
     <string name="menu_sort">排序</string>
@@ -827,7 +827,7 @@
     <string name="backup_section_content">封存何物</string>
     <string name="backup_section_webdav">WebDAV</string>
     <string name="backup_local_enabled">本域星匣</string>
-    <string name="backup_local_summary">封存于 Download/YJSU</string>
+    <string name="backup_local_summary">封存于 Download/YOJSU</string>
     <string name="backup_webdav_enabled">WebDAV</string>
     <string name="backup_open_folder">开启星忆之匣</string>
     <string name="backup_modules">魔法阵</string>
@@ -1057,7 +1057,7 @@
     <string name="module_preinit_error">预初始化同步失败，仍守旧有配置</string>
     <string name="module_preinit_bootloop">多次觉醒未成，预初始化已暂停</string>
     <string name="module_preinit_unsupported">当前心之契约或加载模式不支持预初始化</string>
-    <string name="guide_welcome_title">欢迎踏入 YJSU 魔法领域</string>
+    <string name="guide_welcome_title">欢迎踏入 YOJSU 魔法领域</string>
     <string name="guide_welcome_desc">以内核之力掌管 root，Zygisk 术式、Shizuku API 灵基、VFS 路径转移与模块召唤法阵皆已内置。</string>
     <string name="guide_repo_title">GitHub 开源法卷</string>
     <string name="guide_repo_desc">源码、问题反馈与版本更新，皆藏于法典库中。</string>

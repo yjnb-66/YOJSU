@@ -6,7 +6,7 @@
     <string name="install_anykernel">炼化 AnyKernel3 ZIP</string>
     <string name="install_anykernel_summary">以当前仙槽或未使用的 A/B 仙槽运转可信之道核炼器，需 root 之权。</string>
     <string name="install_anykernel_page_hint">此外部 ZIP 将以 root 运转，所书分区由炼器之符裁定；唯用确认相容本仙器之卷宗。</string>
-    <string name="install_anykernel_warning">此 ZIP 将以 root 运转，或改多方分区。所书分区与仙槽皆由炼器之符决定，YJSU 不夺仙槽，亦不更新 ksud。炼化功成不保可启，败陨亦可能已留残迹。现有仙躯镜像之拓印未必涵盖此番改动。请先验仙器之相容，备下回滚之镜像，再行继续。</string>
+    <string name="install_anykernel_warning">此 ZIP 将以 root 运转，或改多方分区。所书分区与仙槽皆由炼器之符决定，YOJSU 不夺仙槽，亦不更新 ksud。炼化功成不保可启，败陨亦可能已留残迹。现有仙躯镜像之拓印未必涵盖此番改动。请先验仙器之相容，备下回滚之镜像，再行继续。</string>
     <string name="install_anykernel_root_required">炼化 AnyKernel3 需 root 之权。</string>
     <string name="install_anykernel_read_failed">无法读取 AnyKernel3 ZIP。</string>
     <string name="home">仙府主殿</string>
@@ -14,7 +14,7 @@
     <string name="home_click_to_install">点触引仙入道</string>
     <string name="home_working">闭关修炼中</string>
     <string name="home_tile_status">KernelSU</string>
-    <string name="home_tile_manager">YJSU</string>
+    <string name="home_tile_manager">YOJSU</string>
     <string name="home_tile_system">天道信息</string>
     <string name="home_tile_device">仙器</string>
     <string name="home_tile_storage">宝库</string>
@@ -634,7 +634,7 @@
     <string name="settings_adb_root" translatable="false">ADB Root</string>
     <string name="settings_adb_root_summary">以 Root 之权运转 adbd 守护之灵</string>
     <string name="feature_external_changes_title">共享设符已被外部修改矣</string>
-    <string name="feature_external_changes_summary">外部模块或掌道者在 YJSU 施行已留存设符后修改了这些运行值。YJSU 不会自行覆盖矣。</string>
+    <string name="feature_external_changes_summary">外部模块或掌道者在 YOJSU 施行已留存设符后修改了这些运行值。YOJSU 不会自行覆盖矣。</string>
     <string name="feature_external_value_on">开启矣</string>
     <string name="feature_external_value_off">关闭矣</string>
     <string name="menu_sort">排序</string>
@@ -836,7 +836,7 @@
     <string name="backup_section_content">封存何物</string>
     <string name="backup_section_webdav">WebDAV</string>
     <string name="backup_local_enabled">本域洞府</string>
-    <string name="backup_local_summary">藏于 Download/YJSU</string>
+    <string name="backup_local_summary">藏于 Download/YOJSU</string>
     <string name="backup_webdav_enabled">WebDAV</string>
     <string name="backup_open_folder">开启藏经洞</string>
     <string name="backup_modules">仙符</string>
@@ -1057,7 +1057,7 @@
     <string name="module_preinit_error">预启同步未成，仍守旧制</string>
     <string name="module_preinit_bootloop">屡启未成，预启暂歇</string>
     <string name="module_preinit_unsupported">此内核或加载之法不容预启</string>
-    <string name="guide_welcome_title">道友，欢迎踏入 YJSU</string>
+    <string name="guide_welcome_title">道友，欢迎踏入 YOJSU</string>
     <string name="guide_welcome_desc">以内核之力执掌 Root，Zygisk 道法、Shizuku API 灵台、VFS 路径挪移与模块悬置法阵，皆已炼入其中。</string>
     <string name="guide_repo_title">GitHub 开源道藏</string>
     <string name="guide_repo_desc">源码、问题禀报与版本谕示，皆录于道藏之中。</string>

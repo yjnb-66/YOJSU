@@ -6,7 +6,7 @@
     <string name="install_anykernel">刷入 AnyKernel3 ZIP</string>
     <string name="install_anykernel_summary">拿当前灶台或未使用的 A/B 灶台跑可信的秘酱料安装器，得有大厨权限。</string>
     <string name="install_anykernel_page_hint">这外部 ZIP 会以大厨身份下锅，真动哪几块分区全看安装脚本；只准用确认合本灶具的包，别乱下锅。</string>
-    <string name="install_anykernel_warning">这 ZIP 会以大厨身份下锅，可能动好几个分区。真写哪块、哪个灶台，全看安装脚本，YJSU 不插手灶台，也不更新 ksud。装成了也不保准能开机，翻车了也可能已经写了半截。现有的启动镜像备份未必罩得住这些改动。先确认灶具合不合得来、备好回滚镜像，再动手。</string>
+    <string name="install_anykernel_warning">这 ZIP 会以大厨身份下锅，可能动好几个分区。真写哪块、哪个灶台，全看安装脚本，YOJSU 不插手灶台，也不更新 ksud。装成了也不保准能开机，翻车了也可能已经写了半截。现有的启动镜像备份未必罩得住这些改动。先确认灶具合不合得来、备好回滚镜像，再动手。</string>
     <string name="install_anykernel_root_required">刷 AnyKernel3 得有大厨权限。</string>
     <string name="install_anykernel_read_failed">这 AnyKernel3 ZIP 读不出来。</string>
     <string name="home">后厨操作台</string>
@@ -14,7 +14,7 @@
     <string name="home_click_to_install">点一下上灶</string>
     <string name="home_working">灶上忙着</string>
     <string name="home_tile_status">KernelSU</string>
-    <string name="home_tile_manager">YJSU</string>
+    <string name="home_tile_manager">YOJSU</string>
     <string name="home_tile_system">饭庄信息</string>
     <string name="home_tile_device">灶具</string>
     <string name="home_tile_storage">存货</string>
@@ -634,7 +634,7 @@
     <string name="settings_adb_root" translatable="false">ADB Root</string>
     <string name="settings_adb_root_summary">让 adbd 看店的拿着大厨权限干活</string>
     <string name="feature_external_changes_title">共享配法已被外部修改嘞</string>
-    <string name="feature_external_changes_summary">外部模块或管事的在 YJSU 套上已收好配法后修改了这些运行值。YJSU 不会顺手覆盖嘞。</string>
+    <string name="feature_external_changes_summary">外部模块或管事的在 YOJSU 套上已收好配法后修改了这些运行值。YOJSU 不会顺手覆盖嘞。</string>
     <string name="feature_external_value_on">开启嘞</string>
     <string name="feature_external_value_off">关闭嘞</string>
     <string name="menu_sort">排队</string>
@@ -836,7 +836,7 @@
     <string name="backup_section_content">存底些啥</string>
     <string name="backup_section_webdav">WebDAV</string>
     <string name="backup_local_enabled">本地储藏柜</string>
-    <string name="backup_local_summary">存入 Download/YJSU</string>
+    <string name="backup_local_summary">存入 Download/YOJSU</string>
     <string name="backup_webdav_enabled">WebDAV</string>
     <string name="backup_open_folder">打开储藏柜</string>
     <string name="backup_modules">酱料模块</string>
@@ -1057,7 +1057,7 @@
     <string name="module_preinit_error">预初始化同步砸了，先按老规矩来</string>
     <string name="module_preinit_bootloop">连开几回都没成，预初始化先歇着</string>
     <string name="module_preinit_unsupported">这口锅或这个开火法不支持预初始化</string>
-    <string name="guide_welcome_title">欢迎光临 YJSU</string>
+    <string name="guide_welcome_title">欢迎光临 YOJSU</string>
     <string name="guide_welcome_desc">内核级 Root 管理这桌菜，Zygisk 做法、Shizuku API 配菜、VFS 路径改道和模块上桌引擎全都备齐了。</string>
     <string name="guide_repo_title">GitHub 开源厨房</string>
     <string name="guide_repo_desc">源码、问题反馈和版本更新都在仓库这口锅里。</string>

@@ -6,7 +6,7 @@
     <string name="install_anykernel">Flashear ZIP de AnyKernel3</string>
     <string name="install_anykernel_summary">Ejecuta un instalador de kernel de confianza en la ranura actual o en una ranura A/B sin usar. Requiere Root.</string>
     <string name="install_anykernel_page_hint">Este ZIP externo se ejecuta como root. Su instalador decide qué particiones se escriben; usa solo un paquete de confianza para este dispositivo.</string>
-    <string name="install_anykernel_warning">Este ZIP se ejecuta con root y puede modificar varias particiones. El instalador controla qué particiones y ranuras se escriben; YJSU no anula la ranura ni actualiza ksud. Una instalación correcta no garantiza que el dispositivo arranque, y si falla puede dejar cambios parciales. Es posible que las copias de seguridad existentes de la imagen de arranque no cubran estos cambios. Confirma la compatibilidad del dispositivo y prepara una imagen de recuperación antes de continuar.</string>
+    <string name="install_anykernel_warning">Este ZIP se ejecuta con root y puede modificar varias particiones. El instalador controla qué particiones y ranuras se escriben; YOJSU no anula la ranura ni actualiza ksud. Una instalación correcta no garantiza que el dispositivo arranque, y si falla puede dejar cambios parciales. Es posible que las copias de seguridad existentes de la imagen de arranque no cubran estos cambios. Confirma la compatibilidad del dispositivo y prepara una imagen de recuperación antes de continuar.</string>
     <string name="install_anykernel_root_required">Se requiere root para flashear AnyKernel3.</string>
     <string name="install_anykernel_read_failed">No se pudo leer el ZIP de AnyKernel3.</string>
     <string name="home">Inicio</string>
@@ -14,7 +14,7 @@
     <string name="home_click_to_install">Toca para instalar</string>
     <string name="home_working">Funcionando</string>
     <string name="home_tile_status">KernelSU</string>
-    <string name="home_tile_manager">YJSU</string>
+    <string name="home_tile_manager">YOJSU</string>
     <string name="home_tile_system">Información del sistema</string>
     <string name="home_tile_device">Dispositivo</string>
     <string name="home_tile_storage">Almacenamiento</string>
@@ -624,8 +624,8 @@
     <string name="settings_yojsu_hide_failed">Failed to change Hide</string>
     <string name="settings_adb_root" translatable="false">ADB Root</string>
     <string name="settings_adb_root_summary">Ejecutar el daemon adbd con privilegios de Root</string>
-    <string name="feature_external_changes_title">Se cambiaron las configuraciones compartidas fuera de YJSU</string>
-    <string name="feature_external_changes_summary">Un módulo o administrador externo cambió estos valores de tiempo de ejecución después de que YJSU aplicó su configuración guardada. YJSU no los sobrescribirá automáticamente.</string>
+    <string name="feature_external_changes_title">Se cambiaron las configuraciones compartidas fuera de YOJSU</string>
+    <string name="feature_external_changes_summary">Un módulo o administrador externo cambió estos valores de tiempo de ejecución después de que YOJSU aplicó su configuración guardada. YOJSU no los sobrescribirá automáticamente.</string>
     <string name="feature_external_value_on">Activado</string>
     <string name="feature_external_value_off">Desactivado</string>
     <string name="menu_sort">Ordenar</string>
@@ -827,7 +827,7 @@
     <string name="backup_section_content">Qué copiar</string>
     <string name="backup_section_webdav">WebDAV</string>
     <string name="backup_local_enabled">Carpeta local</string>
-    <string name="backup_local_summary">Guardado en Download/YJSU</string>
+    <string name="backup_local_summary">Guardado en Download/YOJSU</string>
     <string name="backup_webdav_enabled">WebDAV</string>
     <string name="backup_open_folder">Abrir carpeta de copias</string>
     <string name="backup_modules">Módulos</string>
@@ -1057,7 +1057,7 @@
     <string name="module_preinit_error">Error al sincronizar la precarga; se conserva la configuración anterior</string>
     <string name="module_preinit_bootloop">Precarga pausada tras varios intentos de arranque</string>
     <string name="module_preinit_unsupported">Precarga no disponible en este kernel o modo de carga</string>
-    <string name="guide_welcome_title">Te damos la bienvenida a YJSU</string>
+    <string name="guide_welcome_title">Te damos la bienvenida a YOJSU</string>
     <string name="guide_welcome_desc">Gestión de root a nivel del kernel con un motor Zygisk, un backend de la API de Shizuku, redirección de rutas VFS y un motor de montaje de módulos integrados.</string>
     <string name="guide_repo_title">Código abierto en GitHub</string>
     <string name="guide_repo_desc">El código fuente, los informes de problemas y las notas de las versiones están en el repositorio.</string>

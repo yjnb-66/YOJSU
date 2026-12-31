@@ -6,7 +6,7 @@
     <string name="install_anykernel">تثبيت ملف AnyKernel3 ZIP</string>
     <string name="install_anykernel_summary">شغّل مثبّت نواة موثوقًا على الفتحة الحالية أو فتحة A/B غير المستخدمة. يتطلب صلاحية Root.</string>
     <string name="install_anykernel_page_hint">يعمل ملف ZIP الخارجي هذا بصلاحية root، ويحدد المثبّت الأقسام التي تُكتب؛ استخدم فقط حزمة موثوقة لهذا الجهاز.</string>
-    <string name="install_anykernel_warning">يعمل ملف ZIP هذا بصلاحية الجذر وقد يعدّل عدة أقسام. يتحكم المُثبِّت في الأقسام والفتحات التي تُكتب؛ ولا يقوم YJSU بتجاوز الفتحة أو تحديث ksud. لا يضمن نجاح التثبيت قابلية الإقلاع، وقد يترك الفشل تغييرات جزئية. قد لا تغطي النسخ الاحتياطية الحالية لصورة الإقلاع هذه التغييرات. تأكد من توافق الجهاز وجهّز صورة استرداد قبل المتابعة.</string>
+    <string name="install_anykernel_warning">يعمل ملف ZIP هذا بصلاحية الجذر وقد يعدّل عدة أقسام. يتحكم المُثبِّت في الأقسام والفتحات التي تُكتب؛ ولا يقوم YOJSU بتجاوز الفتحة أو تحديث ksud. لا يضمن نجاح التثبيت قابلية الإقلاع، وقد يترك الفشل تغييرات جزئية. قد لا تغطي النسخ الاحتياطية الحالية لصورة الإقلاع هذه التغييرات. تأكد من توافق الجهاز وجهّز صورة استرداد قبل المتابعة.</string>
     <string name="install_anykernel_root_required">صلاحية الجذر مطلوبة لتثبيت AnyKernel3.</string>
     <string name="install_anykernel_read_failed">تعذّر قراءة ملف AnyKernel3 ZIP.</string>
     <string name="home">الرئيسية</string>
@@ -14,7 +14,7 @@
     <string name="home_click_to_install">إضغط للتثبيت</string>
     <string name="home_working">يعمل</string>
     <string name="home_tile_status">KernelSU</string>
-    <string name="home_tile_manager">YJSU</string>
+    <string name="home_tile_manager">YOJSU</string>
     <string name="home_tile_system">معلومات النظام</string>
     <string name="home_tile_device">الجهاز</string>
     <string name="home_tile_storage">التخزين</string>
@@ -626,8 +626,8 @@
     <string name="settings_yojsu_hide_failed">Failed to change Hide</string>
     <string name="settings_adb_root" translatable="false">ADB Root</string>
     <string name="settings_adb_root_summary">تشغيل خدمة adbd بصلاحيات الجذر</string>
-    <string name="feature_external_changes_title">تم تغيير الإعدادات المشتركة خارج YJSU</string>
-    <string name="feature_external_changes_summary">قامت وحدة خارجية أو مدير بتغيير قيم وقت التشغيل هذه بعد أن طبق YJSU إعداداته المحفوظة. لن يقوم YJSU بالكتابة فوقها تلقائيًا.</string>
+    <string name="feature_external_changes_title">تم تغيير الإعدادات المشتركة خارج YOJSU</string>
+    <string name="feature_external_changes_summary">قامت وحدة خارجية أو مدير بتغيير قيم وقت التشغيل هذه بعد أن طبق YOJSU إعداداته المحفوظة. لن يقوم YOJSU بالكتابة فوقها تلقائيًا.</string>
     <string name="feature_external_value_on">مفعّل</string>
     <string name="feature_external_value_off">معطّل</string>
     <string name="menu_sort">فرز</string>
@@ -829,7 +829,7 @@
     <string name="backup_section_content">ما الذي يتم نسخه احتياطيًا</string>
     <string name="backup_section_webdav">WebDAV</string>
     <string name="backup_local_enabled">مجلد محلي</string>
-    <string name="backup_local_summary">يُحفظ في Download/YJSU</string>
+    <string name="backup_local_summary">يُحفظ في Download/YOJSU</string>
     <string name="backup_webdav_enabled">WebDAV</string>
     <string name="backup_open_folder">فتح مجلد النسخ الاحتياطي</string>
     <string name="backup_modules">الوحدات</string>
@@ -1059,7 +1059,7 @@
     <string name="module_preinit_error">فشلت مزامنة التهيئة المسبقة؛ تم الاحتفاظ بالإعداد السابق</string>
     <string name="module_preinit_bootloop">تم إيقاف التهيئة المسبقة مؤقتًا بعد محاولات إقلاع متكررة</string>
     <string name="module_preinit_unsupported">التهيئة المسبقة غير متاحة في هذا النواة أو وضع التحميل</string>
-    <string name="guide_welcome_title">مرحبًا بك في YJSU</string>
+    <string name="guide_welcome_title">مرحبًا بك في YOJSU</string>
     <string name="guide_welcome_desc">إدارة Root على مستوى النواة مع محرك Zygisk وخلفية Shizuku API وإعادة توجيه مسارات VFS ومحرك تركيب الوحدات، كلها مدمجة.</string>
     <string name="guide_repo_title">مفتوح المصدر على GitHub</string>
     <string name="guide_repo_desc">الشيفرة المصدرية وتقارير المشكلات وملاحظات الإصدارات موجودة جميعها في المستودع.</string>

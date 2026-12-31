@@ -6,7 +6,7 @@
     <string name="install_anykernel">铭刻 AnyKernel3 圣匣</string>
     <string name="install_anykernel_summary">以当前星辰槽或未使用的 A/B 星辰槽运转可信灵魂安装器，需 root 之权。</string>
     <string name="install_anykernel_page_hint">此外部圣匣将以 root 施展，所刻圣域由安装符咒裁定；唯用确认相容本法器之圣匣。</string>
-    <string name="install_anykernel_warning">此圣匣将以 root 施展，或改动多方圣域分区。实际铭刻之分区与星辰槽由安装符咒决定，YJSU 不抢占星辰槽，亦不更新 ksud。铭刻功成未必可启，败陨亦可能留下残迹。现有圣启镜像拓印未必涵盖此番改动。请先确认圣器相容，备好归元镜像，再续行。</string>
+    <string name="install_anykernel_warning">此圣匣将以 root 施展，或改动多方圣域分区。实际铭刻之分区与星辰槽由安装符咒决定，YOJSU 不抢占星辰槽，亦不更新 ksud。铭刻功成未必可启，败陨亦可能留下残迹。现有圣启镜像拓印未必涵盖此番改动。请先确认圣器相容，备好归元镜像，再续行。</string>
     <string name="install_anykernel_root_required">铭刻 AnyKernel3 需 root 之权。</string>
     <string name="install_anykernel_read_failed">无法读取 AnyKernel3 圣匣。</string>
     <string name="home">圣光之殿</string>
@@ -14,7 +14,7 @@
     <string name="home_click_to_install">点触蒙恩</string>
     <string name="home_working">圣光运转中</string>
     <string name="home_tile_status">KernelSU</string>
-    <string name="home_tile_manager">YJSU</string>
+    <string name="home_tile_manager">YOJSU</string>
     <string name="home_tile_system">圣域情报</string>
     <string name="home_tile_device">圣器</string>
     <string name="home_tile_storage">圣域记忆</string>
@@ -634,7 +634,7 @@
     <string name="settings_adb_root" translatable="false">ADB Root</string>
     <string name="settings_adb_root_summary">以 Root 之权运转 adbd 守望圣使</string>
     <string name="feature_external_changes_title">共享圣设已被外部修改焉</string>
-    <string name="feature_external_changes_summary">外部模块或掌圣者在 YJSU 施展已留存圣设后修改了这些运行值。YJSU 不会自行覆盖焉。</string>
+    <string name="feature_external_changes_summary">外部模块或掌圣者在 YOJSU 施展已留存圣设后修改了这些运行值。YOJSU 不会自行覆盖焉。</string>
     <string name="feature_external_value_on">开启焉</string>
     <string name="feature_external_value_off">关闭焉</string>
     <string name="menu_sort">排列</string>
@@ -836,7 +836,7 @@
     <string name="backup_section_content">珍藏何物</string>
     <string name="backup_section_webdav">WebDAV</string>
     <string name="backup_local_enabled">本域圣匣</string>
-    <string name="backup_local_summary">藏于 Download/YJSU</string>
+    <string name="backup_local_summary">藏于 Download/YOJSU</string>
     <string name="backup_webdav_enabled">WebDAV</string>
     <string name="backup_open_folder">开启圣匣</string>
     <string name="backup_modules">圣光阵</string>
@@ -1057,7 +1057,7 @@
     <string name="module_preinit_error">预启同步未成，仍守旧制</string>
     <string name="module_preinit_bootloop">屡启未成，预启暂止</string>
     <string name="module_preinit_unsupported">此内核或加载之法不容预启</string>
-    <string name="guide_welcome_title">欢迎莅临 YJSU</string>
+    <string name="guide_welcome_title">欢迎莅临 YOJSU</string>
     <string name="guide_welcome_desc">内核级 Root 权柄，Zygisk 圣器、Shizuku API 圣座、VFS 路径引导与模块圣装法阵，皆已内置。</string>
     <string name="guide_repo_title">GitHub 开源圣典</string>
     <string name="guide_repo_desc">源码、问题奏报与版本谕示，皆藏于圣典库中。</string>

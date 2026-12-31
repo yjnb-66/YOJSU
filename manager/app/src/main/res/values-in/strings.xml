@@ -6,7 +6,7 @@
     <string name="install_anykernel">Flash AnyKernel3 ZIP</string>
     <string name="install_anykernel_summary">Jalankan pemasang kernel tepercaya pada slot saat ini atau slot A/B yang tidak digunakan. Memerlukan Root.</string>
     <string name="install_anykernel_page_hint">ZIP eksternal ini berjalan sebagai Root. Program pemasang menentukan partisi yang ditulis; gunakan hanya paket tepercaya untuk perangkat ini.</string>
-    <string name="install_anykernel_warning">ZIP ini berjalan dengan Root dan dapat mengubah beberapa partisi. Program pemasang mengontrol partisi dan slot mana yang ditulis; YJSU tidak menimpa slot atau menyegarkan ksud. Pemasangan yang berhasil tidak menjamin perangkat dapat boot, dan kegagalan dapat meninggalkan perubahan sebagian. Cadangan image boot yang ada mungkin tidak mencakup perubahan ini. Pastikan kompatibilitas perangkat dan siapkan image pemulihan sebelum melanjutkan.</string>
+    <string name="install_anykernel_warning">ZIP ini berjalan dengan Root dan dapat mengubah beberapa partisi. Program pemasang mengontrol partisi dan slot mana yang ditulis; YOJSU tidak menimpa slot atau menyegarkan ksud. Pemasangan yang berhasil tidak menjamin perangkat dapat boot, dan kegagalan dapat meninggalkan perubahan sebagian. Cadangan image boot yang ada mungkin tidak mencakup perubahan ini. Pastikan kompatibilitas perangkat dan siapkan image pemulihan sebelum melanjutkan.</string>
     <string name="install_anykernel_root_required">Root diperlukan untuk mem-flash AnyKernel3.</string>
     <string name="install_anykernel_read_failed">Tidak dapat membaca ZIP AnyKernel3.</string>
     <string name="home">Beranda</string>
@@ -14,7 +14,7 @@
     <string name="home_click_to_install">Ketuk untuk memasang</string>
     <string name="home_working">Berfungsi</string>
     <string name="home_tile_status">KernelSU</string>
-    <string name="home_tile_manager">YJSU</string>
+    <string name="home_tile_manager">YOJSU</string>
     <string name="home_tile_system">Info sistem</string>
     <string name="home_tile_device">Perangkat</string>
     <string name="home_tile_storage">Penyimpanan</string>
@@ -624,8 +624,8 @@
     <string name="settings_yojsu_hide_failed">Failed to change Hide</string>
     <string name="settings_adb_root">ADB root</string>
     <string name="settings_adb_root_summary">Jalankan daemon adbd dengan hak akses root</string>
-    <string name="feature_external_changes_title">Pengaturan bersama diubah di luar YJSU</string>
-    <string name="feature_external_changes_summary">Modul atau manajer eksternal mengubah nilai runtime ini setelah YJSU menerapkan pengaturan tersimpannya. YJSU tidak akan menimpanya secara otomatis.</string>
+    <string name="feature_external_changes_title">Pengaturan bersama diubah di luar YOJSU</string>
+    <string name="feature_external_changes_summary">Modul atau manajer eksternal mengubah nilai runtime ini setelah YOJSU menerapkan pengaturan tersimpannya. YOJSU tidak akan menimpanya secara otomatis.</string>
     <string name="feature_external_value_on">Aktif</string>
     <string name="feature_external_value_off">Nonaktif</string>
     <string name="menu_sort">Urutkan</string>
@@ -827,7 +827,7 @@
     <string name="backup_section_content">Yang dicadangkan</string>
     <string name="backup_section_webdav">WebDAV</string>
     <string name="backup_local_enabled">Folder lokal</string>
-    <string name="backup_local_summary">Disimpan ke Download/YJSU</string>
+    <string name="backup_local_summary">Disimpan ke Download/YOJSU</string>
     <string name="backup_webdav_enabled">WebDAV</string>
     <string name="backup_open_folder">Buka folder cadangan</string>
     <string name="backup_modules">Modul</string>
@@ -1057,7 +1057,7 @@
     <string name="module_preinit_error">Sinkronisasi pra-inisialisasi gagal; konfigurasi sebelumnya dipertahankan</string>
     <string name="module_preinit_bootloop">Pra-inisialisasi dijeda setelah beberapa kali percobaan boot</string>
     <string name="module_preinit_unsupported">Pra-inisialisasi tidak tersedia pada kernel atau mode muat ini</string>
-    <string name="guide_welcome_title">Selamat datang di YJSU</string>
+    <string name="guide_welcome_title">Selamat datang di YOJSU</string>
     <string name="guide_welcome_desc">Manajemen root tingkat kernel dengan engine Zygisk, backend Shizuku API, pengalihan jalur VFS, dan engine pemasangan modul yang sudah terpasang.</string>
     <string name="guide_repo_title">Sumber terbuka di GitHub</string>
     <string name="guide_repo_desc">Kode sumber, laporan masalah, dan catatan rilis semuanya tersedia di repositori.</string>

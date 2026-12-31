@@ -12,6 +12,7 @@ import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import me.weishu.kernelsu.ui.theme.LocalSakuraBackground
 import me.weishu.kernelsu.wallpaper.LocalFolkWallpaperTokens
 
 @Composable
@@ -30,6 +31,8 @@ fun ExpressiveScaffold(
     // In wallpaper mode the page canvas is transparent so the wallpaper stays continuous, while the
     // bars draw their own reading platform (chrome) with a soft outer edge.
     val wallpaperActive = LocalFolkWallpaperTokens.current != null
+    // On the sakura theme every Material page lets the window illustration show through.
+    val sakuraActive = LocalSakuraBackground.current
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -41,7 +44,7 @@ fun ExpressiveScaffold(
         snackbarHost = snackbarHost,
         floatingActionButton = floatingActionButton,
         floatingActionButtonPosition = floatingActionButtonPosition,
-        containerColor = if (wallpaperActive) Color.Transparent else containerColor,
+        containerColor = if (wallpaperActive || sakuraActive) Color.Transparent else containerColor,
         contentColor = if (wallpaperActive) MaterialTheme.colorScheme.onSurface else contentColor,
         contentWindowInsets = contentWindowInsets,
         content = content,
@@ -56,6 +59,15 @@ fun expressiveTopAppBarColors(
     // Wallpaper mode draws the bar platform in WallpaperChromeZone, so the bar itself is transparent
     // and only needs its content colors.
     val tokens = LocalFolkWallpaperTokens.current
+    if (LocalSakuraBackground.current) {
+        return TopAppBarDefaults.topAppBarColors(
+            containerColor = Color.Transparent,
+            scrolledContainerColor = Color.Transparent,
+            titleContentColor = MaterialTheme.colorScheme.onSurface,
+            navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
+            actionIconContentColor = MaterialTheme.colorScheme.onSurface,
+        )
+    }
     if (tokens != null) {
         return TopAppBarDefaults.topAppBarColors(
             containerColor = Color.Transparent,

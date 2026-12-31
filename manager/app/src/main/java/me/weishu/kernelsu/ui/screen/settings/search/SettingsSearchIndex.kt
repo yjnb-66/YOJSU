@@ -1252,6 +1252,18 @@ val settingsSearchIndex: List<SettingsSearchEntry> = buildList {
         )
     )
 
+    // Anti-check
+    add(
+        SettingsCategory.ANTICHECK.page(
+            id = "anticheck.hook_env",
+            titleRes = R.string.anticheck_hook_env,
+            summaryRes = R.string.anticheck_hook_env_summary,
+            icon = Icons.Filled.Security,
+            route = Route.AntiCheckHook,
+            aliases = listOf("防查", "hook", "环境", "anti-check", "xqguard"),
+        )
+    )
+
     // The rows the hub itself owns.
     add(
         hubRow(
